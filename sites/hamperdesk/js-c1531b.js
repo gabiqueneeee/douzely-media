@@ -73,7 +73,7 @@ HD.SITE = {
   zh: {
     demoNone: '輸入姓名，即可看到禮品牌。', n1: '運作方式', n2: '收費', n3: '常見問題',
     h1: '為香港食品及酒類商店而設：公司送禮訂單，由第一個查詢到最後一張標籤',
-    lead: '客戶選好禮籃，從 Excel 貼上名單。你便得到中英對照報價單、心意卡、地址標籤和包裝清單。', cta1: '觀看一分鐘示範', cta2: '試用工具',
+    lead: '客戶選好禮籃，從 Excel 貼上名單。你便得到中英對照報價單、心意卡、地址標籤和包裝清單。', cta1: '觀看一分鐘影片（英語）', cta2: '試用工具',
     demoLab: '客戶傳來的名單。你可以更改，或貼上自己的名單。', demoGo: '在工具中開啟這份名單', demoHint: '示範資料：人物和地址均屬虛構。你輸入的內容只留在你的瀏覽器。',
     howH: '一張訂單，兩方各做甚麼', lane1: '你的客戶', lane2: '你的店舖',
     s1h: '選擇禮品', s1p: '你的產品，你的價錢。批量優惠和按地區計的送貨費會即時計算。', s2h: '貼上名單', s2p: '從 Excel 直接貼上，欄位次序不限。每一行會分成姓名、公司、電話、地址、地區和賀詞。',
@@ -92,7 +92,7 @@ HD.SITE = {
   fr: {
     demoNone: 'Tapez un nom pour voir son étiquette.', n1: 'Fonctionnement', n2: 'Prix', n3: 'Questions',
     h1: 'Les commandes de cadeaux d\'entreprise des épiceries fines et cavistes de Hong Kong, du premier message à la dernière étiquette',
-    lead: 'Votre client choisit les coffrets et colle sa liste de noms depuis Excel. Vous recevez le devis en anglais et en chinois, les cartes, les étiquettes d\'adresse et la liste de préparation.', cta1: 'Voir la démonstration d\'une minute', cta2: 'Essayer l\'outil',
+    lead: 'Votre client choisit les coffrets et colle sa liste de noms depuis Excel. Vous recevez le devis en anglais et en chinois, les cartes, les étiquettes d\'adresse et la liste de préparation.', cta1: 'Voir le film d\'une minute (en anglais)', cta2: 'Essayer l\'outil',
     demoLab: 'La liste d\'un client, telle qu\'elle arrive. Modifiez-la, ou collez la vôtre.', demoGo: 'Ouvrir cette liste dans l\'outil', demoHint: 'Exemple : ces personnes et ces adresses sont inventées. Ce que vous tapez reste dans votre navigateur.',
     howH: 'Une commande, vue des deux côtés', lane1: 'Ce que fait votre client', lane2: 'Ce que vous faites',
     s1h: 'Il choisit les coffrets', s1p: 'Vos produits, vos prix. Votre remise de volume et la livraison par quartier se calculent au fur et à mesure.', s2h: 'Il colle sa liste', s2p: 'Directement depuis Excel, colonnes dans n\'importe quel ordre. Chaque ligne est répartie en nom, société, téléphone, adresse, quartier et message.',
