@@ -4,12 +4,11 @@ on:
   workflow_dispatch:
     inputs: { slugs: { description: "films to draw", default: "flatquote" } }
   push: { branches: [main], paths: ["studio/DRAW"] }
-permissions: { contents: write }
-concurrency: { group: films, cancel-in-progress: false }
+permissions: { contents: write, actions: read }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { jobs: "${{ steps.p.outputs.jobs }}", slugs: "${{ steps.p.outputs.slugs }}" }
+    outputs: { jobs: "${{ steps.p.outputs.jobs }}", slugs: "${{ steps.p.outputs.slugs }}", runs: "${{ steps.p.outputs.runs }}" }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: studio }
@@ -18,8 +17,10 @@ jobs:
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os
           s = ("${{ inputs.slugs }}" or open('studio/DRAW').read()).split()
-          j = [f'{x}:{a}:{b}' for x in s for a, b in json.load(open(f'studio/films/{x}/jobs.json'))['jobs']]
-          print('jobs=' + json.dumps(j)); print('slugs=' + json.dumps(s))
+          # a word is a whole film ("flatquote"), one piece ("flatquote:10:20") or an older run whose pieces are reused ("run=123")
+          runs = [x[4:] for x in s if x.startswith('run=')]; s = [x for x in s if not x.startswith('run=')]
+          j = [y for x in s for y in ([x] if ':' in x else [f'{x}:{a}:{b}' for a, b in json.load(open(f'studio/films/{x}/jobs.json'))['jobs']])]
+          print('jobs=' + json.dumps(j)); print('slugs=' + ' '.join(dict.fromkeys(x.split(':')[0] for x in s))); print('runs=' + ' '.join(runs))
           P
   draw:
     needs: plan
@@ -48,12 +49,14 @@ jobs:
     needs: [plan, draw]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: "seg-*", path: /tmp/in, merge-multiple: true }
       - run: |
-          sudo mkdir -p /home/claude && sudo ln -s "$PWD/studio" /home/claude/biz; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          for s in $(echo '${{ needs.plan.outputs.slugs }}' | tr -d '[]",'); do bash studio/tools/film/join.sh $s "$PWD" || echo "$s is not complete"; done
+          mkdir -p /tmp/in; sudo mkdir -p /home/claude && sudo ln -s "$PWD/studio" /home/claude/biz; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          for r in ${{ needs.plan.outputs.runs }}; do gh run download $r -R ${{ github.repository }} -p 'seg-*' -D /tmp/old/$r; for d in /tmp/old/$r/*/; do cp -rn "$d". /tmp/in/; done; done
+          for s in ${{ needs.plan.outputs.slugs }}; do bash studio/tools/film/join.sh $s "$PWD" || echo "$s is not complete"; done
           git config user.name douzely; git config user.email douzely@users.noreply.github.com
           git add m/films && git commit -m "Films drawn: ${{ needs.plan.outputs.slugs }}" && git pull --rebase && git push || echo nothing new

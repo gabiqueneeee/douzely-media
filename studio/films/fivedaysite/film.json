@@ -1,0 +1,753 @@
+{
+ "name": "FiveDaySite",
+ "font": "'Big Shoulders Display'",
+ "font_css": [
+  "/home/claude/biz/sites/fivedaysite/fonts.css",
+  "/home/claude/biz/sites/fivedaysite/fonts2.css"
+ ],
+ "css": "body .cap{font-weight:800;font-size:112px;line-height:.96;letter-spacing:-.005em;color:#000;top:58px}body .cap.bc{top:auto}.ln:has(.fr){font-size:36px;line-height:1.3;margin-top:8px}.fr{font-family:'Instrument Sans';font-weight:600;letter-spacing:-.01em}body #note{font-family:'Instrument Sans';font-weight:600;background:#000;color:#fff;border-radius:0;font-size:21px}",
+ "shots": [
+  {
+   "src": "hook",
+   "len": 126
+  },
+  {
+   "src": "tool",
+   "len": 276,
+   "in": "wipe",
+   "wipe": [
+    1250,
+    480
+   ],
+   "ui": {
+    "frames": "ui_tool",
+    "screen": "laptop"
+   },
+   "zoom": [
+    1,
+    1.02
+   ]
+  },
+  {
+   "src": "win",
+   "len": 180,
+   "in": "up",
+   "hold": [
+    [
+     37,
+     59
+    ],
+    [
+     70,
+     88
+    ],
+    [
+     121,
+     178
+    ]
+   ]
+  },
+  {
+   "src": "name",
+   "len": 132,
+   "in": "wipe",
+   "wipe": [
+    960,
+    620
+   ],
+   "hold": [
+    [
+     2,
+     58
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "html": "Your company is open.<br><span class='fr'>Votre société est ouverte.</span>",
+   "pos": "tl",
+   "style": "font-size:102px",
+   "from": 5,
+   "to": 118
+  },
+  {
+   "html": "Your website isn’t.<br><span class='fr'>Votre site, pas encore.</span>",
+   "pos": "tl",
+   "style": "left:1030px;font-size:102px",
+   "from": 62,
+   "to": 118
+  },
+  {
+   "html": "Eight short<br>answers.<br><span class='fr'>Huit réponses courtes.</span>",
+   "pos": "tl",
+   "style": "font-size:106px",
+   "from": 140,
+   "to": 276
+  },
+  {
+   "html": "Your free draft,<br>in three designs.<br><span class='fr'>Votre brouillon gratuit, en trois styles.</span>",
+   "pos": "tl",
+   "style": "font-size:106px",
+   "from": 284,
+   "to": 394
+  },
+  {
+   "html": "We finish it<br>in five working days.<br><span class='fr'>Nous le terminons en cinq jours ouvrés.</span>",
+   "pos": "tl",
+   "style": "left:1165px;font-size:90px",
+   "from": 415,
+   "to": 518
+  },
+  {
+   "html": "Live.<br>And you own it.<br><span class='fr'>En ligne. Et il est à vous.</span>",
+   "pos": "tl",
+   "style": "left:1165px;font-size:90px",
+   "from": 535,
+   "to": 581
+  },
+  {
+   "html": "Your website in five working days, for HK$9,800.",
+   "pos": "bc",
+   "style": "color:#fff;font-size:76px;bottom:118px",
+   "out": 0,
+   "from": 648,
+   "to": 713
+  },
+  {
+   "html": "<span style='display:inline-block;background:#fff;color:#000;padding:10px 26px 12px'>gabiquene-fivedaysite.static.hf.space</span>",
+   "pos": "bc",
+   "style": "font-family:'Instrument Sans';font-weight:700;font-size:32px;letter-spacing:0;bottom:36px;line-height:1.1",
+   "out": 0,
+   "from": 660,
+   "to": 713
+  }
+ ],
+ "note": "Sample data",
+ "note_at": [
+  0,
+  582
+ ],
+ "poster": 702,
+ "audio": {
+  "bpm": 120,
+  "key": "D",
+  "mood": "bright",
+  "seed": 5,
+  "parts": [
+   [
+    0,
+    "still"
+   ],
+   [
+    126,
+    "groove"
+   ],
+   [
+    402,
+    "still"
+   ],
+   [
+    436,
+    "groove"
+   ],
+   [
+    494,
+    "full"
+   ],
+   [
+    657,
+    "end"
+   ]
+  ],
+  "events": [
+   [
+    4,
+    "pop",
+    0.6,
+    -0.2
+   ],
+   [
+    7,
+    "pop",
+    0.6,
+    -0.2
+   ],
+   [
+    8,
+    "creak",
+    0.5,
+    -0.4
+   ],
+   [
+    10,
+    "pop",
+    0.6,
+    -0.2
+   ],
+   [
+    14,
+    "pop",
+    0.6,
+    -0.2
+   ],
+   [
+    24,
+    "bell",
+    0.5,
+    -0.4
+   ],
+   [
+    58,
+    "creak",
+    0.9,
+    0.3
+   ],
+   [
+    62,
+    "thud",
+    1.1,
+    0.4
+   ],
+   [
+    63,
+    "knock",
+    0.9,
+    0.4
+   ],
+   [
+    72,
+    "swish",
+    0.4,
+    0.3
+   ],
+   [
+    124,
+    "whoosh",
+    0.8
+   ],
+   [
+    137,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    140,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    143,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    146,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    149,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    152,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    155,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    158,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    161,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    164,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    167,
+    "type",
+    0.55,
+    0.2
+   ],
+   [
+    170,
+    "knock",
+    0.9,
+    -0.45
+   ],
+   [
+    175,
+    "tick",
+    0.6,
+    0.2
+   ],
+   [
+    182,
+    "knock",
+    0.9,
+    -0.45
+   ],
+   [
+    187,
+    "tick",
+    0.6,
+    0.2
+   ],
+   [
+    193,
+    "knock",
+    0.9,
+    -0.45
+   ],
+   [
+    198,
+    "tick",
+    0.6,
+    0.2
+   ],
+   [
+    204,
+    "knock",
+    0.9,
+    -0.45
+   ],
+   [
+    209,
+    "tick",
+    0.6,
+    0.2
+   ],
+   [
+    215,
+    "knock",
+    0.9,
+    -0.45
+   ],
+   [
+    220,
+    "tick",
+    0.6,
+    0.2
+   ],
+   [
+    226,
+    "knock",
+    0.9,
+    -0.45
+   ],
+   [
+    231,
+    "tick",
+    0.6,
+    0.2
+   ],
+   [
+    237,
+    "knock",
+    0.9,
+    -0.45
+   ],
+   [
+    242,
+    "tick",
+    0.6,
+    0.2
+   ],
+   [
+    262,
+    "click",
+    1.1,
+    0.2
+   ],
+   [
+    262,
+    "knock",
+    0.9,
+    -0.45
+   ],
+   [
+    264,
+    "chime",
+    0.7,
+    0.2
+   ],
+   [
+    274,
+    "pop",
+    0.9,
+    -0.4
+   ],
+   [
+    302,
+    "click",
+    1.1,
+    0.3
+   ],
+   [
+    302,
+    "paper",
+    0.7,
+    0.3
+   ],
+   [
+    336,
+    "click",
+    1.1,
+    0.3
+   ],
+   [
+    336,
+    "paper",
+    0.7,
+    0.3
+   ],
+   [
+    368,
+    "click",
+    1.1,
+    0.3
+   ],
+   [
+    368,
+    "paper",
+    0.7,
+    0.3
+   ],
+   [
+    400,
+    "whoosh",
+    0.8
+   ],
+   [
+    410,
+    "stamp",
+    0.6,
+    -0.5
+   ],
+   [
+    410,
+    "thud",
+    0.7,
+    -0.1
+   ],
+   [
+    416,
+    "type",
+    0.5,
+    -0.1
+   ],
+   [
+    418,
+    "type",
+    0.5,
+    -0.1
+   ],
+   [
+    420,
+    "type",
+    0.5,
+    -0.1
+   ],
+   [
+    422,
+    "type",
+    0.5,
+    -0.1
+   ],
+   [
+    424,
+    "type",
+    0.5,
+    -0.1
+   ],
+   [
+    426,
+    "type",
+    0.5,
+    -0.1
+   ],
+   [
+    428,
+    "type",
+    0.5,
+    -0.1
+   ],
+   [
+    440,
+    "tick",
+    0.7,
+    -0.1
+   ],
+   [
+    442,
+    "stamp",
+    0.6,
+    -0.25
+   ],
+   [
+    443,
+    "tick",
+    0.7,
+    -0.1
+   ],
+   [
+    444,
+    "swish",
+    0.6
+   ],
+   [
+    446,
+    "tick",
+    0.7,
+    -0.1
+   ],
+   [
+    449,
+    "tick",
+    0.7,
+    -0.1
+   ],
+   [
+    452,
+    "tick",
+    0.7,
+    -0.1
+   ],
+   [
+    465,
+    "zip",
+    0.8,
+    -0.1
+   ],
+   [
+    470,
+    "stamp",
+    0.6,
+    0.0
+   ],
+   [
+    481,
+    "pop",
+    0.7,
+    -0.3
+   ],
+   [
+    484,
+    "pop",
+    0.7,
+    -0.19999999999999998
+   ],
+   [
+    487,
+    "pop",
+    0.7,
+    -0.09999999999999998
+   ],
+   [
+    490,
+    "pop",
+    0.7,
+    5.551115123125783e-17
+   ],
+   [
+    493,
+    "pop",
+    0.7,
+    0.10000000000000003
+   ],
+   [
+    500,
+    "stamp",
+    0.6,
+    0.25
+   ],
+   [
+    504,
+    "pen",
+    0.7,
+    0.1
+   ],
+   [
+    508,
+    "pen",
+    0.7,
+    0.1
+   ],
+   [
+    512,
+    "pen",
+    0.7,
+    0.1
+   ],
+   [
+    516,
+    "pen",
+    0.7,
+    0.1
+   ],
+   [
+    523,
+    "chime",
+    1
+   ],
+   [
+    524,
+    "cheer",
+    0.5
+   ],
+   [
+    526,
+    "pop",
+    0.8,
+    -0.4
+   ],
+   [
+    526,
+    "stamp",
+    0.6,
+    0.5
+   ],
+   [
+    528,
+    "pop",
+    0.8,
+    0.3
+   ],
+   [
+    580,
+    "whoosh",
+    0.7
+   ],
+   [
+    591,
+    "knock",
+    0.8,
+    -0.5
+   ],
+   [
+    595,
+    "knock",
+    0.8,
+    -0.41000000000000003
+   ],
+   [
+    600,
+    "knock",
+    0.8,
+    -0.32
+   ],
+   [
+    602,
+    "creak",
+    0.4,
+    0.5
+   ],
+   [
+    604,
+    "knock",
+    0.8,
+    -0.22999999999999998
+   ],
+   [
+    609,
+    "knock",
+    0.8,
+    -0.14
+   ],
+   [
+    609,
+    "pen",
+    0.7,
+    -0.4
+   ],
+   [
+    613,
+    "knock",
+    0.8,
+    -0.050000000000000044
+   ],
+   [
+    617,
+    "knock",
+    0.8,
+    0.040000000000000036
+   ],
+   [
+    621,
+    "pen",
+    0.7,
+    -0.30000000000000004
+   ],
+   [
+    622,
+    "knock",
+    0.8,
+    0.13
+   ],
+   [
+    626,
+    "knock",
+    0.8,
+    0.21999999999999997
+   ],
+   [
+    631,
+    "knock",
+    0.8,
+    0.30999999999999994
+   ],
+   [
+    633,
+    "pen",
+    0.7,
+    -0.2
+   ],
+   [
+    645,
+    "pen",
+    0.7,
+    -0.09999999999999998
+   ],
+   [
+    655,
+    "thud",
+    1,
+    0.4
+   ],
+   [
+    657,
+    "chime",
+    0.9
+   ],
+   [
+    657,
+    "pen",
+    0.7,
+    0.0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,515 @@
+{
+ "name": "SecondOrder",
+ "font": "'Bricolage Big'",
+ "font_css": [
+  "/home/claude/biz/sites/secondorder/fonts-1.css",
+  "/home/claude/biz/sites/secondorder/fonts-2.css"
+ ],
+ "css": "body .cap{font-size:86px;font-weight:800;letter-spacing:-.012em;line-height:1.0}body .tl{top:54px}.ln:has(.fr){font-size:33px;line-height:1.25;padding-top:9px}.fr{font-family:'Instrument Sans';font-weight:650;letter-spacing:0}#note{font-family:'Instrument Sans';background:#fff;color:#16184d;font-weight:650;border-radius:4px}",
+ "shots": [
+  {
+   "src": "hook",
+   "len": 120
+  },
+  {
+   "src": "tool",
+   "len": 270,
+   "in": "wipe",
+   "wipe": [
+    1230,
+    560
+   ],
+   "ui": {
+    "frames": "ui_tool",
+    "screen": "laptop"
+   },
+   "zoom": [
+    1,
+    1.03
+   ]
+  },
+  {
+   "src": "win",
+   "len": 120,
+   "in": "up"
+  },
+  {
+   "src": "name",
+   "len": 126,
+   "in": "wipe",
+   "wipe": [
+    960,
+    420
+   ],
+   "hold": [
+    [
+     4,
+     58
+    ],
+    [
+     66,
+     92
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "from": 6,
+   "to": 54,
+   "html": "She filled<br>a basket.<br><span class='fr' style='color:#ffffff'>Elle a rempli un panier.</span>",
+   "pos": "tl",
+   "style": "color:#fff"
+  },
+  {
+   "from": 60,
+   "to": 114,
+   "html": "Then<br>she left.<br><span class='fr' style='color:#ffffff'>Puis elle est partie.</span>",
+   "pos": "tl",
+   "style": "color:#fff"
+  },
+  {
+   "from": 136,
+   "to": 274,
+   "html": "One hour later,<br>the shop writes.<br><span class='fr' style='color:#16184d;font-size:29px'>Une heure après, la boutique écrit.</span>",
+   "pos": "tl",
+   "style": "color:#16184d"
+  },
+  {
+   "from": 292,
+   "to": 382,
+   "html": "She buys.<br>The rest stops.<br><span class='fr' style='color:#16184d'>Elle achète. Le reste s’arrête.</span>",
+   "pos": "tl",
+   "style": "color:#16184d"
+  },
+  {
+   "from": 404,
+   "to": 504,
+   "html": "The emails leave<br>by themselves.<br><span class='fr' style='color:#16184d'>Les emails partent tout seuls.</span>",
+   "pos": "tl",
+   "style": "color:#16184d"
+  },
+  {
+   "from": 568,
+   "to": 635,
+   "out": 0,
+   "html": "Automatic emails for small online shops.",
+   "pos": "bc",
+   "style": "color:#fff;font-size:66px;bottom:136px"
+  },
+  {
+   "from": 586,
+   "to": 635,
+   "out": 0,
+   "html": "<span style='display:inline-block;background:#dc321e;color:#fff;padding:11px 28px;border-radius:5px'>gabiquene-secondorder.static.hf.space</span>",
+   "pos": "bc",
+   "style": "font-family:'Instrument Sans';font-weight:650;font-size:32px;letter-spacing:0;bottom:48px"
+  }
+ ],
+ "note": "Sample data",
+ "note_at": [
+  0,
+  510
+ ],
+ "poster": 622,
+ "audio": {
+  "bpm": 104,
+  "key": "Bb",
+  "mood": "street",
+  "seed": 5,
+  "parts": [
+   [
+    0,
+    "still"
+   ],
+   [
+    120,
+    "groove"
+   ],
+   [
+    390,
+    "full"
+   ],
+   [
+    510,
+    "end"
+   ]
+  ],
+  "events": [
+   [
+    2,
+    "swish",
+    0.4,
+    -0.3
+   ],
+   [
+    30,
+    "click",
+    0.8,
+    -0.2
+   ],
+   [
+    36,
+    "click",
+    0.9,
+    -0.2
+   ],
+   [
+    40,
+    "buzz",
+    0.35,
+    -0.2
+   ],
+   [
+    44,
+    "zip",
+    0.7,
+    0.3
+   ],
+   [
+    56,
+    "zip",
+    0.55,
+    0.3
+   ],
+   [
+    68,
+    "zip",
+    0.55,
+    0.3
+   ],
+   [
+    80,
+    "zip",
+    0.5,
+    0.3
+   ],
+   [
+    84,
+    "creak",
+    0.6,
+    0.6
+   ],
+   [
+    94,
+    "thud",
+    1.1,
+    0.3
+   ],
+   [
+    95,
+    "knock",
+    0.7,
+    0.3
+   ],
+   [
+    100,
+    "tick",
+    0.7,
+    0.6
+   ],
+   [
+    120,
+    "whoosh",
+    0.8
+   ],
+   [
+    134,
+    "click",
+    1.1,
+    0.1
+   ],
+   [
+    182,
+    "creak",
+    0.5,
+    0.6
+   ],
+   [
+    188,
+    "pop",
+    0.9,
+    0.6
+   ],
+   [
+    192,
+    "stamp",
+    0.6,
+    0.2
+   ],
+   [
+    196,
+    "ding",
+    0.8,
+    0.6
+   ],
+   [
+    216,
+    "paper",
+    1.0,
+    0.2
+   ],
+   [
+    280,
+    "swish",
+    0.5,
+    0.2
+   ],
+   [
+    288,
+    "click",
+    1.1,
+    0.2
+   ],
+   [
+    296,
+    "coin",
+    0.7,
+    0.2
+   ],
+   [
+    306,
+    "snip",
+    0.8,
+    0.15
+   ],
+   [
+    314,
+    "snip",
+    0.8,
+    0.35
+   ],
+   [
+    388,
+    "whoosh",
+    0.8
+   ],
+   [
+    393,
+    "pop",
+    0.8,
+    -0.5
+   ],
+   [
+    394,
+    "zip",
+    0.5,
+    0.3
+   ],
+   [
+    403,
+    "pop",
+    0.8,
+    -0.5
+   ],
+   [
+    413,
+    "pop",
+    0.8,
+    -0.5
+   ],
+   [
+    414,
+    "paper",
+    0.7,
+    -0.2
+   ],
+   [
+    424,
+    "paper",
+    0.7,
+    -0.13
+   ],
+   [
+    424,
+    "pop",
+    0.8,
+    -0.5
+   ],
+   [
+    434,
+    "paper",
+    0.7,
+    -0.06
+   ],
+   [
+    436,
+    "pop",
+    0.8,
+    -0.5
+   ],
+   [
+    445,
+    "paper",
+    0.7,
+    0.01
+   ],
+   [
+    450,
+    "pop",
+    0.8,
+    -0.5
+   ],
+   [
+    452,
+    "bell",
+    0.55,
+    0.5
+   ],
+   [
+    457,
+    "paper",
+    0.7,
+    0.08
+   ],
+   [
+    462,
+    "ding",
+    0.55,
+    0.5
+   ],
+   [
+    466,
+    "pop",
+    0.8,
+    -0.5
+   ],
+   [
+    471,
+    "paper",
+    0.7,
+    0.15
+   ],
+   [
+    472,
+    "bell",
+    0.55,
+    0.5
+   ],
+   [
+    480,
+    "pop",
+    0.8,
+    -0.5
+   ],
+   [
+    483,
+    "ding",
+    0.55,
+    0.5
+   ],
+   [
+    487,
+    "paper",
+    0.7,
+    0.22
+   ],
+   [
+    494,
+    "pop",
+    0.8,
+    -0.5
+   ],
+   [
+    495,
+    "bell",
+    0.55,
+    0.5
+   ],
+   [
+    501,
+    "paper",
+    0.7,
+    0.29
+   ],
+   [
+    508,
+    "whoosh",
+    0.8
+   ],
+   [
+    525,
+    "knock",
+    0.7,
+    -0.6
+   ],
+   [
+    529,
+    "knock",
+    0.7,
+    -0.48
+   ],
+   [
+    532,
+    "knock",
+    0.7,
+    -0.36
+   ],
+   [
+    536,
+    "knock",
+    0.7,
+    -0.24
+   ],
+   [
+    539,
+    "knock",
+    0.7,
+    -0.12
+   ],
+   [
+    543,
+    "knock",
+    0.7,
+    0.0
+   ],
+   [
+    547,
+    "knock",
+    0.7,
+    0.12
+   ],
+   [
+    550,
+    "knock",
+    0.7,
+    0.24
+   ],
+   [
+    554,
+    "knock",
+    0.7,
+    0.36
+   ],
+   [
+    557,
+    "knock",
+    0.7,
+    0.48
+   ],
+   [
+    561,
+    "knock",
+    0.7,
+    0.6
+   ],
+   [
+    562,
+    "swish",
+    0.8,
+    0.3
+   ],
+   [
+    582,
+    "stamp",
+    1.5,
+    0
+   ],
+   [
+    583,
+    "chime",
+    0.9
+   ]
+  ]
+ }
+}

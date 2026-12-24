@@ -1,0 +1,632 @@
+{
+ "name": "MendMyApp",
+ "font": "'Archivo Black'",
+ "font_css": [
+  "/home/claude/biz/sites/mendmyapp/fonts.css",
+  "/home/claude/biz/sites/mendmyapp/fonts2.css"
+ ],
+ "css": "body .cap{font-weight:400;font-size:80px;letter-spacing:-.014em;line-height:1.02}body .tl{top:62px;left:96px}.ln:has(.fr){font-size:31px;line-height:1.25;padding-top:10px}.fr{font-family:'Archivo';font-weight:650;letter-spacing:0}#note{font-family:'Archivo';background:#fff;color:#0f1e33;font-weight:650;border-radius:3px}",
+ "shots": [
+  {
+   "src": "hook",
+   "len": 126
+  },
+  {
+   "src": "tool",
+   "len": 264,
+   "in": "wipe",
+   "wipe": [
+    1240,
+    520
+   ],
+   "ui": {
+    "frames": "ui_tool",
+    "screen": "laptop"
+   },
+   "zoom": [
+    1,
+    1.02
+   ]
+  },
+  {
+   "src": "win",
+   "len": 120,
+   "in": "up"
+  },
+  {
+   "src": "name",
+   "len": 140,
+   "in": "wipe",
+   "wipe": [
+    960,
+    480
+   ],
+   "hold": [
+    [
+     2,
+     46
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "from": 6,
+   "to": 56,
+   "html": "Your login<br>is locked.<br><span class='fr' style='color:#fff'>Votre connexion est verrouillée.</span>",
+   "pos": "tl",
+   "style": "color:#fff"
+  },
+  {
+   "from": 62,
+   "to": 121,
+   "html": "Is the<br>side door?<br><span class='fr' style='color:#fff'>Et la porte d’à côté ?</span>",
+   "pos": "tl",
+   "style": "color:#fff"
+  },
+  {
+   "from": 138,
+   "to": 250,
+   "html": "See who<br>can read<br>your data.<br><span class='fr' style='color:#0f1e33'>Voyez qui peut lire vos données.</span>",
+   "pos": "tl",
+   "style": "color:#0f1e33;font-size:74px"
+  },
+  {
+   "from": 263,
+   "to": 384,
+   "html": "After the fix,<br>strangers<br>get “No”.<br><span class='fr' style='color:#0f1e33'>Après la correction, c’est non.</span>",
+   "pos": "tl",
+   "style": "color:#0f1e33;font-size:66px"
+  },
+  {
+   "from": 402,
+   "to": 504,
+   "html": "Everyone opens<br>only their own.<br><span class='fr' style='color:#0f1e33'>Chacun n’ouvre que le sien.</span>",
+   "pos": "tl",
+   "style": "color:#0f1e33;font-size:62px"
+  },
+  {
+   "from": 556,
+   "to": 649,
+   "out": 0,
+   "html": "Check who can read your app’s data.",
+   "pos": "bc",
+   "style": "color:#fff;font-size:56px;bottom:124px"
+  },
+  {
+   "from": 570,
+   "to": 649,
+   "out": 0,
+   "html": "<span style='display:inline-block;background:#ff6a13;color:#0f1e33;padding:11px 28px;border-radius:4px'>gabiquene-mendmyapp.static.hf.space</span>",
+   "pos": "bc",
+   "style": "font-family:'Archivo';font-weight:700;font-size:33px;letter-spacing:0;bottom:36px"
+  }
+ ],
+ "note": "Sample data",
+ "note_at": [
+  0,
+  510
+ ],
+ "poster": 644,
+ "back": "#0f1e33",
+ "audio": {
+  "bpm": 116,
+  "key": "D",
+  "mood": "pulse",
+  "seed": 6,
+  "parts": [
+   [
+    0,
+    "still"
+   ],
+   [
+    126,
+    "groove"
+   ],
+   [
+    390,
+    "full"
+   ],
+   [
+    510,
+    "end"
+   ]
+  ],
+  "events": [
+   [
+    5,
+    "swish",
+    0.3,
+    -0.3
+   ],
+   [
+    8,
+    "click",
+    1.0,
+    0.05
+   ],
+   [
+    15,
+    "click",
+    1.0,
+    0.05
+   ],
+   [
+    22,
+    "click",
+    1.0,
+    0.05
+   ],
+   [
+    31,
+    "stamp",
+    0.9,
+    0
+   ],
+   [
+    41,
+    "knock",
+    1.0,
+    0
+   ],
+   [
+    44,
+    "ding",
+    0.45,
+    -0.15
+   ],
+   [
+    46,
+    "creak",
+    1.1,
+    0.6
+   ],
+   [
+    49,
+    "zip",
+    0.35,
+    0.3
+   ],
+   [
+    56,
+    "zip",
+    0.3,
+    0.3
+   ],
+   [
+    58,
+    "knock",
+    0.8,
+    0.7
+   ],
+   [
+    60,
+    "swish",
+    0.5,
+    0.6
+   ],
+   [
+    62,
+    "paper",
+    0.75,
+    0.3
+   ],
+   [
+    69,
+    "paper",
+    0.75,
+    0.38
+   ],
+   [
+    76,
+    "paper",
+    0.75,
+    0.45999999999999996
+   ],
+   [
+    83,
+    "paper",
+    0.75,
+    0.54
+   ],
+   [
+    90,
+    "paper",
+    0.75,
+    0.3
+   ],
+   [
+    97,
+    "paper",
+    0.75,
+    0.38
+   ],
+   [
+    104,
+    "paper",
+    0.75,
+    0.45999999999999996
+   ],
+   [
+    111,
+    "paper",
+    0.75,
+    0.54
+   ],
+   [
+    126,
+    "whoosh",
+    0.8
+   ],
+   [
+    128,
+    "type",
+    0.8,
+    0.1
+   ],
+   [
+    133,
+    "type",
+    0.8,
+    0.1
+   ],
+   [
+    138,
+    "type",
+    0.8,
+    0.1
+   ],
+   [
+    143,
+    "type",
+    0.8,
+    0.1
+   ],
+   [
+    148,
+    "type",
+    0.8,
+    0.1
+   ],
+   [
+    162,
+    "click",
+    1.2,
+    0.1
+   ],
+   [
+    172,
+    "pop",
+    1.0,
+    0.3
+   ],
+   [
+    175,
+    "tick",
+    0.6,
+    0.35
+   ],
+   [
+    178,
+    "tick",
+    0.6,
+    0.4
+   ],
+   [
+    181,
+    "tick",
+    0.6,
+    0.45
+   ],
+   [
+    184,
+    "pop",
+    1.0,
+    0.5
+   ],
+   [
+    187,
+    "pop",
+    1.0,
+    0.55
+   ],
+   [
+    190,
+    "tick",
+    0.6,
+    0.6000000000000001
+   ],
+   [
+    193,
+    "tick",
+    0.6,
+    0.65
+   ],
+   [
+    196,
+    "tick",
+    0.6,
+    0.7
+   ],
+   [
+    199,
+    "tick",
+    0.6,
+    0.75
+   ],
+   [
+    202,
+    "tick",
+    0.6,
+    0.8
+   ],
+   [
+    205,
+    "tick",
+    0.6,
+    0.8500000000000001
+   ],
+   [
+    260,
+    "click",
+    1.2,
+    0.4
+   ],
+   [
+    263,
+    "knock",
+    1.0,
+    0.6
+   ],
+   [
+    266,
+    "knock",
+    0.9,
+    0.6
+   ],
+   [
+    270,
+    "ding",
+    0.7,
+    0.4
+   ],
+   [
+    390,
+    "whoosh",
+    0.8
+   ],
+   [
+    406,
+    "knock",
+    0.742,
+    0.48000000000000004
+   ],
+   [
+    409,
+    "knock",
+    0.7732000000000001,
+    0.48000000000000004
+   ],
+   [
+    411,
+    "knock",
+    0.8044,
+    0.35000000000000003
+   ],
+   [
+    414,
+    "knock",
+    0.8356,
+    0.35000000000000003
+   ],
+   [
+    416,
+    "knock",
+    0.8668,
+    0.22000000000000003
+   ],
+   [
+    419,
+    "knock",
+    0.8980000000000001,
+    0.22000000000000003
+   ],
+   [
+    422,
+    "knock",
+    0.9292,
+    0.22000000000000003
+   ],
+   [
+    424,
+    "knock",
+    0.9604000000000001,
+    0.09000000000000002
+   ],
+   [
+    427,
+    "knock",
+    0.9916,
+    -0.03999999999999998
+   ],
+   [
+    429,
+    "knock",
+    1.0228000000000002,
+    -0.03999999999999998
+   ],
+   [
+    432,
+    "knock",
+    1.054,
+    -0.16999999999999998
+   ],
+   [
+    435,
+    "knock",
+    1.0852,
+    -0.16999999999999998
+   ],
+   [
+    437,
+    "knock",
+    1.1164,
+    -0.3
+   ],
+   [
+    440,
+    "knock",
+    1.1476000000000002,
+    -0.16999999999999998
+   ],
+   [
+    442,
+    "knock",
+    1.1788000000000003,
+    -0.3
+   ],
+   [
+    445,
+    "knock",
+    1.21,
+    -0.3
+   ],
+   [
+    448,
+    "swish",
+    0.5,
+    -0.2
+   ],
+   [
+    464,
+    "click",
+    1.2,
+    -0.1
+   ],
+   [
+    468,
+    "click",
+    0.8,
+    -0.1
+   ],
+   [
+    472,
+    "creak",
+    0.5,
+    -0.1
+   ],
+   [
+    474,
+    "chime",
+    0.7,
+    0
+   ],
+   [
+    490,
+    "ball",
+    0.9,
+    -0.2
+   ],
+   [
+    497,
+    "ball",
+    0.7,
+    -0.3
+   ],
+   [
+    502,
+    "ball",
+    0.5,
+    -0.4
+   ],
+   [
+    510,
+    "whoosh",
+    0.7
+   ],
+   [
+    523,
+    "knock",
+    0.8,
+    -0.6
+   ],
+   [
+    527,
+    "knock",
+    0.8,
+    -0.44999999999999996
+   ],
+   [
+    530,
+    "knock",
+    0.8,
+    -0.3
+   ],
+   [
+    534,
+    "knock",
+    0.8,
+    -0.15000000000000002
+   ],
+   [
+    537,
+    "knock",
+    0.8,
+    0.0
+   ],
+   [
+    541,
+    "knock",
+    0.8,
+    0.15000000000000002
+   ],
+   [
+    545,
+    "knock",
+    0.8,
+    0.29999999999999993
+   ],
+   [
+    548,
+    "knock",
+    0.8,
+    0.45000000000000007
+   ],
+   [
+    552,
+    "knock",
+    0.8,
+    0.6
+   ],
+   [
+    557,
+    "creak",
+    0.8,
+    0.5
+   ],
+   [
+    584,
+    "zip",
+    0.7,
+    0.5
+   ],
+   [
+    590,
+    "zip",
+    0.7,
+    0.5
+   ],
+   [
+    597,
+    "stamp",
+    1.2,
+    0.3
+   ],
+   [
+    598,
+    "chime",
+    0.9
+   ]
+  ]
+ }
+}

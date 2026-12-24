@@ -1,0 +1,536 @@
+{
+ "name": "BienDit",
+ "font": "'SpectralF'",
+ "font_css": [
+  "/home/claude/biz/films/biendit/fonts.css",
+  "/home/claude/biz/sites/biendit/font-ui.css"
+ ],
+ "css": "body .cap{font-weight:700;font-size:84px;line-height:1.02;letter-spacing:-.018em}.ln:has(.zh){font-size:37px;line-height:1.35;margin-top:14px}.zh{font-family:'Noto Serif CJK SC';font-weight:700;letter-spacing:.03em}#note{font-family:'Atkinson Hyperlegible Next Variable';font-weight:650;background:#fbd5dc;color:#6d1024;border-radius:4px;font-size:21px}",
+ "shots": [
+  {
+   "src": "hook",
+   "len": 126
+  },
+  {
+   "src": "tool",
+   "len": 270,
+   "in": "wipe",
+   "wipe": [
+    1330,
+    640
+   ],
+   "ui": {
+    "frames": "ui_tool",
+    "screen": "phone"
+   },
+   "zoom": [
+    1,
+    1.015
+   ]
+  },
+  {
+   "src": "win",
+   "len": 126,
+   "in": "up",
+   "hold": [
+    [
+     12,
+     76
+    ]
+   ]
+  },
+  {
+   "src": "name",
+   "len": 132,
+   "in": "wipe",
+   "wipe": [
+    850,
+    640
+   ],
+   "hold": [
+    [
+     1,
+     106
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "html": "Your French<br>page.<br><span class='zh'>您的法语商品页</span>",
+   "pos": "tl",
+   "style": "color:#fdfdff;top:76px",
+   "from": 5,
+   "to": 57
+  },
+  {
+   "html": "Written by<br>a machine.<br><span class='zh'>机器写的</span>",
+   "pos": "tl",
+   "style": "color:#fdfdff;top:76px",
+   "from": 62,
+   "to": 118
+  },
+  {
+   "html": "Paste your page.<br>A red pen marks it.<br><span class='zh'>贴上文字，红笔批改</span>",
+   "pos": "tl",
+   "style": "color:#35277f;top:76px",
+   "from": 140,
+   "to": 290
+  },
+  {
+   "html": "Each mark,<br>explained.<br><span class='zh'>每一处都有中文说明</span>",
+   "pos": "tl",
+   "style": "color:#35277f;top:76px",
+   "from": 298,
+   "to": 388
+  },
+  {
+   "html": "Then rewritten<br>by a native.<br><span class='zh'>再由法语母语者改写</span>",
+   "pos": "tl",
+   "style": "color:#35277f;top:60px",
+   "from": 412,
+   "to": 514
+  },
+  {
+   "html": "Product pages in real French.",
+   "pos": "bc",
+   "style": "color:#fff;font-size:62px;bottom:104px",
+   "out": 0,
+   "from": 600,
+   "to": 653
+  },
+  {
+   "html": "<span style='display:inline-block;background:#fdfdff;color:#35277f;padding:9px 26px 11px;border-radius:5px;box-shadow:inset 0 0 0 3px #f2647e'>gabiquene-biendit.static.hf.space</span>",
+   "pos": "bc",
+   "style": "font-family:'Atkinson Hyperlegible Next Variable';font-weight:700;font-size:31px;letter-spacing:0;bottom:30px;line-height:1.1",
+   "out": 0,
+   "from": 612,
+   "to": 653
+  }
+ ],
+ "note": "Sample data",
+ "note_at": [
+  0,
+  522
+ ],
+ "poster": 642,
+ "audio": {
+  "bpm": 138,
+  "key": "G",
+  "mood": "waltz",
+  "seed": 6,
+  "parts": [
+   [
+    0,
+    "still"
+   ],
+   [
+    126,
+    "groove"
+   ],
+   [
+    396,
+    "full"
+   ],
+   [
+    614,
+    "end"
+   ]
+  ],
+  "events": [
+   [
+    13,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    17,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    22,
+    "pen",
+    0.8,
+    0.25
+   ],
+   [
+    30,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    34,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    38,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    44,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    48,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    53,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    58,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    61,
+    "pen",
+    0.8,
+    0.25
+   ],
+   [
+    69,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    72,
+    "pen",
+    0.8,
+    0.25
+   ],
+   [
+    80,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    84,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    87,
+    "pen",
+    0.8,
+    0.25
+   ],
+   [
+    95,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    99,
+    "pen",
+    0.8,
+    0.25
+   ],
+   [
+    107,
+    "pen",
+    0.55,
+    0.25
+   ],
+   [
+    112,
+    "pen",
+    0.8,
+    0.25
+   ],
+   [
+    121,
+    "stamp",
+    0.5,
+    0.3
+   ],
+   [
+    124,
+    "whoosh",
+    0.8
+   ],
+   [
+    140,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    151,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    162,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    173,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    184,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    195,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    206,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    217,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    228,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    239,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    250,
+    "pen",
+    0.6,
+    0.3
+   ],
+   [
+    258,
+    "rise",
+    0.5,
+    0.3
+   ],
+   [
+    278,
+    "ding",
+    0.8,
+    0.3
+   ],
+   [
+    284,
+    "pen",
+    0.5,
+    0.3
+   ],
+   [
+    302,
+    "click",
+    1.1,
+    0.3
+   ],
+   [
+    304,
+    "swish",
+    0.5,
+    0.3
+   ],
+   [
+    352,
+    "click",
+    1.1,
+    0.35
+   ],
+   [
+    354,
+    "chime",
+    0.5,
+    0.3
+   ],
+   [
+    394,
+    "whoosh",
+    0.8
+   ],
+   [
+    409,
+    "paper",
+    1.1,
+    0.3
+   ],
+   [
+    418,
+    "paper",
+    1.0,
+    0.3
+   ],
+   [
+    428,
+    "swish",
+    0.7,
+    0.5
+   ],
+   [
+    440,
+    "swish",
+    0.5,
+    0.5
+   ],
+   [
+    451,
+    "paper",
+    0.9,
+    0.3
+   ],
+   [
+    462,
+    "paper",
+    0.6,
+    0.3
+   ],
+   [
+    471,
+    "pen",
+    0.8,
+    0.35
+   ],
+   [
+    476,
+    "click",
+    1.2,
+    -0.1
+   ],
+   [
+    478,
+    "chime",
+    0.9,
+    -0.1
+   ],
+   [
+    481,
+    "pen",
+    0.8,
+    0.35
+   ],
+   [
+    491,
+    "pen",
+    0.9,
+    0.3
+   ],
+   [
+    520,
+    "whoosh",
+    0.8
+   ],
+   [
+    534,
+    "knock",
+    0.8,
+    -0.5
+   ],
+   [
+    539,
+    "knock",
+    0.8,
+    -0.34
+   ],
+   [
+    544,
+    "knock",
+    0.8,
+    -0.18
+   ],
+   [
+    549,
+    "knock",
+    0.8,
+    -0.02
+   ],
+   [
+    554,
+    "knock",
+    0.8,
+    0.14
+   ],
+   [
+    559,
+    "knock",
+    0.8,
+    0.3
+   ],
+   [
+    564,
+    "knock",
+    0.8,
+    0.46
+   ],
+   [
+    572,
+    "pen",
+    1,
+    -0.5
+   ],
+   [
+    581,
+    "pen",
+    1,
+    -0.2
+   ],
+   [
+    590,
+    "pen",
+    1,
+    0.1
+   ],
+   [
+    599,
+    "pen",
+    1,
+    0.4
+   ],
+   [
+    608,
+    "pen",
+    0.9,
+    0.6
+   ],
+   [
+    614,
+    "chime",
+    1,
+    0
+   ]
+  ]
+ }
+}

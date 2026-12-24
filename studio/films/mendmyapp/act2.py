@@ -1,0 +1,9 @@
+"""second cut, step 3: two people, one app. Before the repair Ben's phone also gets Ana's booking; after it, each gets their own. The app's own 'Two people' page."""
+CSS = '''.top,.intro,.tabs,.foot,.help,.skip,#tourBar,.pintro,.tag,.req,.tries,.pbar label,.pbar select{display:none!important} ::-webkit-scrollbar{display:none} html{scroll-behavior:auto!important} body{overflow:hidden;background:var(--sheet)!important} main{padding:0!important} .sheet{border:0!important;padding:16px 24px!important} .pbar{margin:0 0 12px!important} .pgrid{display:block!important;margin:0!important} .phones{max-width:none!important;gap:26px!important}
+.flip button{font-size:23px!important;min-height:50px!important;padding:6px 22px!important} .phone figcaption{font-size:25px!important;margin-bottom:6px!important} .screen{padding:12px!important;display:block!important;height:372px;overflow:hidden} .screen::before,.screen::after{display:none!important} .card{padding:8px 16px!important;margin:0 0 10px!important} .card .of{font-size:22px!important;font-weight:800!important;margin:0!important} .card dl div{display:grid!important;grid-template-columns:130px 1fr;align-items:baseline} .card dt{font-size:19px!important;margin:0!important} .card dd{font-size:21px!important;margin:0!important;line-height:1.35!important} .card dl div:nth-child(n+4){display:none!important} .press{outline:5px solid var(--orange)!important;outline-offset:1px}'''
+FIX = 62
+def start(p):
+    p.add_style_tag(content=CSS); p.evaluate("()=>{const A=MMA.app;A.load('walks');A.tab('people');MMA.people.set({after:false,table:'public.bookings'});scrollTo(0,0)}")
+def at(p, f):
+    if f == FIX - 8: p.evaluate("()=>document.querySelector('[data-pv=\"1\"]').classList.add('press')")
+    if f == FIX: p.evaluate("()=>{MMA.people.set({after:true,table:'public.bookings'});scrollTo(0,0)}")

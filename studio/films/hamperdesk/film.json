@@ -1,0 +1,479 @@
+{
+ "name": "HamperDesk",
+ "font": "'Young Serif'",
+ "font_css": [
+  "/home/claude/biz/sites/hamperdesk/font-head.css",
+  "/home/claude/biz/sites/hamperdesk/font-text.css"
+ ],
+ "css": ".cap{font-weight:400;letter-spacing:-.01em;line-height:1.1}.ln{padding-top:.02em}#note{font-family:Figtree;background:#f7e4ae;color:#15241c;font-weight:600;border-radius:5px}body .cap{font-size:74px;font-weight:400;letter-spacing:-.012em}",
+ "shots": [
+  {
+   "src": "hook",
+   "len": 126
+  },
+  {
+   "src": "tool",
+   "len": 240,
+   "in": "wipe",
+   "wipe": [
+    1450,
+    470
+   ],
+   "ui": {
+    "frames": "ui_tool",
+    "screen": "laptop"
+   },
+   "zoom": [
+    1,
+    1.03
+   ]
+  },
+  {
+   "src": "win",
+   "len": 120,
+   "in": "up"
+  },
+  {
+   "src": "name",
+   "len": 126,
+   "in": "wipe",
+   "wipe": [
+    960,
+    560
+   ],
+   "hold": [
+    [
+     4,
+     52
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "from": 6,
+   "to": 64,
+   "html": "Forty hampers.<br>Forty addresses.<br><span style='font-family:\"Noto Sans CJK HK\";font-weight:700;font-size:31px;color:#fff6e2;letter-spacing:.02em'>四十個禮籃，四十個地址</span>",
+   "pos": "tl",
+   "style": "color:#fff6e2"
+  },
+  {
+   "from": 68,
+   "to": 118,
+   "html": "One WhatsApp chat.<br><span style='font-family:\"Noto Sans CJK HK\";font-weight:700;font-size:31px;color:#fff6e2;letter-spacing:.02em'>全靠一個 WhatsApp 對話</span>",
+   "pos": "tl",
+   "style": "color:#f2cf78"
+  },
+  {
+   "from": 134,
+   "to": 192,
+   "html": "Paste the list<br>from Excel.<br><span style='font-family:\"Noto Sans CJK HK\";font-weight:700;font-size:33px;color:#123a2b;letter-spacing:.02em'>直接貼上 Excel 名單</span>",
+   "pos": "tl",
+   "style": "color:#123a2b"
+  },
+  {
+   "from": 202,
+   "to": 358,
+   "html": "Gift tags, then<br>address labels.<br><span style='font-family:\"Noto Sans CJK HK\";font-weight:700;font-size:33px;color:#123a2b;letter-spacing:.02em'>即時變成禮物吊牌和地址標籤</span>",
+   "pos": "tl",
+   "style": "color:#123a2b"
+  },
+  {
+   "from": 378,
+   "to": 480,
+   "html": "Forty hampers.<br>Every one tagged.<br><span style='font-family:\"Noto Sans CJK HK\";font-weight:700;font-size:33px;color:#123a2b;letter-spacing:.02em'>四十個禮籃，個個掛好名牌</span>",
+   "pos": "tl",
+   "style": "color:#123a2b;font-size:70px"
+  },
+  {
+   "from": 540,
+   "to": 611,
+   "out": 0,
+   "html": "Company gift orders, from first message to last label.",
+   "pos": "bc",
+   "style": "color:#fff6e2;font-size:54px;bottom:128px"
+  },
+  {
+   "from": 556,
+   "to": 611,
+   "out": 0,
+   "html": "<span style='display:inline-block;background:#f2cf78;color:#123a2b;padding:11px 28px;border-radius:7px'>gabiquene-hamperdesk.static.hf.space</span>",
+   "pos": "bc",
+   "style": "font-family:Figtree;font-weight:700;font-size:31px;letter-spacing:0;bottom:44px"
+  }
+ ],
+ "note": "Sample data",
+ "note_at": [
+  126,
+  486
+ ],
+ "poster": 596,
+ "audio": {
+  "bpm": 114,
+  "key": "D",
+  "mood": "warm",
+  "seed": 6,
+  "parts": [
+   [
+    0,
+    "still"
+   ],
+   [
+    126,
+    "groove"
+   ],
+   [
+    366,
+    "full"
+   ],
+   [
+    486,
+    "end"
+   ]
+  ],
+  "events": [
+   [
+    2,
+    "paper",
+    0.7,
+    -0.2
+   ],
+   [
+    6,
+    "swish",
+    0.6,
+    0.1
+   ],
+   [
+    10,
+    "buzz",
+    0.8,
+    0.45
+   ],
+   [
+    11,
+    "pop",
+    0.9,
+    0.45
+   ],
+   [
+    21,
+    "paper",
+    0.6,
+    0
+   ],
+   [
+    28,
+    "buzz",
+    0.8,
+    0.45
+   ],
+   [
+    29,
+    "pop",
+    0.9,
+    0.45
+   ],
+   [
+    36,
+    "paper",
+    0.7,
+    -0.3
+   ],
+   [
+    44,
+    "buzz",
+    0.8,
+    0.45
+   ],
+   [
+    45,
+    "pop",
+    0.9,
+    0.45
+   ],
+   [
+    52,
+    "paper",
+    0.6,
+    0.1
+   ],
+   [
+    60,
+    "buzz",
+    0.8,
+    0.45
+   ],
+   [
+    61,
+    "pop",
+    0.9,
+    0.45
+   ],
+   [
+    68,
+    "paper",
+    0.7,
+    -0.2
+   ],
+   [
+    82,
+    "paper",
+    0.6,
+    0.2
+   ],
+   [
+    96,
+    "paper",
+    0.6,
+    -0.1
+   ],
+   [
+    126,
+    "whoosh",
+    0.9
+   ],
+   [
+    140,
+    "paper",
+    1.1,
+    0.2
+   ],
+   [
+    176,
+    "click",
+    1.1,
+    0.2
+   ],
+   [
+    192,
+    "swish",
+    0.6,
+    0.2
+   ],
+   [
+    196,
+    "pop",
+    0.75,
+    -0.3
+   ],
+   [
+    202,
+    "pop",
+    0.75,
+    -0.18
+   ],
+   [
+    208,
+    "pop",
+    0.75,
+    -0.06
+   ],
+   [
+    214,
+    "pop",
+    0.75,
+    0.06
+   ],
+   [
+    220,
+    "pop",
+    0.75,
+    0.18
+   ],
+   [
+    226,
+    "pop",
+    0.75,
+    0.3
+   ],
+   [
+    232,
+    "pop",
+    0.75,
+    0.42
+   ],
+   [
+    284,
+    "click",
+    1,
+    0.3
+   ],
+   [
+    288,
+    "stamp",
+    0.8,
+    0.2
+   ],
+   [
+    310,
+    "paper",
+    0.7,
+    0.2
+   ],
+   [
+    332,
+    "paper",
+    0.5,
+    0.3
+   ],
+   [
+    364,
+    "whoosh",
+    0.8
+   ],
+   [
+    381,
+    "pop",
+    0.8,
+    0.28
+   ],
+   [
+    391,
+    "pop",
+    0.8,
+    0.16000000000000003
+   ],
+   [
+    400,
+    "pop",
+    0.8,
+    0.040000000000000036
+   ],
+   [
+    409,
+    "pop",
+    0.8,
+    -0.07999999999999996
+   ],
+   [
+    419,
+    "pop",
+    0.8,
+    -0.19999999999999996
+   ],
+   [
+    429,
+    "pop",
+    0.8,
+    -0.31999999999999995
+   ],
+   [
+    438,
+    "pop",
+    0.8,
+    -0.43999999999999995
+   ],
+   [
+    447,
+    "pop",
+    0.8,
+    -0.5599999999999999
+   ],
+   [
+    457,
+    "pop",
+    1.2,
+    0.4
+   ],
+   [
+    459,
+    "chime",
+    0.8,
+    0.3
+   ],
+   [
+    460,
+    "cheer",
+    0.45
+   ],
+   [
+    484,
+    "whoosh",
+    0.8
+   ],
+   [
+    501,
+    "knock",
+    0.7,
+    -0.6
+   ],
+   [
+    504,
+    "knock",
+    0.7,
+    -0.47
+   ],
+   [
+    508,
+    "knock",
+    0.7,
+    -0.33999999999999997
+   ],
+   [
+    511,
+    "knock",
+    0.7,
+    -0.20999999999999996
+   ],
+   [
+    515,
+    "knock",
+    0.7,
+    -0.07999999999999996
+   ],
+   [
+    518,
+    "knock",
+    0.7,
+    0.050000000000000044
+   ],
+   [
+    518,
+    "zip",
+    0.7,
+    -0.3
+   ],
+   [
+    521,
+    "knock",
+    0.7,
+    0.18000000000000005
+   ],
+   [
+    525,
+    "knock",
+    0.7,
+    0.31000000000000005
+   ],
+   [
+    528,
+    "knock",
+    0.7,
+    0.44000000000000006
+   ],
+   [
+    532,
+    "knock",
+    0.7,
+    0.57
+   ],
+   [
+    544,
+    "swish",
+    0.7
+   ],
+   [
+    559,
+    "pop",
+    1.2,
+    0.1
+   ],
+   [
+    562,
+    "chime",
+    0.9
+   ]
+  ]
+ }
+}

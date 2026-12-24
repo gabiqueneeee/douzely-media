@@ -1,0 +1,728 @@
+{
+ "name": "SquadBook",
+ "font": "'Barlow Condensed'",
+ "font_css": [
+  "/home/claude/biz/sites/squadbook/fonts.css"
+ ],
+ "css": "body .cap{font-weight:700;font-size:100px;line-height:1;letter-spacing:-.005em}.ln:has(.zh){font-size:38px;line-height:1.35;margin-top:14px}.zh{text-shadow:0 1px 10px #071e6388;font-family:'Noto Sans CJK HK';font-weight:700;letter-spacing:.03em}#note{font-family:Barlow;font-weight:600;background:#F4F7FC;color:#071E63;border-radius:4px}",
+ "shots": [
+  {
+   "src": "hook",
+   "len": 126,
+   "hold": []
+  },
+  {
+   "src": "tool",
+   "len": 258,
+   "in": "wipe",
+   "wipe": [
+    1330,
+    520
+   ],
+   "ui": {
+    "frames": "ui_tool",
+    "screen": "phone"
+   },
+   "zoom": [
+    1,
+    1.03
+   ]
+  },
+  {
+   "src": "win",
+   "len": 122,
+   "in": "up"
+  },
+  {
+   "src": "name",
+   "len": 130,
+   "in": "wipe",
+   "wipe": [
+    960,
+    560
+   ],
+   "hold": [
+    [
+     2,
+     46
+    ]
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "from": 4,
+   "to": 60,
+   "html": "Who is coming?<br><span class='zh'>誰會來？</span>",
+   "pos": "tl",
+   "style": "color:#fff;top:58px"
+  },
+  {
+   "from": 64,
+   "to": 118,
+   "html": "Who has paid?<br><span class='zh' style='color:#fff'>誰付了款？</span>",
+   "pos": "tl",
+   "style": "color:#FFD60A;top:58px"
+  },
+  {
+   "from": 138,
+   "to": 254,
+   "html": "Tick them off<br>at the pitch.<br><span class='zh'>在場邊即時點名</span>",
+   "pos": "tl",
+   "style": "color:#fff;top:72px"
+  },
+  {
+   "from": 264,
+   "to": 376,
+   "html": "The office sees<br>who has paid.<br><span class='zh'>辦公室一看便知誰已付款</span>",
+   "pos": "tl",
+   "style": "color:#fff;top:72px"
+  },
+  {
+   "from": 430,
+   "to": 500,
+   "html": "Eleven names, eleven ticks.<br><span class='zh' style='text-shadow:none'>十一個名字，個個打了剔</span>",
+   "pos": "tl",
+   "style": "color:#071E63;top:52px"
+  },
+  {
+   "from": 562,
+   "to": 635,
+   "out": 0,
+   "html": "Sign-ups, payments and attendance on one page.",
+   "pos": "bc",
+   "style": "color:#fff;font-size:62px;bottom:104px"
+  },
+  {
+   "from": 574,
+   "to": 635,
+   "out": 0,
+   "html": "<span style='display:inline-block;background:#FFD60A;color:#071E63;padding:9px 26px 10px;border-radius:5px'>gabiquene-squadbook.static.hf.space</span>",
+   "pos": "bc",
+   "style": "font-family:Barlow;font-weight:600;font-size:32px;letter-spacing:0;bottom:28px;line-height:1.1"
+  }
+ ],
+ "note": "Sample data",
+ "note_at": [
+  126,
+  384
+ ],
+ "poster": 618,
+ "audio": {
+  "bpm": 116,
+  "key": "G",
+  "mood": "bright",
+  "seed": 4,
+  "parts": [
+   [
+    0,
+    "still"
+   ],
+   [
+    126,
+    "groove"
+   ],
+   [
+    384,
+    "full"
+   ],
+   [
+    506,
+    "end"
+   ]
+  ],
+  "events": [
+   [
+    1,
+    "whoosh",
+    0.6,
+    0.3
+   ],
+   [
+    5,
+    "paper",
+    0.75,
+    0.35
+   ],
+   [
+    10,
+    "paper",
+    0.75,
+    0.29
+   ],
+   [
+    14,
+    "paper",
+    0.75,
+    0.23
+   ],
+   [
+    19,
+    "paper",
+    0.75,
+    0.17
+   ],
+   [
+    23,
+    "paper",
+    0.75,
+    0.11
+   ],
+   [
+    28,
+    "paper",
+    0.75,
+    0.05
+   ],
+   [
+    33,
+    "paper",
+    0.75,
+    -0.01
+   ],
+   [
+    37,
+    "paper",
+    0.75,
+    -0.07
+   ],
+   [
+    42,
+    "paper",
+    0.75,
+    -0.13
+   ],
+   [
+    46,
+    "paper",
+    0.75,
+    -0.19
+   ],
+   [
+    51,
+    "paper",
+    0.75,
+    -0.25
+   ],
+   [
+    56,
+    "paper",
+    0.75,
+    -0.31
+   ],
+   [
+    60,
+    "paper",
+    0.75,
+    -0.37
+   ],
+   [
+    60,
+    "swish",
+    0.6,
+    -0.3
+   ],
+   [
+    108,
+    "swish",
+    0.5,
+    0.3
+   ],
+   [
+    124,
+    "whoosh",
+    0.9
+   ],
+   [
+    152,
+    "pen",
+    1.1,
+    0.25
+   ],
+   [
+    162,
+    "pen",
+    1.1,
+    0.25
+   ],
+   [
+    172,
+    "pen",
+    1.1,
+    0.25
+   ],
+   [
+    182,
+    "pen",
+    1.1,
+    0.25
+   ],
+   [
+    192,
+    "pen",
+    1.1,
+    0.25
+   ],
+   [
+    202,
+    "pen",
+    1.1,
+    0.25
+   ],
+   [
+    212,
+    "pen",
+    1.1,
+    0.25
+   ],
+   [
+    222,
+    "pen",
+    1.1,
+    0.25
+   ],
+   [
+    232,
+    "pen",
+    1.1,
+    0.25
+   ],
+   [
+    160,
+    "ball",
+    0.75,
+    -0.7
+   ],
+   [
+    170,
+    "ball",
+    0.75,
+    -0.58
+   ],
+   [
+    180,
+    "ball",
+    0.75,
+    -0.46
+   ],
+   [
+    190,
+    "ball",
+    0.75,
+    -0.34
+   ],
+   [
+    210,
+    "ball",
+    0.75,
+    -0.22
+   ],
+   [
+    220,
+    "ball",
+    0.75,
+    -0.1
+   ],
+   [
+    230,
+    "ball",
+    0.75,
+    0.02
+   ],
+   [
+    240,
+    "ball",
+    0.75,
+    0.14
+   ],
+   [
+    260,
+    "click",
+    1.1,
+    0.3
+   ],
+   [
+    262,
+    "swish",
+    0.6,
+    0.2
+   ],
+   [
+    296,
+    "click",
+    1.1,
+    0.2
+   ],
+   [
+    299,
+    "paper",
+    0.7,
+    0.2
+   ],
+   [
+    338,
+    "click",
+    1.1,
+    0.3
+   ],
+   [
+    340,
+    "tick",
+    0.8,
+    0.2
+   ],
+   [
+    342,
+    "tick",
+    0.8,
+    0.2
+   ],
+   [
+    344,
+    "tick",
+    0.8,
+    0.2
+   ],
+   [
+    346,
+    "tick",
+    0.8,
+    0.2
+   ],
+   [
+    344,
+    "chime",
+    0.8,
+    0.2
+   ],
+   [
+    382,
+    "whoosh",
+    0.8
+   ],
+   [
+    396,
+    "knock",
+    0.7,
+    -0.7
+   ],
+   [
+    399,
+    "pen",
+    0.8,
+    -0.7
+   ],
+   [
+    403,
+    "pop",
+    0.35,
+    -0.7
+   ],
+   [
+    403,
+    "knock",
+    0.7,
+    -0.56
+   ],
+   [
+    406,
+    "pen",
+    0.8,
+    -0.56
+   ],
+   [
+    410,
+    "pop",
+    0.35,
+    -0.56
+   ],
+   [
+    409,
+    "knock",
+    0.7,
+    -0.42
+   ],
+   [
+    412,
+    "pen",
+    0.8,
+    -0.42
+   ],
+   [
+    416,
+    "pop",
+    0.35,
+    -0.42
+   ],
+   [
+    416,
+    "knock",
+    0.7,
+    -0.28
+   ],
+   [
+    419,
+    "pen",
+    0.8,
+    -0.28
+   ],
+   [
+    423,
+    "pop",
+    0.35,
+    -0.28
+   ],
+   [
+    422,
+    "knock",
+    0.7,
+    -0.14
+   ],
+   [
+    425,
+    "pen",
+    0.8,
+    -0.14
+   ],
+   [
+    429,
+    "pop",
+    0.35,
+    -0.14
+   ],
+   [
+    429,
+    "knock",
+    0.7,
+    0.0
+   ],
+   [
+    432,
+    "pen",
+    0.8,
+    0.0
+   ],
+   [
+    436,
+    "pop",
+    0.35,
+    0.0
+   ],
+   [
+    436,
+    "knock",
+    0.7,
+    0.14
+   ],
+   [
+    439,
+    "pen",
+    0.8,
+    0.14
+   ],
+   [
+    443,
+    "pop",
+    0.35,
+    0.14
+   ],
+   [
+    442,
+    "knock",
+    0.7,
+    0.28
+   ],
+   [
+    445,
+    "pen",
+    0.8,
+    0.28
+   ],
+   [
+    449,
+    "pop",
+    0.35,
+    0.28
+   ],
+   [
+    449,
+    "knock",
+    0.7,
+    0.42
+   ],
+   [
+    452,
+    "pen",
+    0.8,
+    0.42
+   ],
+   [
+    456,
+    "pop",
+    0.35,
+    0.42
+   ],
+   [
+    455,
+    "knock",
+    0.7,
+    0.56
+   ],
+   [
+    458,
+    "pen",
+    0.8,
+    0.56
+   ],
+   [
+    462,
+    "pop",
+    0.35,
+    0.56
+   ],
+   [
+    462,
+    "knock",
+    0.7,
+    0.7
+   ],
+   [
+    465,
+    "pen",
+    0.8,
+    0.7
+   ],
+   [
+    469,
+    "pop",
+    0.35,
+    0.7
+   ],
+   [
+    452,
+    "ball",
+    0.6,
+    -0.6
+   ],
+   [
+    488,
+    "ball",
+    0.8,
+    0.1
+   ],
+   [
+    475,
+    "chime",
+    0.7,
+    0
+   ],
+   [
+    504,
+    "whoosh",
+    0.8
+   ],
+   [
+    509,
+    "knock",
+    0.75,
+    -0.6
+   ],
+   [
+    512,
+    "knock",
+    0.75,
+    -0.45
+   ],
+   [
+    516,
+    "knock",
+    0.75,
+    -0.3
+   ],
+   [
+    519,
+    "knock",
+    0.75,
+    -0.15
+   ],
+   [
+    523,
+    "knock",
+    0.75,
+    0.0
+   ],
+   [
+    526,
+    "knock",
+    0.75,
+    0.15
+   ],
+   [
+    529,
+    "knock",
+    0.75,
+    0.3
+   ],
+   [
+    533,
+    "knock",
+    0.75,
+    0.45
+   ],
+   [
+    536,
+    "knock",
+    0.75,
+    0.6
+   ],
+   [
+    526,
+    "stamp",
+    1.0,
+    -0.6
+   ],
+   [
+    540,
+    "stamp",
+    1.0,
+    0.6
+   ],
+   [
+    555,
+    "ball",
+    1.0,
+    0.5
+   ],
+   [
+    560,
+    "ball",
+    0.5,
+    0.5
+   ],
+   [
+    563,
+    "whistle",
+    0.55,
+    0
+   ],
+   [
+    564,
+    "pop",
+    1.0,
+    -0.6
+   ],
+   [
+    568,
+    "pop",
+    1.0,
+    0.6
+   ],
+   [
+    566,
+    "cheer",
+    0.8,
+    0
+   ]
+  ]
+ }
+}

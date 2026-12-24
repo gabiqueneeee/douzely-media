@@ -1,0 +1,756 @@
+{
+ "name": "OpenDayKit",
+ "font": "'Baloo 2'",
+ "font_css": [
+  "/home/claude/biz/sites/opendaykit/fonts-head.css",
+  "/home/claude/biz/sites/opendaykit/fonts-text.css"
+ ],
+ "css": "body .cap{font-weight:700;font-size:82px;line-height:1.0;letter-spacing:-.012em}.ln:has(.zh){font-size:35px;line-height:1.35;margin-top:10px}.zh{font-family:'Noto Sans CJK HK';font-weight:700;letter-spacing:.02em}#note{font-family:'Nunito Sans';font-weight:700;background:#FFC93C;color:#26324F;border-radius:5px;font-size:21px}",
+ "shots": [
+  {
+   "src": "hook",
+   "len": 126,
+   "hold": [
+    [
+     5,
+     18
+    ],
+    [
+     31,
+     44
+    ],
+    [
+     57,
+     70
+    ],
+    [
+     83,
+     96
+    ]
+   ]
+  },
+  {
+   "src": "tool",
+   "len": 282,
+   "in": "wipe",
+   "wipe": [
+    1370,
+    560
+   ],
+   "ui": {
+    "frames": "ui_tool",
+    "screen": "phone"
+   },
+   "zoom": [
+    1,
+    1.02
+   ],
+   "hold": [
+    [
+     2,
+     50
+    ]
+   ]
+  },
+  {
+   "src": "win",
+   "len": 120,
+   "in": "up",
+   "hold": [
+    [
+     46,
+     84
+    ]
+   ]
+  },
+  {
+   "src": "name",
+   "len": 126,
+   "in": "wipe",
+   "wipe": [
+    1250,
+    720
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "from": 6,
+   "to": 58,
+   "html": "The same<br>question.<br><span class='zh' style='color:#26324F'>同一條問題</span>",
+   "pos": "tl",
+   "style": "color:#26324F;top:76px"
+  },
+  {
+   "from": 64,
+   "to": 118,
+   "html": "In four<br>languages.<br><span class='zh' style='color:#26324F'>四種語言</span>",
+   "pos": "tl",
+   "style": "color:#C22F1C;top:76px"
+  },
+  {
+   "from": 136,
+   "to": 238,
+   "html": "One tap.<br>Their language.<br><span class='zh' style='color:#26324F'>一按，整頁轉用家長的語言</span>",
+   "pos": "tl",
+   "style": "color:#26324F;top:132px"
+  },
+  {
+   "from": 250,
+   "to": 402,
+   "html": "They book.<br>The school sees it.<br><span class='zh' style='color:#26324F'>家長預約，學校即時看到</span>",
+   "pos": "tl",
+   "style": "color:#26324F;top:132px"
+  },
+  {
+   "from": 424,
+   "to": 522,
+   "html": "Every family,<br>on one list.<br><span class='zh' style='color:#26324F'>所有家庭，一張名單</span>",
+   "pos": "tl",
+   "style": "color:#26324F;top:84px"
+  },
+  {
+   "from": 594,
+   "to": 653,
+   "out": 0,
+   "html": "Visits and questions, in four languages.",
+   "pos": "bc",
+   "style": "color:#fff;font-size:64px;bottom:106px"
+  },
+  {
+   "from": 608,
+   "to": 653,
+   "out": 0,
+   "html": "<span style='display:inline-block;background:#FFC93C;color:#26324F;padding:11px 28px;border-radius:7px'>gabiquene-opendaykit.static.hf.space</span>",
+   "pos": "bc",
+   "style": "font-family:'Nunito Sans';font-weight:700;font-size:32px;letter-spacing:0;bottom:30px;line-height:1.1"
+  }
+ ],
+ "note": "Sample data",
+ "note_at": [
+  126,
+  528
+ ],
+ "poster": 642,
+ "audio": {
+  "bpm": 112,
+  "key": "C",
+  "mood": "toy",
+  "seed": 7,
+  "parts": [
+   [
+    0,
+    "still"
+   ],
+   [
+    126,
+    "groove"
+   ],
+   [
+    408,
+    "full"
+   ],
+   [
+    588,
+    "end"
+   ]
+  ],
+  "events": [
+   [
+    3,
+    "bell",
+    0.55,
+    0.35
+   ],
+   [
+    6,
+    "bell",
+    0.5,
+    0.35
+   ],
+   [
+    7,
+    "pop",
+    0.9,
+    0.35
+   ],
+   [
+    18,
+    "paper",
+    0.7,
+    -0.05
+   ],
+   [
+    29,
+    "bell",
+    0.55,
+    0.35
+   ],
+   [
+    32,
+    "bell",
+    0.5,
+    0.35
+   ],
+   [
+    33,
+    "pop",
+    0.9,
+    0.35
+   ],
+   [
+    44,
+    "paper",
+    0.7,
+    -0.05
+   ],
+   [
+    55,
+    "bell",
+    0.55,
+    0.35
+   ],
+   [
+    58,
+    "bell",
+    0.5,
+    0.35
+   ],
+   [
+    59,
+    "pop",
+    0.9,
+    0.35
+   ],
+   [
+    70,
+    "paper",
+    0.7,
+    -0.05
+   ],
+   [
+    81,
+    "bell",
+    0.55,
+    0.35
+   ],
+   [
+    84,
+    "bell",
+    0.5,
+    0.35
+   ],
+   [
+    85,
+    "pop",
+    0.9,
+    0.35
+   ],
+   [
+    96,
+    "paper",
+    0.7,
+    -0.05
+   ],
+   [
+    124,
+    "whoosh",
+    0.8
+   ],
+   [
+    134,
+    "knock",
+    0.35,
+    -0.5
+   ],
+   [
+    143,
+    "knock",
+    0.35,
+    -0.42
+   ],
+   [
+    148,
+    "click",
+    1.0,
+    0.25
+   ],
+   [
+    150,
+    "swish",
+    0.5,
+    0.6
+   ],
+   [
+    152,
+    "knock",
+    0.35,
+    -0.33999999999999997
+   ],
+   [
+    157,
+    "knock",
+    0.6,
+    0.6
+   ],
+   [
+    161,
+    "knock",
+    0.35,
+    -0.26
+   ],
+   [
+    170,
+    "click",
+    1.0,
+    0.25
+   ],
+   [
+    170,
+    "knock",
+    0.35,
+    -0.18
+   ],
+   [
+    172,
+    "swish",
+    0.5,
+    0.6
+   ],
+   [
+    179,
+    "knock",
+    0.35,
+    -0.09999999999999998
+   ],
+   [
+    179,
+    "knock",
+    0.6,
+    0.6
+   ],
+   [
+    192,
+    "click",
+    1.0,
+    0.25
+   ],
+   [
+    194,
+    "swish",
+    0.5,
+    0.6
+   ],
+   [
+    201,
+    "knock",
+    0.6,
+    0.6
+   ],
+   [
+    214,
+    "click",
+    1.0,
+    0.25
+   ],
+   [
+    216,
+    "swish",
+    0.5,
+    0.6
+   ],
+   [
+    223,
+    "knock",
+    0.6,
+    0.6
+   ],
+   [
+    252,
+    "click",
+    1,
+    0.25
+   ],
+   [
+    278,
+    "click",
+    1,
+    0.25
+   ],
+   [
+    316,
+    "click",
+    1.1,
+    0.25
+   ],
+   [
+    319,
+    "chime",
+    0.8,
+    0.2
+   ],
+   [
+    322,
+    "swish",
+    0.6,
+    0.25
+   ],
+   [
+    358,
+    "pop",
+    0.6,
+    0.3
+   ],
+   [
+    366,
+    "click",
+    1.1,
+    0.35
+   ],
+   [
+    369,
+    "ding",
+    0.6,
+    0.3
+   ],
+   [
+    406,
+    "whoosh",
+    0.8
+   ],
+   [
+    414,
+    "creak",
+    0.9,
+    -0.1
+   ],
+   [
+    430,
+    "click",
+    1.1,
+    0.1
+   ],
+   [
+    439,
+    "click",
+    1.1,
+    0.35
+   ],
+   [
+    444,
+    "knock",
+    0.6,
+    0.1
+   ],
+   [
+    448,
+    "click",
+    1.1,
+    0.1
+   ],
+   [
+    454,
+    "pop",
+    0.9,
+    0
+   ],
+   [
+    456,
+    "click",
+    1.1,
+    0.35
+   ],
+   [
+    463,
+    "pop",
+    0.9,
+    -0.5
+   ],
+   [
+    464,
+    "click",
+    1.1,
+    0.2
+   ],
+   [
+    466,
+    "tick",
+    0.7,
+    0.05
+   ],
+   [
+    469,
+    "tick",
+    0.7,
+    0.07
+   ],
+   [
+    471,
+    "pop",
+    0.9,
+    0.1
+   ],
+   [
+    473,
+    "tick",
+    0.7,
+    0.09
+   ],
+   [
+    476,
+    "tick",
+    0.7,
+    0.11
+   ],
+   [
+    479,
+    "pop",
+    0.9,
+    0.4
+   ],
+   [
+    480,
+    "tick",
+    0.7,
+    0.05
+   ],
+   [
+    482,
+    "rise",
+    0.5,
+    -0.6
+   ],
+   [
+    483,
+    "pen",
+    0.7,
+    0.3
+   ],
+   [
+    483,
+    "tick",
+    0.7,
+    0.07
+   ],
+   [
+    486,
+    "tick",
+    0.7,
+    0.09
+   ],
+   [
+    490,
+    "pen",
+    0.7,
+    0.3
+   ],
+   [
+    490,
+    "tick",
+    0.7,
+    0.11
+   ],
+   [
+    493,
+    "tick",
+    0.7,
+    0.05
+   ],
+   [
+    494,
+    "cheer",
+    0.4
+   ],
+   [
+    497,
+    "pen",
+    0.7,
+    0.3
+   ],
+   [
+    497,
+    "tick",
+    0.7,
+    0.07
+   ],
+   [
+    500,
+    "tick",
+    0.7,
+    0.09
+   ],
+   [
+    503,
+    "tick",
+    0.7,
+    0.11
+   ],
+   [
+    507,
+    "drop",
+    0.7,
+    -0.5
+   ],
+   [
+    507,
+    "tick",
+    0.7,
+    0.05
+   ],
+   [
+    510,
+    "tick",
+    0.7,
+    0.07
+   ],
+   [
+    526,
+    "whoosh",
+    0.8
+   ],
+   [
+    531,
+    "whistle",
+    0.55,
+    0.5
+   ],
+   [
+    532,
+    "knock",
+    0.4,
+    0.6
+   ],
+   [
+    536,
+    "knock",
+    0.4,
+    0.5
+   ],
+   [
+    540,
+    "knock",
+    0.4,
+    0.39999999999999997
+   ],
+   [
+    547,
+    "knock",
+    0.4,
+    0.29999999999999993
+   ],
+   [
+    552,
+    "knock",
+    0.4,
+    0.19999999999999996
+   ],
+   [
+    557,
+    "knock",
+    0.4,
+    0.09999999999999998
+   ],
+   [
+    568,
+    "knock",
+    0.4,
+    -1.1102230246251565e-16
+   ],
+   [
+    572,
+    "whistle",
+    0.35,
+    0.1
+   ],
+   [
+    574,
+    "knock",
+    0.4,
+    -0.10000000000000009
+   ],
+   [
+    580,
+    "knock",
+    0.4,
+    -0.20000000000000007
+   ],
+   [
+    595,
+    "knock",
+    0.4,
+    -0.30000000000000004
+   ],
+   [
+    598,
+    "pop",
+    0.55,
+    -0.6
+   ],
+   [
+    601,
+    "pop",
+    0.55,
+    -0.47
+   ],
+   [
+    602,
+    "knock",
+    0.4,
+    -0.4
+   ],
+   [
+    604,
+    "pop",
+    0.55,
+    -0.33999999999999997
+   ],
+   [
+    607,
+    "pop",
+    0.55,
+    -0.20999999999999996
+   ],
+   [
+    610,
+    "pop",
+    0.55,
+    -0.07999999999999996
+   ],
+   [
+    613,
+    "pop",
+    0.55,
+    0.050000000000000044
+   ],
+   [
+    616,
+    "pop",
+    0.55,
+    0.18000000000000005
+   ],
+   [
+    619,
+    "pop",
+    0.55,
+    0.31000000000000005
+   ],
+   [
+    622,
+    "pop",
+    0.55,
+    0.44000000000000006
+   ],
+   [
+    625,
+    "pop",
+    0.55,
+    0.57
+   ],
+   [
+    628,
+    "chime",
+    0.9
+   ]
+  ]
+ }
+}
