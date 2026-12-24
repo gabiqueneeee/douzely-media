@@ -8,9 +8,10 @@
 <meta name="theme-color" content="#dceef9">
 <meta property="og:title" content="LighterShop: a clean-up for Shopify stores">
 <meta property="og:description" content="Unused apps, leftover code, heavy images: weigh your store for free, then decide what goes.">
-<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='13' r='11' fill='%23ff6a55'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23fff'/%3E%3Cpath d='M16 13 L19 9 M13 27 L16 23 L19 27 Z' stroke='%2314304a' stroke-width='2' fill='%2314304a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css-ee62af.css">
+
+<!-- share --><meta property="og:type" content="website"><meta property="og:url" content="https://lightershop.douzely.com/"><meta property="og:image" content="https://douzely.com/m/films/lightershop.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image"><!-- /share -->
 </head>
 <body>
 <div class="air">
@@ -23,7 +24,7 @@
     <div class="words">
       <h1>A lighter Shopify store</h1>
       <p class="intro">For owners whose store has collected apps, pop-ups and old code. We take out what your shop no longer needs. You can weigh it yourself first, free.</p>
-      <div class="go"><a class="btn main" href="app.html">Weigh my shop, free</a><a class="btn" href="tour.html">Watch the 1-minute tour</a></div>
+      <div class="go"><a class="btn main" href="app.html">Weigh my shop, free</a><a data-film href="tour.html" class="btn" >Watch the 1-minute film</a></div>
     </div>
     <div class="show">
       <div class="stage" id="stage"></div>
@@ -123,5 +124,14 @@
   <div class="floor"><div class="wrap"><p>LighterShop, Hong Kong. Not affiliated with Shopify, or with the makers of any app or tool named in the scale.</p><p><a href="app.html">The scale</a> <a href="tour.html">The tour</a></p></div></div>
 </footer>
 <script src="js-b91773.js"></script>
+
+<!-- film -->
+<style>#filmbox{margin:auto;padding:0;border:0;background:#000;color:#fff;width:min(94vw,1180px);max-width:none;border-radius:10px;overflow:hidden}#filmbox::backdrop{background:rgba(0,0,0,.78)}#filmbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}#filmbox div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 14px}#filmbox a,#filmbox button{font-family:inherit;font-weight:600;font-size:17px;line-height:1.3;color:#fff;background:none;border:0;padding:12px 6px;min-height:48px;cursor:pointer;text-decoration:underline;text-underline-offset:5px}#filmbox :focus-visible{outline:3px solid #fff;outline-offset:-3px}</style>
+<dialog id="filmbox" aria-label="Film"><video controls playsinline preload="none" poster="https://douzely.com/m/films/lightershop.jpg" src="https://douzely.com/m/films/lightershop.mp4"></video><div><a id="filmtour" href="#">Try it step by step</a><button type="button" id="filmend">Close</button></div></dialog>
+<script>(function(){var B=document.querySelectorAll('[data-film]'),d=document.getElementById('filmbox'),v=d.querySelector('video'),go=false;if(!B.length||!d.showModal)return;
+B.forEach(function(b){b.addEventListener('click',function(e){if(go){go=false;return}e.preventDefault();e.stopImmediatePropagation();d.showModal();v.play().catch(function(){})},true)});
+document.getElementById('filmtour').addEventListener('click',function(e){e.preventDefault();d.close();go=true;B[0].click()});
+document.getElementById('filmend').addEventListener('click',function(){d.close()});d.addEventListener('close',function(){v.pause()});d.addEventListener('click',function(e){if(e.target===d)d.close()})})()</script>
+<!-- /film -->
 </body>
 </html>
