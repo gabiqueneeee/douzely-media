@@ -26,7 +26,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 20, matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" } }
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: studio }
@@ -46,17 +46,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "seg-${{ steps.n.outputs.n }}", path: /tmp/out, retention-days: 3, if-no-files-found: error }
   join:
-    needs: [plan, draw]
-    if: always() && needs.plan.result == 'success'
+    needs: plan
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { pattern: "seg-*", path: /tmp/in, merge-multiple: true }
       - run: |
           mkdir -p /tmp/in; sudo mkdir -p /home/claude && sudo ln -s "$PWD/studio" /home/claude/biz; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          for r in ${{ needs.plan.outputs.runs }}; do gh run download $r -R ${{ github.repository }} -p 'seg-*' -D /tmp/old/$r; for d in /tmp/old/$r/*/; do cp -rn "$d". /tmp/in/; done; done
-          for s in ${{ needs.plan.outputs.slugs }}; do bash studio/tools/film/join.sh $s "$PWD" || echo "$s is not complete"; done
           git config user.name douzely; git config user.email douzely@users.noreply.github.com
-          git add m/films && git commit -m "Films drawn: ${{ needs.plan.outputs.slugs }}" && git pull --rebase && git push || echo nothing new
+          for r in ${{ needs.plan.outputs.runs }}; do gh run download $r -R ${{ github.repository }} -p 'seg-*' -D /tmp/old/$r; for d in /tmp/old/$r/*/; do cp -r --update=none "$d". /tmp/in/; done; done
+          python3 studio/tools/film/joiner.py ${{ github.repository }} ${{ github.run_id }} ${{ needs.plan.outputs.slugs }}
