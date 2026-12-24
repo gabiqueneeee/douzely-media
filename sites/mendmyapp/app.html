@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who can read your data? The free MendMyApp checker</title>
+<meta name="description" content="Paste the SQL of your app's tables and rules. See what a stranger, another user and the owner can read, add, change and delete, with corrected SQL.">
+<meta name="theme-color" content="#e1e6ea">
+<meta property="og:title" content="Who can read your data?">
+<meta property="og:description" content="A free check for apps built with an AI app builder. Paste your table rules and see who can reach what.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f1e33'/%3E%3Crect x='10' y='5' width='12' height='11' rx='2' fill='%23ff6a13'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css-cc7a68.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the checker</a>
+<header class="top">
+  <a class="mark" href="index.html" aria-label="MendMyApp, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#0f1e33"/><rect x="10" y="5" width="12" height="22" rx="2" fill="#33465f"/><rect x="9" y="5" width="14" height="11" rx="2" fill="#ff6a13"/></svg>MendMyApp</a>
+  <nav aria-label="Site"><a href="index.html#prices">Prices</a><a class="wide" href="index.html#questions">Questions</a></nav>
+</header>
+
+<main id="main">
+  <div class="intro">
+    <h1>Who can read your data?</h1>
+    <p>For apps made with an AI app builder. Paste the SQL of your tables and rules, and see who gets through. It is checked inside this page. What you paste is not sent anywhere.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Checks">
+    <button role="tab" id="t-tables" aria-controls="p-tables" aria-selected="true">Tables</button>
+    <button role="tab" id="t-people" aria-controls="p-people" aria-selected="false" tabindex="-1">Two people</button>
+    <button role="tab" id="t-keys" aria-controls="p-keys" aria-selected="false" tabindex="-1">Keys in code</button>
+  </div>
+
+  <section class="sheet" id="p-tables" role="tabpanel" aria-labelledby="t-tables">
+    <div class="bench">
+      <div class="left">
+        <div class="source">
+          <p class="tag" id="srcTag"></p>
+          <div class="row" id="srcActs">
+            <button class="btn" id="own">Paste my own SQL</button>
+            <button class="plain" id="showSql" aria-expanded="false" aria-controls="edBox">Show the SQL</button>
+          </div>
+        </div>
+        <div id="edBox" class="edbox">
+          <label for="sql" class="edlab">SQL of your tables, rules and functions</label>
+          <div class="ed" id="ed"><pre class="gut" id="gut" aria-hidden="true"></pre><div class="edin"><div class="marks" id="marks" aria-hidden="true"></div><textarea id="sql" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Paste here. Sentences around the SQL do not matter."></textarea></div></div>
+          <div class="row edacts"><button class="btn" id="go">Check this SQL</button><button class="plain" id="clear">Clear my data</button></div>
+          <p class="kept" id="kept" hidden>Your SQL is remembered in this browser only, until you clear it.</p>
+        </div>
+        <details class="how" id="how">
+          <summary>How to get your SQL</summary>
+          <ol>
+            <li>Open your app in its builder and send it this sentence.
+              <p class="ask" id="askText">Show me the complete SQL for all my tables, RLS settings and policies. Include functions, views and storage buckets.</p>
+              <button class="btn small line" id="copyAsk">Copy the sentence</button></li>
+            <li>Copy the whole answer and paste it here.</li>
+          </ol>
+          <p><b>A surer way.</b> The builder's answer can be out of date. If you can open the SQL editor of your database, run this query there instead. It prints what is really in place, reads no rows and changes nothing. Then paste the result here.</p>
+          <button class="btn small line" id="copyDump">Copy the query</button>
+          <p class="fine">Works with Supabase. If your app keeps its data somewhere else, this check cannot read it.</p>
+        </details>
+        <details class="samples" id="sampleBox"><summary>See another sample</summary><div id="samples"></div></details>
+      </div>
+      <div class="right" id="out" tabindex="-1"></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="p-people" role="tabpanel" aria-labelledby="t-people" hidden></section>
+
+  <section class="sheet" id="p-keys" role="tabpanel" aria-labelledby="t-keys" hidden>
+    <div class="bench">
+      <div class="left">
+        <h2>Keys left in the page</h2>
+        <p class="lead">Everything in front-end code can be read by every visitor. Paste yours to see which keys may stay and which must go.</p>
+        <p class="tag" id="keyTag">Sample data, invented</p>
+        <label for="code" class="edlab">Front-end code</label>
+        <textarea id="code" class="plaincode" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Paste a file such as client.ts, or the settings that start with VITE_ or NEXT_PUBLIC_."></textarea>
+        <div class="row edacts"><button class="btn" id="goKeys">Check this code</button><button class="plain" id="ownKeys">Paste my own code</button></div>
+        <p class="kept">Code is never remembered. It is gone when you close this page.</p>
+      </div>
+      <div class="right" id="keysOut" tabindex="-1"></div>
+    </div>
+  </section>
+
+  <section class="help">
+    <h2>Want a person to look?</h2>
+    <div>
+      <p>I read your tables, rules and code, and with your written permission I test the running app with two accounts. You get a plain report. The diagnosis is US$120 for the first three clients, then US$300, and it comes off the price of any fix.</p>
+      <p class="row"><a class="btn" id="mailMe" data-mail="Diagnosis for my app" href="#">Write to Gabriel</a><button class="btn line" data-copy-mail>Copy address</button></p>
+      <p class="fine" id="mailNote">Your own mail program opens. You see everything before it is sent.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>MendMyApp is not affiliated with Lovable, Bolt, Replit, v0, Base44, Supabase or any other company named here. All sample data is invented.</p>
+  <p><a href="index.html">What MendMyApp does and costs</a></p>
+</footer>
+
+<div id="tourBar" hidden></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<section id="report" aria-hidden="true"></section>
+
+<script src="sql-read.js"></script>
+<script src="sql-expr.js"></script>
+<script src="sql-run.js"></script>
+<script src="js-e2186d.js"></script>
+<script src="findings.js"></script>
+<script src="keys.js"></script>
+<script src="js-f1b072.js"></script>
+</body>
+</html>

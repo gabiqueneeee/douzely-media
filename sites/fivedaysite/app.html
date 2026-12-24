@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft your company website | FiveDaySite</title>
+<meta name="description" content="Answer eight short questions. See the first draft of your website in three designs, change any sentence, and keep the file. Free.">
+<meta property="og:title" content="Draft your company website">
+<meta property="og:description" content="Eight short questions, three designs, one website file to keep. Free.">
+<meta name="theme-color" content="#c5c7c4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M 4 4 h 4 v 24 h -4 z' fill='%232f5bff'/%3E%3Cpath d='M 9 4 h 4 v 24 h -4 z' fill='%23e8442e'/%3E%3Cpath d='M 14 4 h 4 v 24 h -4 z' fill='%23f5b800'/%3E%3Cpath d='M 19 4 h 4 v 24 h -4 z' fill='%23d0359b'/%3E%3Cpath d='M 24 4 h 4 v 24 h -4 z' fill='%2300a35b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css" class="f">
+<link rel="stylesheet" href="fonts2.css" class="f">
+<link rel="stylesheet" href="css-2171dc.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">FiveDaySite<span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
+  <nav aria-label="Site"><a href="index.html#price">Prices</a><button type="button" class="link" id="play">Play the tour</button></nav>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Draft your company website</h1>
+    <p>Free. Eight questions, three designs, one file.</p>
+  </div>
+
+  <div class="data" id="data">
+    <p id="dataText" role="status"></p>
+    <div class="dataTools">
+      <button type="button" class="btn solid" id="own">Start my own</button>
+      <label class="pick"><span>Load a sample</span>
+        <select id="sample"><option value="">Choose one</option></select></label>
+      <button type="button" class="link" id="clear" hidden>Clear my data</button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Three steps">
+    <button type="button" role="tab" id="tab-ask" aria-controls="ask" aria-selected="true">Answer</button>
+    <button type="button" role="tab" id="tab-look" aria-controls="look" aria-selected="false" tabindex="-1">Look</button>
+    <button type="button" role="tab" id="tab-take" aria-controls="take" aria-selected="false" tabindex="-1">Take it</button>
+  </div>
+
+  <div class="desk" id="desk" data-view="ask">
+    <section class="ask" id="ask" aria-label="Questions">
+      <ol class="steps8" id="steps8"></ol>
+      <div class="q" id="q"></div>
+      <div class="move"><button type="button" class="btn" id="back">Back</button><button type="button" class="btn solid" id="next">Next</button></div>
+      <p class="stay">What you type stays in this browser. Nothing is sent.</p>
+    </section>
+
+    <section class="look" id="look" aria-label="Your draft">
+      <h2 class="sliceTitle">On your page</h2>
+      <div class="tools">
+        <div class="designs" role="group" aria-label="Design" id="designs"></div>
+        <div class="tools2">
+          <div class="device" role="group" aria-label="Screen">
+            <button type="button" data-device="phone">Phone</button><button type="button" data-device="desk">Computer</button>
+          </div>
+          <label class="pick"><span>Headings</span><select id="lang"><option value="en">English</option><option value="fr">Français</option></select></label>
+        </div>
+      </div>
+      <div class="say"><p class="designAbout" id="designAbout"></p><p class="tip">Press any sentence to change it.</p></div>
+      <div class="stage" id="stage">
+        <div class="frame" id="frame">
+          <p class="tab" id="pageTitle"></p>
+          <div class="screen" id="screen"><iframe id="page" title="Your draft. Every sentence can be changed."></iframe>
+          <p class="blank" id="blank" hidden>Your page starts here. Answer the first question.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="take" id="take" aria-label="Take it with you">
+      <h2>Take it with you</h2>
+      <p class="open" id="open"></p>
+      <div class="out">
+        <h3>The website</h3>
+        <p>One HTML file with your words and the design you chose. It opens in any browser. To put it online, upload it to any web host.</p>
+        <button type="button" class="btn solid" id="save">Download the website</button>
+        <p class="fine" id="fontNote"></p>
+      </div>
+      <div class="out">
+        <h3>The brief</h3>
+        <p>Your answers, colour and design on one page, with what is still missing. Give it to any designer.</p>
+        <button type="button" class="btn" id="print">Print or save as PDF</button>
+      </div>
+      <div class="out">
+        <h3>The words</h3>
+        <p>All the text without the design, for your notes or a colleague.</p>
+        <button type="button" class="btn" id="words">Copy the words</button>
+      </div>
+      <div class="out week">
+        <div class="bar5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>Want it finished?</h3>
+        <p>I turn this draft into your finished website in five working days, for HK$9,800 (US$1,250). You own it.</p>
+        <p class="pair"><a class="btn solid" id="send" href="#">Send me this draft</a><button type="button" class="link" data-copy-address>Copy address</button></p>
+        <p class="fine">The button opens an email with your answers in it. You read it before you send it. <a href="index.html">How the week works</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button" class="link">Undo</button></div>
+<div class="tour" id="tour" hidden></div>
+<article class="brief" id="brief" aria-hidden="true"></article>
+
+<script src="js-d256ec.js"></script>
+<script src="js-3aad2c.js"></script>
+</body>
+</html>

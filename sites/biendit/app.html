@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The French shelf test | BienDit</title>
+<meta name="description" content="Paste the French text of a product page. A red pen marks what a French shopper would notice, with explanations in English, Chinese and French, and a mark out of 20.">
+<meta property="og:title" content="The French shelf test | BienDit">
+<meta property="og:description" content="Paste a French product text and see it marked like a school paper. Free, no sign-up, nothing is uploaded.">
+<meta name="theme-color" content="#2b2170">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23fff'/%3E%3Cpath d='M0 11 H32 M0 21 H32' stroke='%23b3a3dc'/%3E%3Cpath d='M7 0 V32' stroke='%23f2647e' stroke-width='2'/%3E%3Cpath d='M12 17 L17 24 L28 7' fill='none' stroke='%23cb1433' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css-440885.css">
+</head>
+<body>
+<a class="skip" href="#desk" data-t="tMark">Marked page</a>
+<header class="top"><div class="top-in">
+  <a class="logo" href="index.html" aria-label="BienDit">BienDit<svg viewBox="0 0 90 7" preserveAspectRatio="none" aria-hidden="true"><path d="M 1 4 C 20 1 34 6 52 3.4 C 66 1.6 78 5 89 2.6"/></svg></a>
+  <nav aria-label="BienDit"><a href="index.html" data-t="home">Home</a><a href="index.html#prices" data-t="prices">Prices</a><a href="#ask" data-t="contactNav">Contact</a></nav>
+  <div class="langs" role="group" aria-label="Language" id="langs"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr"><span class="wide">Français</span><span class="thin" aria-hidden="true">Fr</span></button></div>
+</div></header>
+
+<main>
+  <section class="intro">
+    <h1 data-t="h1">The French shelf test</h1>
+    <p data-t="lead">Paste the French text of a product page. The red pen marks what a French shopper would notice, and explains it to you.</p>
+    <div class="pick" id="pick" role="group" aria-label="Choose a text to mark"></div>
+    <a class="btn line tour" href="#tour" data-t="tour">Watch the 1-minute tour</a>
+  </section>
+
+  <div class="tabs" id="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-mark" aria-controls="p-mark" aria-selected="true" data-t="tMark">Marked page</button>
+    <button type="button" role="tab" id="tab-fix" aria-controls="p-fix" aria-selected="false" tabindex="-1" data-t="tFix">Safe fixes</button>
+    <button type="button" role="tab" id="tab-native" aria-controls="p-native" aria-selected="false" tabindex="-1" data-t="tNative">Rewritten</button>
+    <button type="button" role="tab" id="tab-list" aria-controls="p-list" aria-selected="false" tabindex="-1" data-t="tList">Checklist</button>
+  </div>
+
+  <div class="desk" id="desk">
+    <section id="p-mark" role="tabpanel" aria-labelledby="tab-mark">
+      <div class="two">
+        <div class="sheet ruled" id="sheet">
+          <div class="head" id="head">
+            <div class="mark" id="mark" role="img"></div>
+            <div class="app-words"><p class="hand" id="com-fr" lang="fr" translate="no"></p><p id="com"></p></div>
+          </div>
+          <p class="warn" id="warn" role="status" hidden></p>
+          <p class="tag-row" id="tag"></p>
+          <div id="copy"></div>
+          <form id="form" hidden>
+            <label for="text" data-t="label">Your French product text</label>
+            <textarea id="text" class="ruled-text" rows="12" maxlength="60000" spellcheck="false" lang="fr"></textarea>
+            <p class="note-s" data-t="privacy">Your text stays in your browser. Nothing is uploaded.</p>
+            <button class="btn" type="submit" data-t="go">Mark my text</button>
+          </form>
+          <div class="foot-row" id="foot-row"><button type="button" class="btn line" id="edit" data-t="edit">Edit the text</button></div>
+        </div>
+        <aside class="side" id="side">
+          <h2 id="count" tabindex="-1"></h2>
+          <p class="note-s" id="hint"></p>
+          <ol class="notes" id="notes"></ol>
+          <button type="button" class="btn line" id="more" hidden></button>
+        </aside>
+      </div>
+      <div class="below">
+        <div class="fam"><h2 data-t="fam">Marks by family</h2><table id="fam"></table></div>
+        <div class="take"><p id="outof" data-t="outof"></p><div class="row"><button type="button" class="btn" id="pdf" data-t="pdf">Save the marked report (PDF)</button><button type="button" class="btn line" id="csv" data-t="csv">Download the notes (.csv)</button></div></div>
+      </div>
+    </section>
+
+    <section id="p-fix" role="tabpanel" aria-labelledby="tab-fix" hidden>
+      <div class="two">
+        <div class="sheet ruled"><div class="plain" id="fixed" lang="fr" translate="no"></div></div>
+        <div class="side"><h2 data-t="fixH">Safe fixes, already made</h2><p data-t="fixP"></p>
+          <label class="tick"><input type="checkbox" id="caps" checked><span data-t="caps"></span></label>
+          <p id="fix-n" class="strong"></p><ul id="fix-list" class="fix-list"></ul><p id="fix-left"></p>
+          <div class="row"><button type="button" class="btn" id="copy-t" data-t="copyT">Copy the text</button><button type="button" class="btn line" id="txt" data-t="txt">Download the text (.txt)</button></div>
+          <p class="note-s" id="copy-s" role="status"></p></div>
+      </div>
+    </section>
+
+    <section id="p-native" role="tabpanel" aria-labelledby="tab-native" hidden>
+      <div class="nat-head"><div><h2 data-t="natH">The same product, written by a native</h2><p id="nat-p"></p><p class="strong" id="nat-m"></p></div>
+        <div class="flip" id="flip" role="group"><button type="button" data-v="bad" aria-pressed="false" data-t="machine">Machine</button><button type="button" data-v="good" aria-pressed="true" data-t="native">Native</button></div></div>
+      <div class="book" id="book"><div class="sheet ruled page-bad"><h3 data-t="machine">Machine</h3><div id="bad"></div></div><div class="sheet ruled page-good"><h3 data-t="native">Native</h3><div id="good"></div></div></div>
+      <div class="whys"><h2 data-t="whys">Why it was written this way</h2><ol id="whys"></ol></div>
+    </section>
+
+    <section id="p-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+      <div class="list-head"><div><h2 data-t="listH">What French shoppers expect to find</h2><p data-t="listP"></p></div><p class="count-hand" id="list-n" aria-live="polite"></p></div>
+      <div class="sheet ruled"><ul class="checks" id="checks"></ul></div>
+      <p class="row"><button type="button" class="btn line" id="list-pdf" data-t="listPdf">Print the checklist</button></p>
+    </section>
+  </div>
+
+  <section class="ask" id="ask">
+    <div><h2 data-t="askH">Want the page rewritten?</h2><p data-t="askP"></p>
+    <div class="row"><a class="btn" id="mail" href="index.html#contact" data-t="ask">Write to Gabriel</a><button type="button" class="btn line" id="addr" data-t="addr">Copy address</button></div>
+    <p class="note-s" id="addr-s" role="status"></p><p><a href="index.html#prices" data-t="details">What you get for each price</a></p></div>
+  </section>
+
+  <details class="allrules" id="allrules"><summary id="rules-s"></summary><h2 class="sr" data-t="rulesH">Every rule, with an example</h2><div id="rules"></div></details>
+</main>
+
+<footer class="end"><p data-t="foot"></p><p><span data-t="privacy"></span> <button type="button" class="link" id="clear" data-t="clear">Clear my data</button> <a href="#tour" id="tour-again" data-t="tour">Watch the 1-minute tour</a></p><p id="clear-s" role="status"></p></footer>
+
+<div class="dock" id="dock" hidden role="region" aria-live="polite"></div>
+<div id="report" class="report"></div>
+
+<script src="address.js"></script>
+<script src="lexicon.js"></script>
+<script src="engine.js"></script>
+<script src="rules-form.js"></script>
+<script src="rules-words.js"></script>
+<script src="js-36a242.js"></script>
+<script src="js-348831.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenDayKit: school visits booked in the parents' own language</title>
+<meta name="description" content="For kindergartens, nurseries and small international schools in Hong Kong. Parents book a visit and get answers in English, Traditional Chinese, Simplified Chinese or French. You see every family on one list.">
+<meta name="theme-color" content="#D63F2A">
+<meta property="og:title" content="OpenDayKit: school visits booked in the parents' own language">
+<meta property="og:description" content="Parents book a visit and get answers in four languages. The school sees every family on one list. Try both sides, nothing to install.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 15 L16 2 L31 15 Z' fill='%23D63F2A'/%3E%3Cpath d='M4 15 H28 V30 H4 Z' fill='%23FFC93C'/%3E%3Cpath d='M12 30 V22 A4 4 0 0 1 20 22 V30 Z' fill='%232B7A45'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css-058923.css">
+</head>
+<body class="home">
+<a class="skip" href="#house-start" data-i="skip">Skip to the page</a>
+<header class="htop">
+  <a class="brand" href="index.html" aria-label="OpenDayKit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 15 L16 2 L31 15 Z" fill="#D63F2A"/><path d="M4 15 H28 V30 H4 Z" fill="#FFC93C"/><path d="M12 30 V22 A4 4 0 0 1 20 22 V30 Z" fill="#2B7A45"/></svg><span>OpenDayKit</span></a>
+  <nav class="hnav" aria-label="Page"><a href="#how" data-i="nHow">How it works</a><a href="#prices" data-i="nPrice">Prices</a><a href="#ask" data-i="nAsk">Questions</a><a href="#who" data-i="nWho">Who builds it</a></nav>
+  <div class="hlang" role="group" aria-label="Language"><button type="button" id="h-en" aria-pressed="true" lang="en">English</button><button type="button" id="h-tc" aria-pressed="false" lang="zh-Hant-HK">繁體中文</button></div>
+</header>
+<main id="house-start">
+  <div class="big-house">
+    <div class="roofwrap"><span class="chimney" aria-hidden="true"></span>
+      <div class="roof">
+        <div class="say">
+          <h1 data-i="h1">Parents book a school visit in their own language. You see every family on one list.</h1>
+          <p class="for" data-i="sub">For kindergartens, nurseries and small international schools in Hong Kong. It speaks English, Traditional Chinese, Simplified Chinese and French.</p>
+          <p class="cta"><a class="btn sun" href="app.html" id="try" data-i="try">Try both sides</a><a class="btn line" href="tour.html" data-i="tour">Watch the 1-minute tour</a></p>
+        </div>
+        <section class="rm r5" data-r="office" aria-labelledby="t-office">
+          <div class="art" data-art="office"></div>
+          <div class="wallp"><h2 id="t-office" data-i="offH">Your side: one list</h2><p data-i="offP">The family that has waited longest is first. One tap writes the message in its language, and you press send.</p><ul class="mini-list" id="m-list"></ul><a class="go-in" href="app.html#office" data-i="offA">Open the office</a></div>
+        </section>
+      </div>
+    </div>
+    <div class="slab" aria-hidden="true"></div>
+    <div class="floor">
+      <section class="rm r1" data-r="class" aria-labelledby="t-class">
+        <div class="art" data-art="class"></div>
+        <div class="wallp"><h2 id="t-class" data-i="clsH">Which class, and when?</h2><p data-i="clsP">The parent gives a birth month. Your own age rule does the rest. Try it:</p><div class="pair"><div><label class="vh" for="m-bm" data-i="month">Month</label><span class="sel"><select id="m-bm"></select></span></div><div><label class="vh" for="m-by" data-i="year">Year</label><span class="sel"><select id="m-by"></select></span></div></div><div id="m-board" aria-live="polite"></div><a class="go-in" href="app.html#class" data-i="clsA">Open the classroom</a></div>
+      </section>
+      <section class="rm r2" data-r="library" aria-labelledby="t-lib">
+        <div class="art" data-art="library"></div>
+        <div class="wallp"><h2 id="t-lib" data-i="libH">Questions, in their words</h2><p data-i="libP">Parents type bus, 校車, 校车 or navette and get the same answer: yours. If you have no answer yet, the question goes on your list.</p><label for="m-q" class="lab" data-i="libL">Ask the sample school something</label><input id="m-q" type="search" autocomplete="off" maxlength="200" value="校車"><div id="m-found" aria-live="polite"></div><a class="go-in" href="app.html#library" data-i="libA">Open the library</a></div>
+      </section>
+      <div class="slab wide-slab" aria-hidden="true"></div>
+      <section class="rm r3" data-r="hall" aria-labelledby="t-hall">
+        <div class="art" data-art="hall"></div>
+        <div class="wallp"><h2 id="t-hall" data-i="hallH">Visits with real free places</h2><p data-i="hallP">Open day, small group or one to one. Parents only see times that are still free, and your list fills as they book.</p><div class="days" id="m-days"></div><a class="go-in" href="app.html#hall" data-i="hallA">Open the hall</a></div>
+      </section>
+      <section class="rm r4" data-r="door" aria-labelledby="t-door">
+        <div class="art" data-art="door"></div>
+        <div class="wallp"><h2 id="t-door" data-i="doorH">On the day</h2><p data-i="doorP">The family has a calendar file, the way to you and what to bring. Your colleague at the door has this sheet, on paper.</p><div class="papersheet" id="m-sheet"></div><a class="go-in" href="app.html#door" data-i="doorA">Open the front door</a></div>
+      </section>
+    </div>
+    <div class="slab base" aria-hidden="true"></div>
+  </div>
+  <div class="grass" aria-hidden="true"></div>
+  <p class="hsample"><b data-i="smp">Sample data</b> <span data-i="smpP">The school and the families in this house are invented. What you type stays in your browser.</span></p>
+
+  <section class="sec" id="how"><h2 data-i="howH">Ready in three weeks</h2>
+    <ol class="weeks">
+      <li><b>1</b><div><h3 data-i="w1h">You send me your rules</h3><p data-i="w1p">Your classes, visit times and answers. You can type them into the tool on this page and save them as one file.</p></div></li>
+      <li><b>2</b><div><h3 data-i="w2h">I build your copy</h3><p data-i="w2p">With your school’s name, one shared list online and a login for your staff. These parts are not in the demo, I build them for each school.</p></div></li>
+      <li><b>3</b><div><h3 data-i="w3h">Your staff read every language</h3><p data-i="w3p">Each text shows “to check” until someone at your school has read it. Then the page opens to parents.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="prices"><h2 data-i="prH">Prices</h2>
+    <div class="blocks3">
+      <div class="pb p1"><p class="num">HK$8,000</p><p data-i="pr1">for each of the first two schools</p></div>
+      <div class="pb p2"><p class="num">HK$15,000</p><p data-i="pr2">for every school after that</p></div>
+      <div class="pb p3"><p class="num">HK$600</p><p data-i="pr3">a month, if you want it: hosting, backups and small changes</p></div>
+    </div>
+    <p data-i="prP" class="pn">The kit has one fixed price. It covers both sides of the house, four languages, your rules and the shared list. The monthly plan is optional.</p>
+  </section>
+
+  <section class="sec" id="ask"><h2 data-i="askH">What a careful school asks</h2>
+    <div class="faq">
+      <details><summary data-i="q1">Is the tool finished?</summary><p data-i="a1">The tool on this site works today, with a sample school, and keeps everything in your own browser. A list that several people share needs a server and logins. I build that for your school once you say yes, within the three weeks.</p></details>
+      <details><summary data-i="q2">What does it keep about a child?</summary><p data-i="a2">A first name and a birth month. For the parent: a name and one number or email. Then the visit and the questions. No ID number, no photo, no documents. Parents can delete their own data, and you can delete old families with one button.</p></details>
+      <details><summary data-i="q3">Who checks the languages?</summary><p data-i="a3">You do, and the tool shows what is left to check. I write the first version with AI help. French is my first language and my English is fluent, but my Mandarin is basic and I do not speak Cantonese. Someone at your school has to read the Chinese before parents see it.</p></details>
+      <details><summary data-i="q4">Does it send messages by itself?</summary><p data-i="a4">No. It writes the message and opens it in WhatsApp or in your email. A person at your school presses send.</p></details>
+      <details><summary data-i="q5">Does it replace our admission process?</summary><p data-i="a5">No. It covers questions, visits, and the offer of a place. It takes no application forms, no documents and no payments.</p></details>
+      <details><summary data-i="q6">What if you stop?</summary><p data-i="a6">You own everything I build for you, the code and the accounts. Another developer can carry on from there.</p></details>
+      <details><summary data-i="q7">Do parents need an app or an account?</summary><p data-i="a7">No. It is a web page. It opens on a phone from a link on your site or in a message.</p></details>
+    </div>
+  </section>
+
+  <section class="who-b" id="who"><div class="who-in"><div class="me" id="m-me" aria-hidden="true"></div><div><h2 data-i="whoH">Who builds this</h2>
+    <p data-i="whoP">I’m Gabriel, 18, in my final year of school in Hong Kong. OpenDayKit is new, so you would be one of the first schools. That is why the first price is lower. You own everything I build for you, including the accounts.</p>
+    <p class="cta"><a class="btn go" id="mail" href="#who" data-i="mail">Write to Gabriel</a><button type="button" class="btn plain" id="copy" data-i="copy">Copy address</button></p><p id="said" role="status"></p></div></div>
+  </section>
+</main>
+<footer class="hfoot"><p><a href="app.html" data-i="fTool">The tool</a><a href="tour.html" data-i="fTour">The tour</a><a href="#prices" data-i="nPrice">Prices</a></p><p class="small" data-i="fNot">Not affiliated with WhatsApp. This site sets no cookies and loads nothing from other sites.</p></footer>
+<script src="js-1dcca8.js"></script>
+<script src="js-a5238a.js"></script>
+<script src="js-4af7a1.js"></script>
+<script src="js-cdbd9f.js"></script>
+</body>
+</html>

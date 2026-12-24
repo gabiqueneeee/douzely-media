@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make your card: TriCard</title>
+<meta name="description" content="Type your details once. Get a two-sided name card for Hong Kong in English and Chinese, a contact file, a personal page and profile text.">
+<meta name="theme-color" content="#4d647a">
+<meta property="og:title" content="TriCard: make your card for Hong Kong">
+<meta property="og:description" content="A name card and a personal page in English, Traditional and Simplified Chinese.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%234d647a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M3 8h26v16H3z'/%3E%3Cpath fill='%23cf3620' d='M7 12h8v8H7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css-e18678.css">
+</head>
+<body>
+<a class="skip" href="#sheet">Go to the form</a>
+<header class="top">
+  <a class="brand" href="index.html">TriCard</a>
+  <nav aria-label="Main"><a href="index.html#prices">Prices</a><button type="button" class="plain" id="playTour">Play the tour</button></nav>
+</header>
+<main class="app">
+  <div class="intro">
+    <h1>Make your card</h1>
+    <p>Free. Type once, take the card, the contact file and the page.</p>
+  </div>
+  <div class="bar" id="bar">
+    <p id="barText"><b>Sample data.</b> Marianne Holt is invented.</p>
+    <button type="button" class="btn white" id="mine">Start with my details</button>
+  </div>
+  <div class="bench">
+    <section class="desk" aria-label="Your card">
+      <div class="hold">
+        <div class="flip" id="flip"></div>
+        <div class="faces" id="faces" role="group" aria-label="Which side to show"></div>
+      </div>
+      <p class="remark" id="remark" role="status"></p>
+    </section>
+    <div>
+      <div class="tabs" role="tablist" aria-label="Steps" id="tabs">
+        <button type="button" role="tab" id="t-details" aria-controls="sheet" data-tab="details">Details</button>
+        <button type="button" role="tab" id="t-chinese" aria-controls="sheet" data-tab="chinese">Chinese</button>
+        <button type="button" role="tab" id="t-design" aria-controls="sheet" data-tab="design">Card</button>
+        <button type="button" role="tab" id="t-page" aria-controls="sheet" data-tab="page">Page</button>
+        <button type="button" role="tab" id="t-profile" aria-controls="sheet" data-tab="profile">Profile</button>
+        <button type="button" role="tab" id="t-team" aria-controls="sheet" data-tab="team">Team</button>
+      </div>
+      <div class="sheet" id="sheet" role="tabpanel" tabindex="-1">
+        <section data-panel="details">
+          <h2>Your details</h2>
+          <p>In English. Leave empty what you do not want on the card.</p>
+          <div class="grid g2" id="details"></div>
+          <p class="under"><span>What you type stays in this browser.</span><button type="button" class="mini" id="clear">Clear my data</button></p>
+          <div class="row2"><button type="button" class="btn" data-go="chinese">Next: the Chinese side</button></div>
+        </section>
+
+        <section data-panel="chinese" hidden>
+          <h2>The Chinese side</h2>
+          <p>繁 is Traditional, used in Hong Kong. 简 is Simplified, used in mainland China. Characters from the wrong one are marked as you type.</p>
+          <div id="pairs"></div>
+          <div class="row2"><button type="button" class="btn" data-go="design">Next: choose a card</button></div>
+          <div class="notes">
+            <details><summary>I have no Chinese name</summary><div><p>Leave it empty. Your English name goes on the Chinese side, with your job title in Chinese. That is normal.</p><p>If you want one, ask someone who grew up with the language. A good name is chosen for its sound and its meaning. A dictionary or a tool cannot do that for you, and this one does not try.</p></div></details>
+            <details><summary>Which name comes first?</summary><div><p>In Chinese the family name comes first. In 賀曼寧, 賀 is the family name and 曼寧 is the given name.</p><p>It also helps when you read a card: the first character is nearly always the family name. A few family names have two characters, such as 歐陽.</p></div></details>
+            <details><summary>Traditional or Simplified?</summary><div><p>Traditional for Hong Kong, Macau and Taiwan. Simplified for mainland China and Singapore.</p><p>If you meet people from both, print two cards: English with Traditional, and English with Simplified. Some job titles use different words, so changing the characters alone is not enough.</p></div></details>
+            <details id="titlesBox"><summary>All job titles in the table</summary><div><p id="titlesCount"></p><label class="vh" for="titleSearch">Search job titles</label><input class="search" id="titleSearch" type="search" placeholder="Search, for example manager" autocomplete="off"><div class="titles" id="titles"></div></div></details>
+          </div>
+        </section>
+
+        <section data-panel="design" hidden>
+          <h2>Choose your card</h2>
+          <p>Hong Kong size, 90 x 54 mm.</p>
+          <div class="looks" id="looks" role="radiogroup" aria-label="Layout"></div>
+          <div id="options"></div>
+          <h3>The print file</h3>
+          <p>Both sides at real size, with 3 mm of extra paper all round and crop marks for the print shop.</p>
+          <div class="proof" id="proof"></div>
+          <ul class="take">
+            <li><button type="button" class="btn" id="printShop">Print file for a shop (PDF)</button><span>Your print window opens. Choose “Save as PDF” and keep the scale at 100%.</span></li>
+            <li><button type="button" class="btn line" id="printA4">Ten cards on A4</button><span>For your own printer. Print on both sides of thick paper and cut along the marks.</span></li>
+            <li><button type="button" class="btn line" id="getVcf">Contact file (.vcf)</button><span>Opens in the contacts of any phone, Chinese name included.</span></li>
+            <li><button type="button" class="btn line" id="getPng">Pictures (.zip)</button><span>The three sides as pictures, to send in a chat.</span></li>
+            <li><button type="button" class="btn line" id="getCode">Code only (.svg)</button><span>For an email signature or a slide.</span></li>
+          </ul>
+          <div class="notes">
+            <details><summary>What to tell the print shop</summary><div><p>Size 90 x 54 mm, two sides, 3 mm bleed, crop marks included. Ask for the heaviest paper you can afford: it is the first thing people feel.</p><p>The file uses screen colours (RGB). Most shops convert them; ask them to show you one printed card before they print the rest.</p><p>The “Blind stamp” layout prints as pale grey on a normal press. Real pressing needs a letterpress printer and a separate plate.</p></div></details>
+            <details><summary>How to hand it over</summary><div><p>Give it with both hands, the text facing the other person, and with the side they read on top. Take theirs with both hands too.</p><p>Read it before you put it away. In a meeting, leave it on the table in front of you.</p></div></details>
+            <details><summary>What the red seal is</summary><div><p>A decoration drawn from your initials. It is not a company chop, so do not use it to sign or stamp papers.</p></div></details>
+          </div>
+        </section>
+
+        <section data-panel="page" hidden>
+          <h2>Your personal page</h2>
+          <p>One file with a language switch. Send it to people, or put it on your own website.</p>
+          <iframe class="phone" id="phone" title="Preview of your personal page"></iframe>
+          <ul class="take"><li><button type="button" class="btn" id="getPage">Download my page (.html)</button><span>It opens in any browser. The contact button and the code work without internet.</span></li></ul>
+        </section>
+
+        <section data-panel="profile" hidden>
+          <h2>Profile text for LinkedIn</h2>
+          <p>Written from your answers by fixed rules. Change it until it sounds like you.</p>
+          <fieldset><legend>Tone</legend><div class="chips" id="tones"></div></fieldset>
+          <h3>Headline</h3><div class="typed" id="enHead"></div><div class="under"><span id="enHeadN"></span><button type="button" class="mini" data-copy="enHead">Copy</button></div>
+          <h3>About</h3><div class="typed" id="enAbout"></div><div class="under"><span id="enAboutN"></span><button type="button" class="mini" data-copy="enAbout">Copy</button></div>
+          <h3>In Chinese</h3>
+          <p class="draft"><b>Draft, to be checked by a native reader.</b> Do not publish it before someone has read it.</p>
+          <fieldset><legend>Script</legend><div class="chips" id="zhScript"></div></fieldset>
+          <div class="typed" id="zhHead"></div><div class="under"><span>Headline</span><button type="button" class="mini" data-copy="zhHead">Copy</button></div>
+          <div class="typed" id="zhAbout"></div><div class="under"><span>About</span><button type="button" class="mini" data-copy="zhAbout">Copy</button></div>
+        </section>
+
+        <section data-panel="team" hidden>
+          <h2>Cards for a team</h2>
+          <p>Copy the list in Excel, with its first line, and paste it here. Company and web address come from Details if your list has none. The layout comes from Card.</p>
+          <div class="f" style="margin-top:18px"><label for="list">Your list</label><textarea id="list" spellcheck="false" wrap="off"></textarea></div>
+          <div class="row2"><button type="button" class="btn line" id="teamSample">Load the sample list</button><button type="button" class="btn line" id="teamEmpty">Empty list for Excel (.csv)</button></div>
+          <p class="say" id="teamSay" role="status"></p>
+          <div class="row2" id="teamTake" hidden><button type="button" class="btn" id="teamZip">Download everything (.zip)</button><button type="button" class="btn line" id="teamPrint">Print file for all (PDF)</button></div>
+          <div class="people" id="people"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <section class="help" aria-label="Get it done for you">
+    <div><h2>Want the Chinese read before you print?</h2><p>For HK$2,400 per person, a native reader checks it and you get the finished files. HK$1,600 each from five people.</p></div>
+    <div class="row2"><button type="button" class="btn white" data-mail="TriCard: my card" data-body="Hello Gabriel,&#10;&#10;I would like cards for ... person(s).&#10;&#10;">Write to Gabriel</button><button type="button" class="btn line" data-address>Copy address</button></div>
+  </section>
+</main>
+<footer class="foot"><span>TriCard, Hong Kong. Not affiliated with LinkedIn, WeChat, WhatsApp or Microsoft Excel.</span><a href="index.html">What TriCard is</a></footer>
+<div id="print" aria-hidden="true"></div>
+<script src="js-c987cb.js"></script>
+<script src="address.js"></script>
+<script src="js-f4ccaf.js"></script>
+<script src="js-170e7c.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriCard: name cards in English and Chinese for people new to Hong Kong</title>
+<meta name="description" content="A two-sided name card, a personal page and a contact file in English, Traditional and Simplified Chinese, for professionals who have just moved to Hong Kong and the firms that look after them.">
+<meta name="theme-color" content="#4d647a">
+<meta property="og:title" content="TriCard: name cards in English and Chinese for people new to Hong Kong">
+<meta property="og:description" content="Type your details once. Take the card, the contact file and the page. The card maker is free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%234d647a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M3 8h26v16H3z'/%3E%3Cpath fill='%23cf3620' d='M7 12h8v8H7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css-4d7697.css">
+</head>
+<body>
+<a class="skip" href="#main">Go to the page</a>
+<header class="top">
+  <a class="brand" href="index.html">TriCard</a>
+  <nav aria-label="Main"><a href="#prices">Prices</a><a href="#questions" class="wide">Questions</a><a href="app.html">Card maker</a></nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="say">
+      <h1>Name cards in English and Chinese for people new to Hong Kong</h1>
+      <p>Type your details once. Take a two-sided card, a contact file and a personal page, ready for the first day at work.</p>
+    </div>
+    <div class="show">
+      <div class="ruled">
+        <svg class="rule across" viewBox="0 0 900 26" aria-hidden="true"><path id="ruleA" stroke="#fff" stroke-width="2" fill="none" d=""/></svg>
+        <svg class="rule down" viewBox="0 0 26 540" aria-hidden="true"><path id="ruleB" stroke="#fff" stroke-width="2" fill="none" d=""/></svg>
+        <div class="flip" id="flip"></div>
+      </div>
+      <p class="size"><span id="whose">Sample data</span><span>90 x 54 mm</span></p>
+      <div class="faces" id="faces" role="group" aria-label="Which side to show"></div>
+    </div>
+    <form class="try" id="try" autocomplete="off">
+      <div class="two">
+        <div><label for="name">Your name</label><input id="name" maxlength="90" placeholder="Marianne Holt"></div>
+        <div><label for="job">Your job title in English</label><input id="job" maxlength="90" placeholder="Supply Chain Director"></div>
+      </div>
+      <p id="found" role="status"></p>
+      <div class="go"><button class="btn white" type="submit">Make my card, free</button><a class="btn line" href="app.html#tour">Watch the 1-minute tour</a></div>
+    </form>
+  </section>
+
+  <section class="get">
+    <h2>What you have on day one</h2>
+    <p class="lead">Shown with sample data. Marianne Holt is invented.</p>
+    <div class="table">
+      <div class="g1">
+        <h3>The print file</h3>
+        <p>Both sides at the Hong Kong size, with bleed and crop marks for the print shop.</p>
+        <div class="paper proof" id="proof"></div>
+      </div>
+      <div class="g2">
+        <h3>The page</h3>
+        <p>One file, three languages, one button that saves your contact.</p>
+        <iframe id="phone" title="A sample personal page, invented person" loading="lazy" tabindex="-1"></iframe>
+      </div>
+      <div class="g3">
+        <h3>The contact code</h3>
+        <p>Point a phone at it. The contact is inside the code, so no internet is needed. Try it on this one.</p>
+        <div class="paper code" id="code"></div>
+        <h3>The profile text</h3>
+        <p>A headline and an “About” for LinkedIn.</p>
+        <div class="paper typed" id="typed"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="firms">
+    <div class="sheet">
+      <div class="left">
+        <h2>For firms that look after newcomers</h2>
+        <p>Relocation and recruitment agencies, coworking spaces, small offices: paste your list from Excel and take everybody’s cards, contact files and pages in one zip file.</p>
+        <div class="list" role="img" aria-label="A list of six invented people with their job titles" id="excel"></div>
+        <a class="btn" href="app.html#team">Try it with this list</a>
+      </div>
+      <div class="pile" id="pile" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="words">
+    <div>
+      <h2>Same job, different words</h2>
+      <p>Hong Kong writes Traditional characters. Mainland China writes Simplified. Often the words change too, so swapping the characters is not enough. TriCard has a table of <span id="count">100</span> job titles in both.</p>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">English</th><th scope="col">On a Hong Kong card</th><th scope="col">On a mainland card</th></tr></thead>
+      <tbody id="jobs"></tbody>
+    </table></div>
+  </section>
+
+  <section class="prices" id="prices">
+    <h2>Prices</h2>
+    <p class="lead">The card maker is free. You pay when you want the Chinese checked and the files finished for you.</p>
+    <div class="two">
+      <div class="paper price"><h3>One person</h3><p class="sum">HK$2,400</p><p>per person</p></div>
+      <div class="paper price"><h3>Five people or more</h3><p class="sum">HK$1,600</p><p>each</p></div>
+    </div>
+    <div class="under">
+      <div>
+        <h3>Each person gets</h3>
+        <ul>
+          <li>a print-ready card, two sides</li>
+          <li>a personal page in English and Chinese</li>
+          <li>profile text for LinkedIn in English and Chinese</li>
+          <li>Chinese that a native reader has checked</li>
+        </ul>
+        <p>Printing is not included. You take the file to a print shop and pay the shop.</p>
+      </div>
+      <div class="count">
+        <h3 id="howmany">How many people?</h3>
+        <div class="step" role="group" aria-labelledby="howmany"><button type="button" id="less" aria-label="One person less">−</button><output id="n">3</output><button type="button" id="more" aria-label="One person more">+</button></div>
+        <p id="total" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How an order goes</h2>
+    <ol>
+      <li><b>You fill in the card maker</b> or send me your list by email.</li>
+      <li><b>I write back with a date and the total.</b> You decide then.</li>
+      <li><b>A native reader checks every Chinese word:</b> name, title, company, page and profile.</li>
+      <li><b>You approve the proof.</b> Nothing is final before you say yes.</li>
+      <li><b>You receive the files.</b> They are yours. Print them again whenever you like.</li>
+    </ol>
+  </section>
+
+  <section class="ask" id="questions">
+    <div class="sheet">
+      <h2>Questions</h2>
+      <div class="qs">
+        <details><summary>Is the card maker really free?</summary><p>Yes. Every button on it works without an account. The paid part is the check by a native reader and the finished files.</p></details>
+        <details><summary>Do you speak Chinese?</summary><p>My Mandarin is basic and I do not speak Cantonese. That is why a native reader checks the Chinese in every paid order, and why the free tool marks its Chinese text as a draft.</p></details>
+        <details><summary>I have no Chinese name. Is that a problem?</summary><p>No. Your English name goes on the Chinese side, with your title in Chinese. The tool does not invent names. If you already have one, it is used exactly as you type it.</p></details>
+        <details><summary>What happens to what I type?</summary><p>It stays in your browser. Nothing is sent to me or to anyone. When you want to order, you write an email yourself.</p></details>
+        <details><summary>Can the card carry our logo?</summary><p>The free tool cannot do it today. If you need a logo, tell me before you order.</p></details>
+        <details><summary>How long does it take?</summary><p>The draft takes about ten minutes here. For a finished order I give you a date before you pay, because it depends on the reader and on how many people you have.</p></details>
+        <details><summary>Is the red mark an official seal?</summary><p>No. It is a decoration drawn from your initials. It is not a company chop and cannot be used as one.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="who" id="contact">
+    <div>
+      <h2>Who builds this</h2>
+      <p>I’m Gabriel, 18, in my final year of school in Hong Kong. TriCard is new, so you would be one of the first clients. That is why the first price is lower. You own everything I build for you, including the accounts.</p>
+    </div>
+    <div class="go"><button type="button" class="btn white" data-mail="TriCard: name cards for our people" data-body="Hello Gabriel,&#10;&#10;We have ... people who need cards.&#10;&#10;">Write to Gabriel</button><button type="button" class="btn line" data-address>Copy address</button></div>
+  </section>
+</main>
+<footer class="foot"><span>TriCard, Hong Kong. Not affiliated with LinkedIn, WeChat, WhatsApp or Microsoft Excel. The people and companies in the samples are invented.</span><a href="app.html">Open the card maker</a></footer>
+<script src="js-c987cb.js"></script>
+<script src="address.js"></script>
+<script src="js-f4ccaf.js"></script>
+<script src="js-7d663b.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weigh your shop | LighterShop</title>
+<meta name="description" content="Add up what your Shopify apps cost, see which jobs are paid for twice, and read your page code for tools you may no longer use. Free, in your browser.">
+<meta name="theme-color" content="#dceef9">
+<meta property="og:title" content="Weigh your shop | LighterShop">
+<meta property="og:description" content="A free scale for Shopify stores: your app bill and the code on your page.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='13' r='11' fill='%23ff6a55'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23fff'/%3E%3Cpath d='M16 13 L19 9 M13 27 L16 23 L19 27 Z' stroke='%2314304a' stroke-width='2' fill='%2314304a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css-a358b4.css">
+</head>
+<body>
+<a class="skip" href="#work">Go to your app bill</a>
+<main class="bench">
+  <section class="sky" id="sky" aria-labelledby="h">
+    <header class="top">
+      <a class="logo" href="index.html"><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1 C18 1 23 5.500 23 12 C23 18 17 22 13 25 L11 25 C7 22 1 18 1 12 C1 5.500 6 1 12 1 Z" fill="#ff6a55"/><circle cx="12" cy="12" r="6.500" fill="#fff"/><path d="M12 12 L15 8.500 M12 25 L12 33" stroke="#14304a" stroke-width="2" stroke-linecap="round"/></svg>LighterShop</a>
+      <button class="link" type="button" id="playTour">Play the tour</button>
+    </header>
+    <div class="say">
+      <h1 id="h">Weigh your shop</h1>
+      <p id="sayNote"></p>
+      <button class="btn" type="button" id="mine">Start with my own shop</button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="weigh" role="group" aria-label="What should the scale weigh?" id="weigh"></div>
+  </section>
+
+  <section class="work" id="work" tabindex="-1" aria-label="Your shop">
+    <div class="tabs" role="tablist" aria-label="Steps">
+      <button role="tab" type="button" id="t-bill" aria-controls="p-bill" aria-selected="true">App bill</button>
+      <button role="tab" type="button" id="t-code" aria-controls="p-code" aria-selected="false" tabindex="-1">Page code</button>
+      <button role="tab" type="button" id="t-list" aria-controls="p-list" aria-selected="false" tabindex="-1">Your list</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-bill" aria-labelledby="t-bill">
+      <div class="lead"><h2>What do your apps do?</h2><p>Press each job an app does for you. Then type what you really pay. Your Shopify bill shows the prices.</p></div>
+      <p class="flag" id="billFlag"></p>
+      <div class="chips" id="chips" role="group" aria-label="Jobs your apps do"></div>
+      <div class="cur"><label for="cur">Currency</label><select id="cur"></select></div>
+      <p class="how" id="untick">Untick a line to take that box off the scale.</p>
+      <ul class="rows" id="rows"></ul>
+      <p class="none" id="noRows">No apps yet. Press a job above and its box appears here.</p>
+      <div class="sum" id="sum"></div>
+      <button class="btn main next" type="button" data-go="code">Next: read my page code</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-code" aria-labelledby="t-code" hidden>
+      <div class="lead"><h2>What does your page load?</h2><p>Paste the code of your home page. The tool lists every script, says which tool it belongs to and shows the exact line.</p></div>
+      <ol class="steps">
+        <li>On a computer, open your shop. Right-click an empty spot and choose <b>View page source</b>.</li>
+        <li>Select everything (Ctrl or Cmd + A) and copy it (Ctrl or Cmd + C).</li>
+        <li>Paste it here. You can also paste <b>theme.liquid</b> from your theme code.</li>
+      </ol>
+      <label class="lab" for="code">Your page code</label>
+      <textarea id="code" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="&lt;!doctype html&gt; ..."></textarea>
+      <div class="acts">
+        <button class="btn main" type="button" id="read">Read this code</button>
+        <label class="btn file" for="file">Open a file<input type="file" id="file" accept=".html,.htm,.liquid,.txt,text/html,text/plain"></label>
+      </div>
+      <p class="acts small">No code at hand? <button class="link" type="button" id="heavy">Try a heavy sample</button> <button class="link" type="button" id="tidy">Try a tidy sample</button></p>
+      <p class="private">No server. Fonts load from jsDelivr; what you type or paste stays in your browser. The code you paste is not kept when you close the page.</p>
+      <div id="found" aria-live="polite"></div>
+      <details class="known"><summary>Tools it knows by name (<span id="knownN"></span>)</summary><p id="known"></p></details>
+      <button class="btn main next" type="button" data-go="list">Next: see your list</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-list" aria-labelledby="t-list" hidden></div>
+
+    <footer class="foot">
+      <p>Your bill is remembered in this browser only. <button class="link" type="button" id="clear">Clear my data</button></p>
+      <p>This tool uses fixed rules. It cannot see apps that work behind the scenes, and it cannot measure speed.</p>
+      <p>Not affiliated with Shopify, or with the makers of any app or tool named here. <a href="index.html">About LighterShop</a></p>
+    </footer>
+  </section>
+</main>
+<button class="dock" type="button" id="dock"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 C31 1 39 9 39 19 C39 29 29 36 22 41 L18 41 C11 36 1 29 1 19 C1 9 9 1 20 1 Z" fill="#ff6a55"/><circle cx="20" cy="19" r="12.500" fill="#fff" stroke="#14304a" stroke-width="1.500"/><path id="dockNeedle" d="M20 21 L20 9" stroke="#14304a" stroke-width="2.500" stroke-linecap="round"/></svg><span id="dockText"></span><b>See the scale</b></button>
+<p class="hide" role="status" id="live"></p>
+<div id="tour"></div>
+<script src="js-a2190d.js"></script>
+<script src="js-93d054.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>

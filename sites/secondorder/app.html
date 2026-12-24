@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SecondOrder: write your shop’s automatic emails</title>
+<meta name="description" content="Tell the tool about your shop. It writes eight short emails in your voice, then lets you follow one shopper and see which emails leave and which are cancelled.">
+<meta name="theme-color" content="#16184d">
+<meta property="og:title" content="SecondOrder: write your shop’s automatic emails">
+<meta property="og:description" content="Eight short emails in your shop’s voice, and a street where you can watch them leave or stay shut.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 5h15v18H3z' fill='%2316184d'/%3E%3Cpath d='M12 9h17v19H12z' fill='%23dc321e'/%3E%3Cpath d='M15 22v-7h11v7zM15 15l5.5 4 5.5-4' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css-3bf9c2.css">
+</head>
+<body data-view="shop">
+<a class="skip" href="#main" data-t="skip">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="index.html" id="brand"><span id="mark"></span>SecondOrder</a>
+  <span class="flag" id="flag" data-t="sample">Sample data</span>
+  <button type="button" class="lang" id="lang" data-t="lang" lang="fr">Français</button>
+</header>
+<nav class="steps" id="steps" aria-label="Steps">
+  <a href="#shop" data-v="shop"><b>1</b> <span data-t="s1">Shop</span></a>
+  <a href="#emails" data-v="emails"><b>2</b> <span data-t="s2">Emails</span></a>
+  <a href="#follow" data-v="follow"><b>3</b> <span data-t="s3">Shopper</span></a>
+  <a href="#take" data-v="take"><b>4</b> <span data-t="s4">Files</span></a>
+</nav>
+
+<main id="main" tabindex="-1">
+<!-- 1. the shop -->
+<section class="view" id="v-shop">
+  <div class="peek" id="peek"></div>
+  <div class="two">
+    <div class="col">
+      <h1 data-t="h1">Write the emails that bring your shoppers back</h1>
+      <p class="lead" data-t="in1">The shop below is made up. Change any line and the emails change with it. What you type stays in this browser.</p>
+      <p class="from"><span data-t="from">Start from</span>
+        <button type="button" data-from="pots" data-t="pots">a pottery</button>
+        <button type="button" data-from="tea" data-t="tea">a tea shop</button>
+        <button type="button" data-from="gifts" data-t="gifts">a gift shop</button>
+        <button type="button" data-from="blank" data-t="blank">a blank page</button></p>
+      <form id="form" novalidate autocomplete="off">
+        <fieldset><legend data-t="g1">The shop</legend><div class="fs">
+          <div class="f"><label for="i-shop" data-t="f_shop">Shop name</label><input id="i-shop" name="shop" maxlength="60"></div>
+          <div class="f"><label for="i-sell" data-t="f_sell">We sell…</label><input id="i-sell" name="sell" maxlength="120" aria-describedby="h-sell"><p class="hint" id="h-sell" data-t="h_sell">Finish the sentence, for example “handmade cups and bowls”.</p></div>
+          <div class="f"><label for="i-colour" data-t="f_colour">Your brand colour</label><div class="colour"><input type="color" id="i-colour" name="colour"><input id="i-hex" aria-label="Hex" maxlength="7" spellcheck="false"></div></div>
+        </div></fieldset>
+        <fieldset><legend data-t="g2">One product</legend><div class="fs">
+          <div class="f"><label for="i-product" data-t="f_product">One real product</label><input id="i-product" name="product" maxlength="70" aria-describedby="h-product"><p class="hint" id="h-product" data-t="h_product">The one you’d show a new visitor.</p></div>
+          <div class="pair"><div class="f"><label for="i-price" data-t="f_price">Price</label><input id="i-price" name="price" inputmode="decimal" maxlength="14"></div>
+          <div class="f"><label for="i-cur" data-t="f_cur">Currency</label><select id="i-cur" name="cur"></select></div></div>
+          <div class="f" role="radiogroup" aria-labelledby="l-type"><span class="lab" id="l-type" data-t="f_type">What kind of purchase is it?</span><div class="opts three">
+            <label><input type="radio" name="type" value="one"><span data-t="t_one">Kept for years</span></label>
+            <label><input type="radio" name="type" value="runs"><span data-t="t_runs">It runs out</span></label>
+            <label><input type="radio" name="type" value="gift"><span data-t="t_gift">Often a present</span></label></div></div>
+          <div class="f" id="w-lasts"><label for="i-lasts" data-t="f_lasts">How many days does one last?</label><input id="i-lasts" name="lasts" class="short" inputmode="numeric" maxlength="3" aria-describedby="h-lasts"><p class="hint" id="h-lasts" data-t="h_lasts">The come-back email leaves a few days before the end.</p></div>
+          <div class="f"><label for="i-detail" data-t="f_detail">The thing you always tell people about it</label><textarea id="i-detail" name="detail" rows="2" maxlength="220" aria-describedby="h-detail"></textarea><p class="hint" id="h-detail" data-t="h_detail">You can leave this empty, but it’s what makes the second email sound like you.</p></div>
+          <div class="f"><label for="i-delivery" data-t="f_delivery">Your delivery promise</label><input id="i-delivery" name="delivery" maxlength="200"></div>
+        </div></fieldset>
+        <fieldset><legend data-t="g3">The voice</legend><div class="fs">
+          <div class="f" role="radiogroup" aria-labelledby="l-tone"><span class="lab" id="l-tone" data-t="f_tone">Your tone</span><div class="opts voice">
+            <label><input type="radio" name="tone" value="warm"><span><b data-t="n_warm">Warm</b><i data-t="e_warm">There’s no rush. Sleep on it if you like.</i></span></label>
+            <label><input type="radio" name="tone" value="plain"><span><b data-t="n_plain">Plain</b><i data-t="e_plain">You haven’t been charged. The button takes you back.</i></span></label>
+            <label><input type="radio" name="tone" value="playful"><span><b data-t="n_playful">Playful</b><i data-t="e_playful">Go and check the cupboard. I’ll wait here.</i></span></label></div></div>
+          <div class="f" role="radiogroup" aria-labelledby="l-lang"><span class="lab" id="l-lang" data-t="f_lang">Language of the emails</span><div class="opts three">
+            <label><input type="radio" name="lang" value="en"><span lang="en">English</span></label>
+            <label><input type="radio" name="lang" value="fr"><span lang="fr">Français</span></label>
+            <label><input type="radio" name="lang" value="zh"><span lang="zh-Hant-HK">繁體中文</span></label></div>
+            <p class="hint" id="h-lang" data-t="h_lang" hidden>Your own words stay as you typed them. Write them again in the new language.</p></div>
+          <div class="f"><label for="i-sign" data-t="f_sign">Signed by</label><input id="i-sign" name="sign" maxlength="40"></div>
+          <div class="f" role="radiogroup" aria-labelledby="l-disc"><span class="lab" id="l-disc" data-t="f_disc">Do you give a discount?</span><div class="opts two2">
+            <label><input type="radio" name="discount" value="no"><span data-t="d_no">No</span></label>
+            <label><input type="radio" name="discount" value="yes"><span data-t="d_yes">Yes</span></label></div>
+            <p class="hint" data-t="h_disc">“No” is a good answer. If yes, it appears only in the second basket reminder and the second come-back email.</p></div>
+          <div class="pair" id="w-disc"><div class="f"><label for="i-pct" data-t="f_pct">Per cent</label><input id="i-pct" name="pct" inputmode="numeric" maxlength="2"></div>
+          <div class="f"><label for="i-code" data-t="f_code">Code</label><input id="i-code" name="code" maxlength="24" autocapitalize="characters"></div></div>
+        </div></fieldset>
+      </form>
+      <div class="next"><a class="btn go" href="#emails" data-t="go2">Show me the eight emails</a><button type="button" class="plain clear" data-t="clear">Clear my data</button></div>
+    </div>
+    <aside class="phone" id="ph-shop" aria-label="Preview"></aside>
+  </div>
+</section>
+
+<!-- 2. the emails -->
+<section class="view" id="v-emails" hidden>
+  <div class="two">
+    <div class="col">
+      <h2 data-t="h2">Your eight emails</h2>
+      <p class="lead" data-t="in2">The stamp says how long the email waits before it leaves. Tap one to read it.</p>
+      <div class="quick" id="quick"></div>
+      <div id="list"></div>
+      <div class="next"><a class="btn go" href="#follow" data-t="go3">Follow one shopper</a></div>
+    </div>
+    <aside class="phone" id="ph-emails" aria-label="Email"></aside>
+  </div>
+</section>
+
+<!-- 3. one shopper -->
+<section class="view" id="v-follow" hidden>
+  <div class="who"><h2 id="h-follow"><label for="i-who" data-t="h3">Follow</label> <input id="i-who" maxlength="24" spellcheck="false" autocomplete="off"></h2>
+    <button type="button" class="btn slim" id="restart" data-t="restart">Start again</button></div>
+  <div class="scene"><div id="street"></div><div class="clock" id="clock" aria-hidden="true"></div><button type="button" class="toast" id="toast" hidden></button></div>
+  <div class="cap" id="cap" aria-live="polite"></div>
+  <div class="follow">
+    <div class="acts" id="acts">
+      <button type="button" class="btn" data-act="join" data-t="a_join">Joins the list</button>
+      <button type="button" class="btn" data-act="basket" id="a-basket"></button>
+      <button type="button" class="btn" data-act="leave" data-t="a_leave">Leaves</button>
+      <button type="button" class="btn" data-act="buy" data-t="a_buy">Buys</button>
+      <button type="button" class="btn" data-act="away" data-t="a_away">Comes back after 60 days</button>
+      <button type="button" class="btn" data-act="unsub" data-t="a_unsub">Unsubscribes</button>
+      <button type="button" class="btn go" data-act="next" id="a-next"></button>
+      <p class="waits"><span data-t="wait">Or let time pass</span> <button type="button" data-act="hour" data-t="w_hour">1 hour</button> <button type="button" data-act="evening" data-t="w_eve">until 22:15</button> <button type="button" data-act="day" data-t="w_day">1 day</button></p>
+    </div>
+    <div class="inbox"><h3><span data-t="inbox">Emails received</span> <b id="n-in"></b></h3><div id="inbox"></div></div>
+    <div class="diary"><h3 data-t="why">What happened, and why</h3><ol id="diary"></ol></div>
+  </div>
+  <div class="next pad"><a class="btn" href="#take" data-t="go4">Take the files</a></div>
+</section>
+
+<!-- 4. the files -->
+<section class="view" id="v-take" hidden>
+  <div class="take">
+    <div class="col">
+      <h2 data-t="h4">It’s all yours</h2>
+      <p class="lead" data-t="in4">Real files, made with the words you typed. Use them in any email tool.</p>
+      <div class="big"><button type="button" class="btn go" id="d-zip" data-t="zip">Download everything (.zip)</button><p class="hint" data-t="zipnote">Eight HTML emails, their plain-text versions, the flow map and the checklist.</p></div>
+      <ul class="files" id="files"></ul>
+      <div class="row"><button type="button" class="btn slim" id="d-csv" data-t="csvB">Flow map (.csv)</button><button type="button" class="btn slim" id="d-list" data-t="listB">Checklist (.txt)</button><button type="button" class="btn slim" id="d-print" data-t="printB">Print the checklist</button></div>
+      <details class="links"><summary data-t="linksH">Put your links in the files</summary>
+        <p data-t="linksP">Optional. What you leave empty becomes a marker such as [[SHOP_LINK]], easy to find and replace.</p>
+        <div class="f"><label for="k-shop" data-t="l_shop">Shop address</label><input id="k-shop" data-k="shopLink" inputmode="url" placeholder="https://" maxlength="300"></div>
+        <div class="f"><label for="k-product" data-t="l_product">Product page</label><input id="k-product" data-k="productLink" inputmode="url" placeholder="https://" maxlength="300"></div>
+        <div class="f"><label for="k-address" data-t="l_address">Postal address, at the foot of each email</label><input id="k-address" data-k="address" maxlength="160"></div>
+        <div class="f"><label for="k-tool" data-t="l_tool">Write the markers for</label><select id="k-tool" data-k="tool"><option value="" data-t="l_any">any tool</option><option value="mailchimp">Mailchimp</option><option value="klaviyo">Klaviyo</option></select></div>
+      </details>
+      <div class="done"><h3 data-t="doneH">Or I do all of it</h3>
+        <p data-t="doneP">I write the eight emails with you, set them up in your email tool and test them. US$600 for the first three shops, then US$900. You own everything, including the accounts.</p>
+        <div class="row"><button type="button" class="btn go" data-mail data-t="write">Write to Gabriel</button><button type="button" class="btn" data-copy data-t="copy">Copy address</button></div><p class="hint" data-copied role="status"></p></div>
+      <button type="button" class="plain clear" data-t="clear">Clear my data</button>
+    </div>
+    <article class="sheet" id="sheet"></article>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><p data-t="foot">The texts and the rules run inside this page. Nothing you type is sent anywhere. Not affiliated with Mailchimp or Klaviyo.</p>
+<p><a href="index.html" id="homelink" data-t="home">Home page</a> <a href="#tour" data-t="tourB">Watch the 1-minute tour</a></p></footer>
+
+<dialog class="over" id="over" aria-label="Email"></dialog>
+<noscript><p class="nos">This tool needs JavaScript to write the emails.</p></noscript>
+<script src="js-c6c43c.js"></script>
+<script src="js-b1cd8c.js"></script>
+<script src="js-400173.js"></script>
+<script src="js-54d4a4.js"></script>
+<script src="js-6d7b05.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Note maker: three Xiaohongshu notes for your place | VisitorNotes</title>
+<meta name="description" content="Answer in English and get three notes in Simplified Chinese, a photo plan, a cover and a word check. Free, and it stays in your browser.">
+<meta name="theme-color" content="#c5e6f4">
+<meta property="og:title" content="VisitorNotes note maker">
+<meta property="og:description" content="Answer in English. Get three notes in Simplified Chinese that show mainland visitors the way to your door.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300573f'/%3E%3Cpath d='M7 9 H15 V23 H25' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='25' cy='23' r='4' fill='%23ffc02e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css-79999c.css">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the tool</a>
+<header class="wrap top">
+  <a class="logo" href="index.html">VisitorNotes</a>
+  <nav aria-label="Main"><a href="index.html#prices">Prices</a><button class="link" id="playtour">Play the tour</button></nav>
+</header>
+<main class="wrap">
+<div class="head"><h1>Make three notes for your place</h1><p>Answer in English. The notes come out in Simplified Chinese, with English under every line.</p></div>
+<div class="sample" id="samplebar"><p id="sampletext"></p><div><button class="btn small" id="own">Use my own place</button><label class="sr" for="samples">Show another sample</label><select id="samples"><option value="">See another sample</option><option value="cafe">Café</option><option value="restaurant">Restaurant</option><option value="hair">Hair salon</option><option value="hotel">Small hotel</option><option value="workshop">Craft workshop</option></select></div></div>
+
+<div class="line" role="tablist" aria-label="Steps" id="tabs">
+  <button role="tab" id="t-place" aria-controls="p-place" data-go="place"><i></i><span>Place</span></button>
+  <button role="tab" id="t-notes" aria-controls="p-notes" data-go="notes"><i></i><span>Notes</span></button>
+  <button role="tab" id="t-photos" aria-controls="p-photos" data-go="photos"><i></i><span>Photos</span></button>
+  <button role="tab" id="t-cover" aria-controls="p-cover" data-go="cover"><i></i><span>Cover</span></button>
+  <button role="tab" id="t-check" aria-controls="p-check" data-go="check"><i></i><span>Check</span></button>
+  <button role="tab" id="t-take" aria-controls="p-take" data-go="take"><i></i><span>Take it</span></button>
+</div>
+
+<div id="stage">
+<!-- 1. the owner's answers -->
+<section class="panel" id="p-place" role="tabpanel" aria-labelledby="t-place" tabindex="-1">
+<form id="form" autocomplete="off" novalidate>
+  <fieldset><legend>Your place</legend>
+    <div class="f"><label for="type">What is it?</label><select id="type" data-k="type"></select></div>
+    <div class="two"><div class="f"><label for="name">Name</label><input id="name" data-k="name" maxlength="60"></div>
+    <div class="f"><label for="nameZh">Chinese name, if you have one</label><input id="nameZh" data-k="nameZh" maxlength="40" lang="zh-Hans"></div></div>
+    <div class="f"><label for="address">Address</label><input id="address" data-k="address" maxlength="90" aria-describedby="address-h"><p class="hint" id="address-h">In Chinese if you can, so that visitors can paste it into a map. Traditional is fine, it is changed to Simplified.</p></div>
+  </fieldset>
+  <fieldset class="wayset"><legend>The way to you</legend>
+    <div class="f"><label for="start">Most visitors arrive by</label><select id="start" data-k="start"></select></div>
+    <div class="two"><div class="f"><label for="district">District</label><select id="district" data-k="district"></select></div>
+    <div class="f"><label for="station">Nearest MTR station</label><select id="station" data-k="station"></select></div></div>
+    <div class="three"><div class="f"><label for="exit">Exit</label><input id="exit" data-k="exit" maxlength="12"></div>
+    <div class="f"><label for="last">Then</label><select id="last" data-k="last"></select></div>
+    <div class="f"><label for="mins">Minutes</label><input id="mins" data-k="mins" inputmode="numeric" maxlength="4"></div></div>
+    <div id="wayview"></div>
+  </fieldset>
+  <fieldset><legend id="itemq">What do people order?</legend>
+    <p class="hint">Up to three things. If the Chinese is not in the word list, type it, or leave the English for your reader.</p>
+    <div id="items"></div>
+  </fieldset>
+  <fieldset><legend>When and how much</legend>
+    <div class="three quiet"><div class="f"><label for="day">When is it quiet?</label><select id="day" data-k="day"></select></div><div class="f"><label for="t1">From</label><input type="time" id="t1" data-k="t1"></div><div class="f"><label for="t2">To</label><input type="time" id="t2" data-k="t2"></div></div>
+    <div class="two hrs"><div class="f"><label for="opens">Opens</label><input type="time" id="opens" data-k="open"></div><div class="f"><label for="closes">Closes</label><input type="time" id="closes" data-k="close"></div></div>
+    <label class="tick"><input type="checkbox" id="all" data-k="all"><span>Open 24 hours</span></label>
+    <div class="f" role="group" aria-labelledby="closed-l"><p class="lab" id="closed-l">Closed on</p><div class="chips week" id="closed"></div></div>
+    <div class="f"><label for="spend" id="spendq">Average spend per person, HK$</label><input id="spend" data-k="spend" inputmode="decimal" maxlength="9"></div>
+  </fieldset>
+  <fieldset><legend>Good to know</legend>
+    <div class="f" role="group" aria-labelledby="book-l"><p class="lab" id="book-l">Booking</p><div class="chips" id="booking"></div></div>
+    <div class="f" role="group" aria-labelledby="man-l"><p class="lab" id="man-l">Do your staff speak Mandarin?</p><div class="chips" id="mandarin"></div></div>
+    <div class="f" role="group" aria-labelledby="pay-l"><p class="lab" id="pay-l">Payment you take</p><div class="chips" id="pay"></div></div>
+    <div class="f"><label for="tip">One thing regulars know</label><select id="tip" data-k="tip"></select></div>
+    <div class="f" id="tipown"><label for="tipText">Your own tip</label><input id="tipText" data-k="tipText" maxlength="90"><p class="hint">Chinese goes in as it is. English is marked for your reader to translate.</p></div>
+    <div class="f" role="group" aria-labelledby="near-l" id="nearbox"><p class="lab" id="near-l">Sights nearby that you would send a friend to</p><div class="chips" id="near"></div></div>
+    <label class="tick"><input type="checkbox" id="symbols" data-k="symbols"><span>Put small pictures (📍 🕒) in the practical lines</span></label>
+  </fieldset>
+  <div class="next"><button type="button" class="btn" data-go="notes">See the three notes</button></div>
+</form>
+</section>
+
+<!-- 2. the notes -->
+<section class="panel" id="p-notes" role="tabpanel" aria-labelledby="t-notes" tabindex="-1">
+  <h2>Your three notes</h2>
+  <div class="wall" id="wall" role="group" aria-label="Choose a note"></div>
+  <p class="warn">These drafts are written by rules and need a native reader before posting.</p>
+  <ul class="todo" id="todo"></ul>
+  <article class="open" id="open"></article>
+</section>
+
+<!-- 3. the photo plan -->
+<section class="panel" id="p-photos" role="tabpanel" aria-labelledby="t-photos" tabindex="-1">
+  <h2>Six photos to take</h2>
+  <p class="lead">Hold the phone upright. Every cover and photo in this plan is three wide and four high.</p>
+  <ol class="shots" id="shots"></ol>
+  <p class="tipline">Ask before you photograph a guest, or show hands only.</p>
+  <div class="next"><button type="button" class="btn plain" data-print="photos">Print or save as PDF</button><button type="button" class="btn" data-go="cover">Make a cover</button></div>
+</section>
+
+<!-- 4. the cover -->
+<section class="panel" id="p-cover" role="tabpanel" aria-labelledby="t-cover" tabindex="-1">
+  <h2>Make the cover</h2>
+  <div class="coverbox">
+    <div class="preview"><canvas id="cover" width="1080" height="1440" role="img" aria-label="Preview of the cover"></canvas></div>
+    <div class="controls">
+      <div class="f"><label for="cnote">For which note?</label><select id="cnote"></select></div>
+      <div class="f"><label for="ctitle">Title</label><input id="ctitle" lang="zh-Hans" maxlength="60" aria-describedby="ccount"><p class="hint" id="ccount" role="status"></p></div>
+      <div class="f"><label for="cline">Small line</label><input id="cline" lang="zh-Hans" maxlength="40"></div>
+      <div class="f" role="group" aria-labelledby="bg-l"><p class="lab" id="bg-l">Background</p><div class="styles" id="styles"></div></div>
+      <div class="f"><label class="btn plain file" for="photo">Use my own photo</label><input type="file" id="photo" accept="image/*"><p class="hint" id="photonote" role="status">The photo is not uploaded. It stays in your browser.</p></div>
+      <div id="photoctl" hidden>
+        <div class="f"><label for="zoom">Size</label><input type="range" id="zoom" min="1" max="3" step="0.02" value="1"></div>
+        <div class="two"><div class="f"><label for="px">Left and right</label><input type="range" id="px" min="0" max="1" step="0.01" value="0.5"></div><div class="f"><label for="py">Up and down</label><input type="range" id="py" min="0" max="1" step="0.01" value="0.5"></div></div>
+        <div class="f" role="group" aria-labelledby="pos-l"><p class="lab" id="pos-l">Where the sign goes</p><div class="chips" id="pos"></div></div>
+        <button type="button" class="btn plain small" id="nophoto">Take the photo off</button>
+      </div>
+      <div class="next"><button type="button" class="btn" id="png">Download the cover, 1080 x 1440</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. the word check -->
+<section class="panel" id="p-check" role="tabpanel" aria-labelledby="t-check" tabindex="-1">
+  <h2>Check a Chinese text</h2>
+  <p class="lead">Paste any text, from here or from somebody else. Risky words are marked, with the reason in English and a safer wording. It is a help, not legal advice.</p>
+  <div class="checkbox">
+    <div>
+      <div class="f"><label for="ktitle">Title</label><input id="ktitle" lang="zh-Hans" maxlength="200" aria-describedby="kcount"><p class="hint" id="kcount"></p></div>
+      <div class="f"><label for="kbody">Text</label><textarea id="kbody" lang="zh-Hans" rows="8" maxlength="5000"></textarea></div>
+      <label class="tick"><input type="checkbox" id="kpaid"><span>Somebody is paid for this post, or got something free</span></label>
+      <div class="next"><button type="button" class="btn plain" id="kbad">Try a risky example</button><button type="button" class="btn plain" id="kcopy">Copy the text</button><button type="button" class="btn plain" id="kclear">Empty the box</button></div>
+    </div>
+    <div class="result">
+      <p class="verdict" id="verdict" role="status"></p>
+      <p class="marked" id="marked" lang="zh-Hans"></p>
+      <button type="button" class="btn" id="kall">Use all the safer wordings</button>
+      <ul class="finds" id="finds"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. take it away -->
+<section class="panel" id="p-take" role="tabpanel" aria-labelledby="t-take" tabindex="-1">
+  <h2>Take it with you</h2>
+  <div class="files">
+    <div><h3>The three notes</h3><p>Titles, text and tags in Chinese, then the same in English.</p><div class="next"><button type="button" class="btn" id="dtxt">Download the text file</button><button type="button" class="btn plain" id="dcopy">Copy everything</button><button type="button" class="btn plain" data-print="all">Print for the reader</button></div></div>
+    <div><h3>A plan for four weeks</h3><p>Two notes a week. Three are written above. The other five have a title and a photo, and their text is still to write.</p>
+      <div class="f"><label for="from">First post on</label><input type="date" id="from"></div>
+      <ol class="plan" id="plan"></ol>
+      <div class="next"><button type="button" class="btn" id="dcsv">Download the plan as CSV</button></div></div>
+  </div>
+  <div class="offer"><h3>Want a native reader to check them?</h3><p>The starter pack is four notes with a photo plan for HK$1,500. A native Mandarin reader checks every note before it is posted.</p><div class="next"><button type="button" class="btn lamp" data-mail="VisitorNotes: starter pack for my place">Write to Gabriel</button><button type="button" class="btn plain" data-copy-mail>Copy address</button></div></div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p>What you type stays in this browser. It is not sent anywhere. <button type="button" class="link" id="wipe">Clear my data</button></p>
+  <p>Not affiliated with Xiaohongshu, the MTR, Octopus, Alipay or WeChat Pay. The route follows the order of the stations, without travel times. Check the way and the exit yourself before you post. Character pairs from the OpenCC project, Apache License 2.0.</p>
+  <p><a href="index.html">About VisitorNotes</a></p>
+</div></footer>
+<div id="printout" aria-hidden="true"></div>
+
+<script src="js-b4f07d.js"></script>
+<script src="js-66b8ca.js"></script>
+<script src="address.js"></script>
+<script src="js-68b5bf.js"></script>
+<script src="js-a71dd8.js"></script>
+</body>
+</html>

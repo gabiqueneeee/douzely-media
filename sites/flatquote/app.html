@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlatQuote</title>
+<meta name="claude:search" content="FlatQuote is a working demo app for an interior design studio. A person logs a renovation enquiry, gets a drafted itemised quote in English and Traditional Chinese, previews it as the client, shares it, and moves each job across a board from enquiry to handover. A self-playing one-minute tour shows it. Plum and plaster colours, paint-chip columns. Also: renovation CRM, quotation tool, kanban job tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1115);--ink:light-dark(#2a1019,#f7ebe8);--mut:light-dark(#73505b,#c4a5ac);--band:light-dark(#4b1a30,#38121f);--field:light-dark(#f5e4de,#2a1920);--line:light-dark(#dfc6be,#523642);--card:light-dark(#ffffff,#341f28);--acc:#f4c92f;--err:light-dark(#b3141f,#ff9d9d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:600;text-wrap:balance}h2{font-size:21px;font-weight:600;line-height:1.2}
+.wrap{max-width:1320px;margin:auto;padding-inline:max(3vw,16px)}
+.scroll{overflow-x:auto;position:relative}
+button,.btn,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:6px;padding:8px 15px;cursor:pointer;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{border-color:var(--ink)}
+.go{background:var(--acc);border-color:var(--acc);color:#2a1019;font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);padding:8px 11px;font-size:16px}
+.mut{color:var(--mut)}.num{font-variant-numeric:tabular-nums}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{background:var(--band);color:#fff}
+#top .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:12px}
+#top b{font-size:19px;font-weight:600;margin-inline-end:auto}
+#top button{background:transparent;color:#fff;border-color:transparent}
+#top button[aria-current=page]{border-color:#ffffff80}
+#top button:hover{border-color:#fff}
+#top .go{color:#2a1019;background:var(--acc)}
+#sample{background:var(--field);font-size:14px}#sample .wrap{padding-block:8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+#sample button{min-height:32px;padding:2px 10px;font-size:14px;background:transparent}
+#main{padding-block:clamp(22px,3vw,38px) 80px}
+</style>
+<header id="top"><div class="wrap"><b>Harbour &amp; Pine Studio</b><button data-go="board" id="n-board"></button><button data-go="new" id="n-new" class="go"></button><button id="lang"></button></div></header>
+<div id="sample"><div class="wrap"><span id="s-note"></span><button id="t-go"></button><button id="reset"></button><a href="./" id="about" style="color:inherit;padding:6px 4px">FlatQuote: what it is, prices ・ 關於及收費</a></div></div>
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;margin-bottom:22px}.head>div:first-child{flex:1 1 300px}
+.kpi{display:flex;flex-wrap:wrap;gap:10px 34px}.kpi strong{display:block;font-size:27px;font-weight:600;line-height:1.1}.kpi span{font-size:14px}
+#find{max-width:330px;margin-bottom:16px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(206px,1fr);gap:12px;padding-bottom:12px;align-items:start}
+.col{background:var(--field);border-radius:8px;overflow:hidden;min-height:330px}
+.col.over{outline:3px solid var(--acc)}
+.chip{padding:46px 12px 10px;font-weight:600;line-height:1.2;display:flex;justify-content:space-between;gap:8px;align-items:end}
+.list{display:grid;gap:10px;padding:10px}
+.job{background:var(--card);border-radius:6px;padding:12px;display:grid;gap:7px;box-shadow:0 1px 0 var(--line);cursor:grab}
+.job button{all:unset;cursor:pointer;font-weight:600;font-size:17px;line-height:1.2}.job button:focus-visible{outline:3px solid var(--acc)}
+.job button:hover{text-decoration:underline}
+.job p{font-size:14px}.job select{min-height:40px;font-size:14px;padding:4px 8px}
+.tag{background:var(--acc);color:#2a1019;font-size:13px;font-weight:600;border-radius:4px;padding:2px 7px;justify-self:start}
+</style>
+<main id="main" class="wrap"></main>
+
+<style>
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;max-width:860px;margin-top:22px}
+.form .all{grid-column:1/-1}.form label.f,.form legend{display:block;font-weight:600;margin-bottom:5px}
+fieldset{border:0;padding:0;margin:0}.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer}
+.picks label:has(:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}.picks input{width:18px;min-height:18px;accent-color:var(--acc)}
+.er{color:var(--err);font-size:14px;font-weight:500;margin-top:4px}.er:empty{display:none}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ph img{width:92px;height:92px;object-fit:cover;border-radius:6px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:20px 0 26px}
+.steps button{border:0;border-radius:0;padding:22px 8px 8px;align-items:end;justify-content:start;text-align:start;font-size:14px;line-height:1.15;opacity:.42;background:var(--sw);color:var(--sc)}
+.steps button:first-child{border-radius:6px 0 0 6px}.steps button:last-child{border-radius:0 6px 6px 0}.steps .on{opacity:1}.steps [aria-current]{font-weight:700;box-shadow:inset 0 5px 0 var(--acc)}
+.two{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:28px;align-items:start}
+.side{background:var(--field);border-radius:8px;padding:18px}.side dl{margin:12px 0 0;display:grid;gap:10px}.side dt{font-size:14px;color:var(--mut)}.side dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 84px 92px 104px 112px 44px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.it.hd{font-size:14px;color:var(--mut);padding-top:14px}.it .amt{text-align:end;font-weight:600}.it.hd .amt{font-weight:400}.it input[inputmode]{text-align:end}
+.it button,.vo button{padding:0;font-size:20px;border-color:transparent;background:transparent}
+.vo{display:grid;grid-template-columns:minmax(0,1fr) 120px auto 44px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.vo label{display:flex;gap:7px;align-items:center;font-size:15px}.vo label input{width:20px;min-height:20px}
+.tot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;background:var(--band);color:#fff;border-radius:8px;padding:16px 18px;margin:22px 0 16px}.tot strong{font-size:33px;line-height:1;font-weight:600}
+.sec{margin-top:26px}.sec .row{margin-top:12px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:repeat(3,minmax(0,1fr)) 44px;padding:12px 0}.it.hd{display:none}.it>:first-child{grid-column:1/-1}.it .amt{grid-column:1/4;text-align:start}.it button{grid-column:4}.vo{grid-template-columns:minmax(0,1fr) auto 44px}.vo>:first-child{grid-column:1/-1}}
+@media(max-width:560px){.form{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps button{border-radius:0!important}}
+</style>
+<style>
+.paper{background:#fff;color:#2a1019;max-width:820px;margin:18px auto 0;border-radius:4px;box-shadow:0 2px 0 #dfc6be,0 18px 40px #2a101926;overflow:hidden}
+.paper .ph1{background:#4b1a30;color:#fff;padding:26px clamp(18px,4vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
+.paper .ph1 b{font-size:23px;font-weight:600}.paper .in{padding:24px clamp(18px,4vw,40px) 32px}
+.paper .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}.paper .meta span{display:block;font-size:13px;color:#73505b}
+.paper table{width:100%;border-collapse:collapse}.paper th{font-size:13px;font-weight:500;color:#73505b;text-align:start;padding:6px 8px 6px 0;border-bottom:2px solid #2a1019}
+.paper td{padding:10px 8px 10px 0;border-bottom:1px solid #ecdcd6;vertical-align:top}.paper td small{display:block;color:#73505b;font-size:14px}.paper .r{text-align:end;padding-inline-end:0;white-space:nowrap}
+.paper .sum{display:flex;justify-content:space-between;gap:16px;align-items:end;padding:16px 0;font-size:18px;font-weight:600}.paper .sum strong{font-size:30px;line-height:1}
+.paper .pay{display:grid;grid-template-columns:3fr 4fr 3fr;gap:3px;margin:6px 0 20px}.paper .pay div{background:#f5e4de;padding:12px;font-size:14px}.paper .pay b{display:block;font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:820px;margin:0 auto}
+@media(max-width:560px){.paper .hideph{display:none}.paper .pay{grid-template-columns:minmax(0,1fr)}}
+#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:flex;gap:14px;align-items:center;z-index:9}#toast:empty{display:none}
+#toast button{min-height:36px;padding:4px 12px;color:#2a1019;background:var(--acc);border:0}
+@media print{@page{margin:12mm}#top,#sample,.bar,#toast{display:none!important}#main{padding:0;max-width:none}.paper{box-shadow:none;margin:0;max-width:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.paper tr,.paper .pay{break-inside:avoid}body{background:#fff}}
+</style>
+<style>
+#tour{position:fixed;inset-inline:0;bottom:0;background:var(--band);color:#fff;z-index:8;padding:14px max(3vw,16px) 16px;border-top:4px solid var(--acc)}#tour[hidden]{display:none}
+#tour .in{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}#tour p{flex:1 1 320px;font-size:19px;font-weight:600;line-height:1.3}#tour p small{display:block;font-weight:400;font-size:15px}
+#tour button{background:transparent;color:#fff;border-color:#ffffff80}#tour .go{background:var(--acc);color:#2a1019;border-color:var(--acc)}
+.touring #main{padding-bottom:230px}.touring #toast{bottom:150px}.hot{outline:4px solid var(--acc);outline-offset:3px;border-radius:6px}
+</style>
+<div id="tour" hidden><div class="in"><p id="t-cap" aria-live="polite"></p><button id="t-pause"></button><button id="t-next"></button><button id="t-end" class="go"></button></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={jobs:['Jobs','工程'],add:['New enquiry','新增查詢'],lang:['中文','English'],note:['FlatQuote demo. Sample studio, clients and prices, saved in this browser only.','FlatQuote 示範版。示範公司、客戶及價錢，只儲存於此瀏覽器。'],reset:['Reset demo','重設示範'],
+title:['Every job, from first message to handover','每項工程，由查詢到驗收'],wait:['quotes waiting for an answer','份報價待回覆'],waitv:['waiting to be won','待確認總額'],live:['jobs on site','項工程施工中'],find:['Search client, district or number','搜尋客戶、地區或編號'],none:['No jobs here','暫無工程'],follow:['Follow up','需要跟進'],move:['Status','狀態'],
+nt:['New enquiry','新增查詢'],ns:['Fill this in on the phone with the client. The quote is drafted from it.','與客戶通話時填寫，系統會自動草擬報價。'],name:['Client name','客戶姓名'],phone:['WhatsApp number','WhatsApp 號碼'],area:['Building and district','屋苑及地區'],size:['Flat size (sq ft)','實用面積（平方呎）'],scope:['What needs doing','工程範圍'],budget:['Budget','預算'],due:['Wanted finish date','希望完工日期'],notes:['Notes','備註'],photos:['Photos or floor plan','相片或平面圖'],save:['Save and draft the quote','儲存並草擬報價'],
+e1:['Please fill this in','請填寫此欄'],e2:['Enter a size between 100 and 20,000','請輸入 100 至 20,000 之間的面積'],e3:['Pick at least one','請最少選擇一項'],
+back:['Back to jobs','返回工程列表'],enq:['Enquiry','查詢資料'],quote:['Quote','報價'],qhint:['Drafted from the flat size and scope. Check quantities on site.','根據實用面積及工程範圍草擬，數量以實地度尺為準。'],item:['Item','項目'],qty:['Qty','數量'],unit:['Unit','單位'],rate:['Rate (HK$)','單價（港元）'],amt:['Amount','金額'],addi:['Add item','加入項目'],blank:['Blank line','空白項目'],vo:['Extra work after signing','簽約後加工程'],voh:['Only approved extras are added to the total.','只有已批准的後加工程會計入總額。'],vadd:['Add extra work','加入後加工程'],ok:['Approved','已批准'],weeks:['Works period (weeks)','工期（星期）'],total:['Total','總計'],prev:['Preview as client','以客戶角度預覽'],copy:['Copy client link','複製客戶連結'],wa:['Send on WhatsApp','以 WhatsApp 發送'],pdf:['Save as PDF','儲存為 PDF'],del:['Delete job','刪除工程'],off:['Client link, WhatsApp and PDF switch on when this demo is on its own web address.','示範上載至獨立網址後，便可使用客戶連結、WhatsApp 及 PDF。'],
+copied:['Link copied','已複製連結'],undo:['Undo','復原'],gone:['Removed','已移除'],saved:['Enquiry saved, quote drafted','已儲存查詢並草擬報價'],moved:['Moved to','已移至'],bad:['This quote link is incomplete. Ask the studio to send it again.','此報價連結不完整，請聯絡公司重新發送。'],accept:['Accept on WhatsApp','以 WhatsApp 確認'],closep:['Back to the job','返回工程'],tour:['Watch the 1-minute tour','觀看一分鐘示範'],pause:['Pause','暫停'],play:['Play','繼續'],next:['Next','下一步'],own:['Try it myself','自行試用']};
+const ST=[['Enquiry','查詢','#f0cfc4','#2a1019'],['Site visit','實地視察','#e5aea2','#2a1019'],['Quoted','已報價','#d58a83','#2a1019'],['Won','已確認','#a94b5a','#fff'],['In progress','施工中','#7d2c49','#fff'],['Handover','完工驗收','#4b1a30','#fff']];
+const U=[['lot','項'],['sq ft','平方呎'],['room','間'],['ft','呎'],['unit','部']];
+const P=[['Demolition and disposal','清拆及建築廢料清理',0,28000],['Masonry and plastering','泥水及批盪',0,36000],['Bathroom waterproofing','浴室防水工程',2,12000],['Bathroom tiling','浴室鋪磚',1,75],['Engineered wood flooring','複合木地板',1,95],['Full rewiring','全屋重鋪電線',0,42000],['Plumbing and drainage','更換來去水喉',0,26000],['Painting, walls and ceilings','牆身及天花油漆',1,24],['Kitchen cabinets and worktop','廚櫃及檯面',0,68000],['Built-in wardrobes','訂造衣櫃',3,2800],['Air-con installation','冷氣安裝',4,4800],['False ceiling and lighting','假天花及燈飾',0,24000],['Site protection and cleaning','現場保護及完工清潔',0,9500],['Design and project management','設計及項目管理',0,45000]];
+const SC=[['Kitchen','廚房',[8,6]],['Bathroom','浴室',[1,2,3]],['Flooring','地板',[4]],['Painting','油漆',[7]],['Wardrobes','衣櫃',[9]],['Electrical','電力',[5]],['Air-con','冷氣',[10]],['Ceiling and lights','天花及燈飾',[11]]];
+const BU=[['Under HK$200k','20 萬以下'],['HK$200–400k','20–40 萬'],['HK$400–700k','40–70 萬'],['Over HK$700k','70 萬以上']];
+const KEY='jqd-demo-1',day=864e5,iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const mk=(p,q,r)=>({p,en:P[p][0],zh:P[p][1],u:P[p][2],q,r:r??P[p][3]});
+const draft=(size,sc)=>{const s=new Set(sc.flatMap(i=>SC[i][2]));if(sc.length>2)s.add(0);s.add(12);s.add(13);const n={3:120,4:Math.round(size*.8),7:Math.round(size*2.5),9:12,10:Math.max(1,Math.ceil(size/250))};return[...s].sort((a,b)=>a-b).map(p=>mk(p,n[p]||1))};
+const seed=()=>{const now=Date.now(),j=(n,name,area,size,scope,budget,st,ago,due,weeks,vars=[],notes='')=>({id:'J-'+n,name,phone:'5550 '+n,area,size,scope,budget,st,t:now-ago*day,due:iso(now+due*day),weeks,items:draft(size,scope),vars,notes,photos:[]});return[
+j(1048,'Emily Cheung','Taikoo Shing, Quarry Bay',612,[0,1,3],1,0,0,95,8,[],'Baby due in April, wants dust kept out of one room.'),
+j(1047,'Marc Delorme','Kennedy Town',480,[2,3,4],1,0,1,70,5),
+j(1046,'Priya Nair','Discovery Bay',1150,[0,1,2,3,6],3,1,3,120,12),
+j(1044,'Wong Ka Ho','Tseung Kwan O',538,[0,1,2,3,4,5],2,2,9,100,10),
+j(1043,'Sophie Lam','Mid-Levels',860,[2,3,7],1,2,4,80,6),
+j(1041,'James Whitfield','Stanley',1420,[0,1,2,3,4,5,6,7],3,3,16,150,16),
+j(1038,'Chan Siu Ling','Tai Po',705,[0,1,3,5],2,4,41,30,9,[{en:'Move kitchen socket and add two',zh:'廚房插座移位並加裝兩個',r:3200,ok:true},{en:'Upgrade to quartz worktop',zh:'檯面升級至石英石',r:8800,ok:false}]),
+j(1032,'Hélène Marchand','Sai Ying Pun',590,[1,3,6],1,5,88,-4,7)]};
+const fresh=()=>({lang:0,jobs:seed(),view:'board',id:null,find:'',form:{scope:[],photos:[]}});
+let S,undo=null,tm;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!S?.jobs)S=fresh();
+const t=k=>T[k][S.lang],L=a=>a[S.lang],hk=n=>'HK$'+Math.round(n).toLocaleString('en-HK');
+let touring=0;const save=()=>{if(touring)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{try{localStorage.setItem(KEY,JSON.stringify({...S,jobs:S.jobs.map(j=>({...j,photos:[]})),form:{...S.form,photos:[]}}))}catch{}}};
+const sum=j=>j.items.reduce((a,i)=>a+i.q*i.r,0)+j.vars.reduce((a,v)=>a+(v.ok?v.r:0),0);
+const job=()=>S.jobs.find(j=>j.id===S.id);
+const dt=d=>{const[y,m,x]=String(d).split('-').map(Number);return y&&m&&x?new Date(y,m-1,x).toLocaleDateString(S.lang?'zh-HK':'en-GB',{day:'numeric',month:'short',year:'numeric'}):'—'};
+let framed=true;try{framed=self!==top}catch{}
+const live=!framed&&location.protocol.startsWith('http');
+const toast=(m,u)=>{if(touring)return;clearTimeout(tm);undo=u||null;$('toast').innerHTML='<span>'+esc(m)+'</span>'+(u?'<button id="undo">'+t('undo')+'</button>':'');tm=setTimeout(()=>{$('toast').textContent='';undo=null},u?7000:2600)};
+const keep=()=>JSON.stringify(S.jobs);
+const go=(v,id=null)=>{S.view=v;S.id=id;save();draw();scrollTo(0,0)};
+const opt=(a,v)=>a.map((x,i)=>`<option value="${i}"${i==v?' selected':''}>${esc(L(x))}</option>`).join('');
+
+const card=j=>`<article class="job" draggable="true" data-id="${esc(j.id)}"><button data-open="${esc(j.id)}">${esc(j.name)}</button><p class="mut">${esc(j.area)}<br>${esc(j.size)} ${L(U[1])} · ${esc(j.id)}</p><p class="num"><b>${hk(sum(j))}</b></p>${j.st===2&&Date.now()-j.t>7*day?`<span class="tag">${t('follow')}</span>`:''}<label class="sr" for="m-${esc(j.id)}">${t('move')}</label><select id="m-${esc(j.id)}" data-move="${esc(j.id)}">${opt(ST,j.st)}</select></article>`;
+const cols=()=>{const f=S.find.trim().toLowerCase();return ST.map((s,i)=>{const js=S.jobs.filter(j=>j.st===i&&(!f||(j.name+j.area+j.id).toLowerCase().includes(f)));return`<section class="col" data-col="${i}"><div class="chip" style="background:${s[2]};color:${s[3]}"><span>${L(s)}</span><span class="num">${js.length}</span></div><div class="list">${js.map(card).join('')||`<p class="mut" style="font-size:14px">${t('none')}</p>`}</div></section>`}).join('')};
+const board=()=>{const q=S.jobs.filter(j=>j.st===2),w=S.jobs.filter(j=>j.st===4);return`<div class="head"><div><h1>${t('title')}</h1></div><div class="kpi"><div><strong class="num">${q.length}</strong><span>${t('wait')}</span></div><div><strong class="num">${hk(q.reduce((a,j)=>a+sum(j),0))}</strong><span>${t('waitv')}</span></div><div><strong class="num">${w.length}</strong><span>${t('live')}</span></div></div></div><label class="sr" for="find">${t('find')}</label><input id="find" type="search" placeholder="${t('find')}" value="${esc(S.find)}"><div class="scroll"><div class="board" id="board">${cols()}</div></div>`};
+
+const fld=(k,type='text',x='')=>`<div><label class="f" for="f-${k}">${t(k)}</label><input id="f-${k}" data-f="${k}" type="${type}" value="${esc(S.form[k])}" ${x}><p class="er" id="e-${k}"></p></div>`;
+const thumbs=a=>a.map(p=>`<img src="${esc(p)}" alt="">`).join('');
+const form=()=>`<h1>${t('nt')}</h1><p class="mut" style="margin-top:8px">${t('ns')}</p><form class="form" id="form" novalidate>${fld('name','text','autocomplete="off"')}${fld('phone','tel','autocomplete="off"')}${fld('area','text','autocomplete="off"')}${fld('size','text','inputmode="numeric"')}
+<fieldset class="all"><legend>${t('scope')}</legend><div class="picks">${SC.map((s,i)=>`<label><input type="checkbox" id="sc-${i}" data-sc="${i}"${S.form.scope.includes(i)?' checked':''}>${L(s)}</label>`).join('')}</div><p class="er" id="e-scope"></p></fieldset>
+<div><label class="f" for="f-budget">${t('budget')}</label><select id="f-budget" data-f="budget">${opt(BU,S.form.budget??1)}</select></div>${fld('due','date')}
+<div class="all"><label class="f" for="f-notes">${t('notes')}</label><textarea id="f-notes" data-f="notes" rows="3">${esc(S.form.notes)}</textarea></div>
+<div class="all"><label class="f" for="f-photos">${t('photos')}</label><input id="f-photos" type="file" accept="image/*" multiple><div class="ph" id="ph">${thumbs(S.form.photos)}</div></div><div class="all"><button class="go">${t('save')}</button></div></form>`;
+
+const nm=()=>S.lang?'zh':'en';
+const line=(i,n)=>`<div class="it"><input aria-label="${t('item')}" id="i${n}-n" data-i="${n}" data-k="${nm()}" value="${esc(i[nm()])}"><input aria-label="${t('qty')}" id="i${n}-q" data-i="${n}" data-k="q" inputmode="decimal" value="${esc(i.q)}"><select aria-label="${t('unit')}" id="i${n}-u" data-i="${n}" data-k="u">${opt(U,i.u)}</select><input aria-label="${t('rate')}" id="i${n}-r" data-i="${n}" data-k="r" inputmode="decimal" value="${esc(i.r)}"><span class="amt num" id="a${n}">${hk(i.q*i.r)}</span><button data-rm="${n}" aria-label="${t('gone')}: ${esc(i[nm()])}">×</button></div>`;
+const vline=(v,n)=>`<div class="vo"><input aria-label="${t('vo')}" id="v${n}-n" data-v="${n}" data-k="${nm()}" value="${esc(v[nm()])}"><input aria-label="${t('amt')}" id="v${n}-r" data-v="${n}" data-k="r" inputmode="decimal" value="${esc(v.r)}"><label><input type="checkbox" id="v${n}-ok" data-v="${n}" data-k="ok"${v.ok?' checked':''}>${t('ok')}</label><button data-rv="${n}" aria-label="${t('gone')}: ${esc(v[nm()])}">×</button></div>`;
+const detail=j=>`<div class="row" style="justify-content:space-between;align-items:start"><div><h1>${esc(j.name)}</h1><p class="mut">${esc(j.area)} · ${esc(j.id)}</p></div><button data-go="board">${t('back')}</button></div>
+<nav class="steps" aria-label="${t('move')}">${ST.map((s,i)=>`<button data-step="${i}" class="${i<=j.st?'on':''}"${i===j.st?' aria-current="step"':''} style="--sw:${s[2]};--sc:${s[3]}">${L(s)}</button>`).join('')}</nav>
+<div class="two"><aside class="side"><h2>${t('enq')}</h2><dl><div><dt>${t('phone')}</dt><dd class="num">${esc(j.phone)}</dd></div><div><dt>${t('size')}</dt><dd class="num">${esc(j.size)}</dd></div><div><dt>${t('scope')}</dt><dd>${j.scope.map(i=>L(SC[i])).join(S.lang?'、':', ')}</dd></div><div><dt>${t('budget')}</dt><dd>${L(BU[j.budget])}</dd></div><div><dt>${t('due')}</dt><dd>${dt(j.due)}</dd></div>${j.notes?`<div><dt>${t('notes')}</dt><dd>${esc(j.notes)}</dd></div>`:''}</dl>${j.photos.length?`<div class="ph">${thumbs(j.photos)}</div>`:''}<button data-del style="margin-top:18px">${t('del')}</button></aside>
+<div><h2>${t('quote')}</h2><p class="mut" style="font-size:15px">${t('qhint')}</p><div class="it hd"><span>${t('item')}</span><span>${t('qty')}</span><span>${t('unit')}</span><span>${t('rate')}</span><span class="amt">${t('amt')}</span><span></span></div>${j.items.map(line).join('')}
+<div class="row" style="margin-top:12px"><label class="sr" for="add">${t('addi')}</label><select id="add" style="width:auto;max-width:100%"><option value="">+ ${t('addi')}</option>${P.map((p,i)=>`<option value="${i}">${esc(L(p))}</option>`).join('')}<option value="-1">${t('blank')}</option></select></div>
+<div class="sec"><h2>${t('vo')}</h2><p class="mut" style="font-size:15px">${t('voh')}</p>${j.vars.map(vline).join('')}<div class="row"><button data-va>+ ${t('vadd')}</button></div></div>
+<div class="sec" style="max-width:220px"><label for="weeks" style="font-weight:600">${t('weeks')}</label><input id="weeks" inputmode="numeric" value="${esc(j.weeks)}"></div>
+<div class="tot"><span>${t('total')}</span><strong class="num" id="tot">${hk(sum(j))}</strong></div><div class="row"><button class="go" data-go="client">${t('prev')}</button>${live?`<button data-copy>${t('copy')}</button><a class="btn" id="wa" target="_blank" rel="noopener" href="#">${t('wa')}</a>`:''}</div>${live?'':`<p class="mut" style="font-size:14px;margin-top:10px">${t('off')}</p>`}</div></div>`;
+
+const both=(k)=>T[k][0]+' '+T[k][1];
+const paper=c=>{const tot=c.items.reduce((a,i)=>a+i.q*i.r,0)+c.vars.reduce((a,v)=>a+v.r,0),a=Math.round(tot*.3),b=Math.round(tot*.4);return`<article class="paper"><div class="ph1"><div><b>Harbour &amp; Pine Studio</b><br>Interior design and renovation 室內設計及裝修</div><div>Quotation 報價單<br><b class="num">${esc(c.id.replace('J','Q'))}</b></div></div><div class="in"><div class="meta"><div><span>Client 客戶</span>${esc(c.name)}</div><div><span>Address 地址</span>${esc(c.area)}</div><div><span>Flat size 實用面積</span>${esc(c.size)} sq ft 平方呎</div><div><span>Date 日期</span>${esc(c.on)}</div></div>
+<table><thead><tr><th>Item 項目</th><th class="r hideph">Qty 數量</th><th class="r hideph">Rate 單價</th><th class="r">Amount 金額</th></tr></thead><tbody>${c.items.map(i=>`<tr><td>${esc(i.en)}<small>${esc(i.zh)}</small></td><td class="r num hideph">${esc(i.q.toLocaleString('en-HK'))} ${esc(U[i.u][0])}</td><td class="r num hideph">${hk(i.r)}</td><td class="r num">${hk(i.q*i.r)}</td></tr>`).join('')}${c.vars.map(v=>`<tr><td>${esc(v.en)}<small>${esc(v.zh)} · Extra work 後加工程</small></td><td class="hideph"></td><td class="hideph"></td><td class="r num">${hk(v.r)}</td></tr>`).join('')}</tbody></table>
+<div class="sum"><span>Total 總計</span><strong class="num">${hk(tot)}</strong></div><div class="pay"><div>On signing 簽約時 30%<b class="num">${hk(a)}</b></div><div>Halfway 工程中期 40%<b class="num">${hk(b)}</b></div><div>At handover 完工驗收時 30%<b class="num">${hk(tot-a-b)}</b></div></div><p style="font-size:15px">Works period: ${esc(c.weeks)} weeks. Valid for 30 days. Quantities are confirmed after site measurement.<br>工期：${esc(c.weeks)} 星期。報價有效期 30 天，數量以實地度尺為準。</p></div></article>`};
+const pub=j=>({id:j.id,name:j.name,area:j.area,size:j.size,weeks:j.weeks,on:iso(Date.now()),items:j.items.map(i=>({...i,en:i.en||i.zh,zh:i.zh||i.en})),vars:j.vars.filter(v=>v.ok).map(v=>({...v,en:v.en||v.zh,zh:v.zh||v.en}))});
+const enc=c=>{const d=[c.id,c.name,c.area,c.size,c.weeks,c.on,c.items.map(i=>i.p>=0&&P[i.p][0]===i.en&&P[i.p][1]===i.zh&&P[i.p][2]===i.u?[i.p,i.q,i.r]:[i.en,i.zh,i.u,i.q,i.r]),c.vars.map(v=>[v.en,v.zh,v.r])];return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const N=x=>{const n=Number(x);if(!isFinite(n)||n<0)throw 0;return n};
+const dec=s=>{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return{id:String(d[0]),name:d[1],area:d[2],size:d[3],weeks:d[4],on:d[5],items:d[6].map(i=>i.length===3?mk(N(i[0]),N(i[1]),N(i[2])):{en:i[0],zh:i[1],u:U[i[2]]?i[2]:0,q:N(i[3]),r:N(i[4])}),vars:d[7].map(v=>({en:v[0],zh:v[1],r:N(v[2])}))}};
+const link=j=>location.href.split('#')[0]+'#q='+enc(pub(j));
+const wa=m=>'https://wa.me/?text='+encodeURIComponent(m);
+const client=j=>`<div class="bar"><button data-go="job">${t('closep')}</button>${live?`<button class="go" data-print>${t('pdf')}</button>`:''}</div>${paper(pub(j))}`;
+
+let paused=false,skip=null;
+const draw=()=>{document.documentElement.lang=S.lang?'zh-HK':'en';
+if(live&&location.hash.startsWith('#q=')){$('top').hidden=$('sample').hidden=true;$('top').style.display=$('sample').style.display='none';let c;try{c=dec(location.hash.slice(3))}catch{}$('main').innerHTML=c?paper(c)+`<div class="bar" style="margin-top:22px"><a class="btn go" target="_blank" rel="noopener" href="${esc(wa(`I accept quotation ${c.id.replace('J','Q')}. 我確認接受報價。`))}">Accept on WhatsApp 以 WhatsApp 確認</a><button data-print>Save as PDF 儲存為 PDF</button></div>`:`<h1>${T.bad[0]}</h1><p style="margin-top:10px">${T.bad[1]}</p>`;return}
+$('top').style.display=$('sample').style.display='';
+$('n-board').textContent=t('jobs');$('n-new').textContent=t('add');$('lang').textContent=t('lang');$('s-note').textContent=t('note');$('reset').textContent=t('reset');$('t-go').textContent=t('tour');$('t-next').textContent=t('next');$('t-end').textContent=t('own');$('t-pause').textContent=t(paused?'play':'pause');
+$('n-board').toggleAttribute('aria-current',false);if(S.view==='board')$('n-board').setAttribute('aria-current','page');
+const j=job();if((S.view==='job'||S.view==='client')&&!j)S.view='board';
+$('main').innerHTML=S.view==='new'?form():S.view==='job'?detail(j):S.view==='client'?client(j):board();
+upd()};
+const upd=()=>{const j=job();if(S.view!=='job'||!j)return;$('tot').textContent=hk(sum(j));j.items.forEach((i,n)=>{const a=$('a'+n);if(a)a.textContent=hk(i.q*i.r)});const w=$('wa');if(w)w.href=wa(`Hi ${j.name}, here is your quotation ${j.id.replace('J','Q')} for ${j.area}: ${hk(sum(j))}\n您好，這是您的報價單：\n${link(j)}`)};
+const move=(id,st)=>{const j=S.jobs.find(x=>x.id===id),b=keep();if(!j||j.st===st)return;j.st=st;j.t=Date.now();save();draw();toast(t('moved')+' '+L(ST[st]),b)};
+const num=v=>{const n=parseFloat(String(v).replace(/,/g,''));return isFinite(n)&&n>=0?n:0};
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,j=job();
+if(d.go){go(d.go,d.go==='client'||d.go==='job'?S.id:null)}
+else if(d.open)go('job',d.open);
+else if(d.step)move(S.id,+d.step);
+else if(d.rm){const u=keep();j.items.splice(+d.rm,1);save();draw();toast(t('gone'),u)}
+else if(d.rv){const u=keep();j.vars.splice(+d.rv,1);save();draw();toast(t('gone'),u)}
+else if('va' in d){j.vars.push({en:'',zh:'',r:0,ok:false});save();draw();$('v'+(j.vars.length-1)+'-n').focus()}
+else if('del' in d){const u=keep();S.jobs=S.jobs.filter(x=>x!==j);go('board');toast(t('gone')+': '+j.name,u)}
+else if('print' in d)print();
+else if('copy' in d){const l=link(j);navigator.clipboard.writeText(l).then(()=>toast(t('copied')),()=>{const i=document.createElement('input');i.value=l;i.readOnly=true;b.after(i);i.select()})}
+else if(b.id==='undo'&&undo){S.jobs=JSON.parse(undo);$('toast').textContent='';save();draw()}
+else if(b.id==='lang'){S.lang=1-S.lang;save();draw()}
+else if(b.id==='reset'){const u=keep(),l=S.lang;S=fresh();S.lang=l;save();draw();toast(t('reset'),u)}});
+document.addEventListener('input',e=>{const x=e.target,d=x.dataset,j=job();
+if(x.id==='find'){S.find=x.value;$('board').innerHTML=cols()}
+else if(d.f){S.form[d.f]=x.value;const r=$('e-'+d.f);if(r)r.textContent=''}
+else if(d.sc){const i=+d.sc;S.form.scope=x.checked?[...new Set([...S.form.scope,i])].sort((a,b)=>a-b):S.form.scope.filter(k=>k!==i);$('e-scope').textContent=''}
+else if(d.i){const i=j.items[d.i];i[d.k]=d.k==='q'||d.k==='r'?num(x.value):d.k==='u'?+x.value:x.value}
+else if(d.v){const v=j.vars[d.v];v[d.k]=d.k==='ok'?x.checked:d.k==='r'?num(x.value):x.value}
+else if(x.id==='weeks')j.weeks=num(x.value);
+else return;save();upd()});
+document.addEventListener('change',async e=>{const x=e.target;
+if(x.dataset.move)move(x.dataset.move,+x.value);
+else if(x.id==='add'&&x.value!==''){const j=job(),p=+x.value;j.items.push(p<0?{p:-1,en:'',zh:'',u:0,q:1,r:0}:mk(p,1));save();draw();$('i'+(j.items.length-1)+(p<0?'-n':'-q')).focus()}
+else if(x.id==='f-photos'){for(const f of[...x.files].slice(0,6)){try{const b=await createImageBitmap(f),k=Math.min(1,700/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);S.form.photos.push(c.toDataURL('image/jpeg',.7))}catch{}}const h=$('ph');if(h)h.innerHTML=thumbs(S.form.photos);save()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=S.form,er={};for(const k of['name','phone','area','due'])if(!String(f[k]||'').trim())er[k]=t('e1');const z=num(f.size);if(z<100||z>20000)er.size=t('e2');if(!f.scope.length)er.scope=t('e3');
+for(const k of['name','phone','area','size','due','scope'])$('e-'+k).textContent=er[k]||'';const first=['name','phone','area','size','scope','due'].find(k=>er[k]);if(first){(first==='scope'?$('sc-0'):$('f-'+first)).focus();return}
+const n=Math.max(1000,...S.jobs.map(j=>+j.id.slice(2)||0))+1,j={id:'J-'+n,name:f.name.trim(),phone:f.phone.trim(),area:f.area.trim(),size:z,scope:f.scope,budget:+(f.budget??1),due:f.due,notes:(f.notes||'').trim(),photos:f.photos,st:0,t:Date.now(),weeks:Math.min(16,4+f.scope.length),items:draft(z,f.scope),vars:[]};
+S.jobs.unshift(j);S.form={scope:[],photos:[]};go('job',j.id);toast(t('saved'))});
+let dg=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('.job');if(c){dg=c.dataset.id;e.dataTransfer.setData('text/plain',dg)}});
+document.addEventListener('dragover',e=>{const c=e.target.closest?.('.col');document.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));if(c&&dg){e.preventDefault();c.classList.add('over')}});
+document.addEventListener('drop',e=>{const c=e.target.closest?.('.col');if(c&&dg){e.preventDefault();move(dg,+c.dataset.col)}});
+document.addEventListener('dragend',()=>{dg=null;document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
+addEventListener('hashchange',()=>location.hash==='#tour'?tour():draw());
+const nap=(ms,run)=>new Promise(ok=>{let left=ms;const f=()=>{if(touring!==run){clearInterval(i);skip=null;ok(false)}else if(!paused&&(left-=100)<=0){clearInterval(i);skip=null;ok(true)}},i=setInterval(f,100);skip=()=>{clearInterval(i);skip=null;ok(touring===run)}});
+const say=(en,zh)=>{$('t-cap').innerHTML=esc(S.lang?zh:en)+'<small>'+esc(S.lang?en:zh)+'</small>'};
+const hot=q=>{document.querySelectorAll('.hot').forEach(x=>x.classList.remove('hot'));const e=q&&document.querySelector(q);if(e){e.classList.add('hot');e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}return e};
+const fire=(e,v)=>{if(e.type==='checkbox')e.checked=v;else e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+const stop=()=>{if(!touring)return;touring=0;skip?.();paused=false;$('tour').hidden=true;document.body.classList.remove('touring');$('toast').textContent='';const l=S.lang;try{S=JSON.parse(localStorage.getItem(KEY))}catch{S=null}if(!S?.jobs)S=fresh();S.lang=l;S.view='board';if(location.hash==='#tour')history.replaceState(null,'',location.pathname+location.search);draw();scrollTo(0,0)};
+const tour=async()=>{if(touring)return;const l=S.lang;S=fresh();S.lang=l;const run=touring=Date.now();paused=false;$('tour').hidden=false;document.body.classList.add('touring');draw();scrollTo(0,0);
+say('Every job sits on one board, from first message to handover.','所有工程一目了然，由查詢到完工驗收。');if(!await nap(5500,run))return;
+hot('.tag');say('Quotes with no answer after a week are flagged for a follow-up.','報價超過一星期未獲回覆，系統會提示跟進。');if(!await nap(5000,run))return;
+go('new');say('A new client gets in touch. Fill in the flat and what needs doing.','新客戶查詢，填寫單位資料及工程範圍。');
+for(const[k,v]of[['name','Karen Ho'],['phone','5550 1050'],['area','Happy Valley'],['size','780'],['due','2027-06-30']]){const e=$('f-'+k);if(!e)return;hot('#f-'+k);if(k==='due')fire(e,v);else for(let i=1;i<=v.length;i++){fire(e,v.slice(0,i));await new Promise(r=>setTimeout(r,45));if(touring!==run)return}if(!await nap(350,run))return}
+for(const i of[0,1,3]){const e=hot('#sc-'+i);if(!e)return;fire(e,true);if(!await nap(500,run))return}
+if(!await nap(1200,run))return;$('form').requestSubmit();const id=S.id;hot('#i0-n');say('The quote drafts itself from the flat size and the scope.','系統根據面積及工程範圍，自動草擬報價。');if(!await nap(6500,run))return;
+let e=hot('#i0-r');if(!e)return;say('Change any line and the total follows.','可修改任何項目，總額即時更新。');if(!await nap(1500,run))return;fire(e,'34000');if(!await nap(1200,run))return;hot('.tot');if(!await nap(3200,run))return;
+document.querySelector('[data-va]')?.click();e=$('v0-n');if(!e)return;hot('#v0-n');fire(e,S.lang?'加裝兩個插座':'Two extra sockets');fire($('v0-r'),'2400');const v=job().vars[0];v.en='Two extra sockets';v.zh='加裝兩個插座';say('Extra work only counts once the client has approved it.','後加工程須經客戶批准，才會計入總額。');if(!await nap(3500,run))return;fire($('v0-ok'),true);hot('.tot');if(!await nap(3500,run))return;
+go('client',id);hot();say('The client opens this from a WhatsApp link, in English and Chinese.','客戶以 WhatsApp 連結開啟中英對照報價單。');if(!await nap(3500,run))return;hot('.sum');if(!await nap(4000,run))return;
+go('board');move(id,2);hot(`[data-id="${id}"]`);say('Then the job moves along the board until handover.','工程隨進度更新，直至完工驗收。');if(!await nap(5500,run))return;
+hot();say('That is the whole tool. Try it with one of your own jobs.','示範完畢，歡迎以您的工程試用。');$('t-pause').hidden=$('t-next').hidden=true};
+$('t-go').onclick=()=>{$('t-pause').hidden=$('t-next').hidden=false;tour()};$('t-end').onclick=stop;$('t-next').onclick=()=>skip?.();$('t-pause').onclick=()=>{paused=!paused;$('t-pause').textContent=t(paused?'play':'pause')};
+const h=window.claude?.hot;h?.snapshot?.(()=>touring?null:S);
+if(h?.ready)h.ready(d=>{if(d?.jobs)S=d;draw()});else{if(h?.data?.jobs)S=h.data;draw()}
+if(location.hash==='#tour')tour();
+}</script>
+</body>
+</html>

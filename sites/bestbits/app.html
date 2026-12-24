@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BestBits clip maker: find the best bits of an interview</title>
+<meta name="description" content="Drop in the transcript of an interview podcast. The tool finds the moments that can stand alone, and you cut them into short captioned clips. Free, in your browser.">
+<meta name="theme-color" content="#FFD60A">
+<meta property="og:title" content="BestBits clip maker">
+<meta property="og:description" content="Find the moments of an interview that can stand alone, and cut them into short captioned clips.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFD60A'/%3E%3Cpath d='M4 11h4v10H4z M24 9h4v14h-4z M11 12h10v18H11z'/%3E%3Cpath d='M15 2h2v28h-2z' fill='%23FF5A47'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css-098c84.css">
+</head>
+<body class="app">
+<a class="skip" href="#work" data-t="skip">Go to the clips</a>
+<header class="bar">
+  <a class="brand" href="index.html" data-home><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M2 11h4v10H2z M26 9h4v14h-4z M10 12h12v18H10z"/><path class="hot" d="M15 1h2v30h-2z"/></svg><span>BestBits</span></a>
+  <nav><a href="index.html#prices" data-home data-t="navPrices">Prices</a><a href="app.html?fr" id="lang" lang="fr" hreflang="fr">Français</a></nav>
+</header>
+<main id="main">
+<div id="line" aria-hidden="true"></div>
+
+<section class="open">
+  <div>
+    <h1 data-t="h1">Find the best bits of an interview</h1>
+    <p data-t="lead">Drop in the transcript of your episode. The tool finds the moments that can stand alone, and you turn them into short clips with captions.</p>
+  </div>
+  <div class="row">
+    <button class="btn" id="openSource" type="button" aria-expanded="false" aria-controls="source" data-t="useMine">Use my own episode</button>
+    <button class="btn line" id="startTour" type="button" data-t="watch">Watch the tour</button>
+  </div>
+</section>
+
+<section class="source" id="source" hidden aria-labelledby="srcH">
+  <h2 id="srcH" data-t="srcH">Your episode</h2>
+  <p class="quiet" data-t="srcP">Your files stay on this computer. Nothing is uploaded.</p>
+  <div class="srcgrid">
+    <div>
+      <label class="drop" id="drop"><input type="file" id="fileT" accept=".srt,.vtt,.txt,.sbv,.json,text/plain,text/vtt"><b data-t="dropT">Choose the transcript file</b><span id="nameT" data-t="dropTs">.srt, .vtt, or .txt with times</span></label>
+      <label for="paste" data-t="paste">Or paste the transcript here</label>
+      <textarea id="paste" rows="6" spellcheck="false" placeholder="00:12:31 Mira: What made you start?"></textarea>
+    </div>
+    <div>
+      <label class="drop" id="dropM"><input type="file" id="fileM" accept="audio/*,video/*,.mp3,.m4a,.wav,.mp4,.mov,.webm"><b data-t="dropM">Add the recording, if you like</b><span id="nameM" data-t="dropMs">Audio or video. The clips then have your sound and your picture.</span></label>
+      <label for="show" data-t="showL">Name of the show</label><input id="show" type="text" maxlength="80" autocomplete="off">
+      <label for="epTitle" data-t="titleL">Name of the episode</label><input id="epTitle" type="text" maxlength="120" autocomplete="off">
+    </div>
+  </div>
+  <p id="srcMsg" class="msg" role="alert"></p>
+  <div class="row"><button class="btn" id="go" type="button" data-t="go">Find the best bits</button><button class="btn line" id="guess" type="button" hidden data-t="guess">Guess the times from the words</button><button class="btn line" id="back" type="button" data-t="backSample">Close</button></div>
+  <details><summary data-t="whereH">Where do I find my transcript?</summary>
+    <ul><li data-t="where1">On YouTube: in YouTube Studio, open the subtitles of your video and download them.</li><li data-t="where2">On Zoom: a cloud recording with an audio transcript comes with a .vtt file.</li><li data-t="where3">In Descript or Riverside: export the transcript as .srt or as text with times.</li><li data-t="where4">Text without any times also works. The tool then guesses the times from the number of words, and you should check them.</li></ul></details>
+</section>
+
+<section class="reel" aria-labelledby="epName">
+  <div class="ephead"><p><b id="epName"></b> <span id="epInfo"></span></p><p class="tag" id="sampleTag" data-t="sample">Sample data: an invented show, real bridges</p></div>
+  <canvas id="wave" height="150" role="img"></canvas>
+  <div class="ruler" id="ruler" aria-hidden="true"></div>
+  <p class="quiet hint" id="hint" data-t="hint">Press a block to open that clip. Press the waveform to cut a new one there.</p>
+  <p class="note" id="epNote" role="status"></p>
+</section>
+
+<section class="work" id="work" tabindex="-1">
+  <div class="list">
+    <h2 id="found"></h2>
+    <ol id="clips"></ol>
+    <form class="addat" id="addAt"><label for="addT" data-t="addL">Cut one more at</label><input id="addT" type="text" inputmode="numeric" placeholder="4:30" autocomplete="off"><button class="btn small" type="submit" data-t="add">Add</button></form>
+    <p class="msg" id="addMsg" role="alert"></p>
+    <details id="rules"><summary data-t="rulesH">How it chooses</summary>
+      <p data-t="rulesP">Fixed rules, no guesswork. A bit scores when it:</p>
+      <ul class="checks">
+        <li><label><input type="checkbox" id="rOpen" checked><span data-t="rOpen">starts with a question or a strong statement</span></label></li>
+        <li><label><input type="checkbox" id="rNumber" checked><span data-t="rNumber">gives a number</span></label></li>
+        <li><label><input type="checkbox" id="rContrast" checked><span data-t="rContrast">turns an idea round: “but”, “the opposite”</span></label></li>
+        <li><label><input type="checkbox" id="rStory" checked><span data-t="rStory">tells a story: “one day”, “in 1907”</span></label></li>
+      </ul>
+      <p data-t="rulesP2">It loses when it starts with “and so” or “as I said”, stops before the thought is complete, or contains the welcome or a message to subscribers.</p>
+      <div class="nums"><label for="rMin"><span data-t="rMin">Shortest, in seconds</span><input id="rMin" type="number" min="5" max="120" value="20"></label><label for="rMax"><span data-t="rMax">Longest, in seconds</span><input id="rMax" type="number" min="10" max="180" value="60"></label><label for="rN"><span data-t="rN">How many bits</span><input id="rN" type="number" min="1" max="30" value="8"></label></div>
+      <button class="btn small" id="again" type="button" data-t="again">Search again</button>
+      <p class="quiet" data-t="againP">Searching again removes your cuts and your answers.</p>
+      <p data-t="rulesP3">The rules read words. They cannot hear a laugh or a long silence, so listen before you decide.</p>
+    </details>
+    <details id="left"><summary data-t="leftH">What it left out, and why</summary><ul id="leftList"></ul></details>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="screen"><canvas id="view" role="img"></canvas></div>
+    <div class="play"><button class="btn round" id="play" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="playIcon" d="M6 3 L21 12 L6 21 Z"/></svg></button><div class="time"><b id="clipTime"></b><span id="clipLen"></span></div></div>
+    <fieldset class="marks"><legend data-t="markH">Your answer for this clip</legend>
+      <label><input type="radio" name="mark" value="yes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13 L10 19 L21 6"/></svg><b data-t="yes">Yes</b></span></label>
+      <label><input type="radio" name="mark" value="change"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z"/></svg><b data-t="change">Change</b></span></label>
+      <label><input type="radio" name="mark" value="no"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg><b data-t="no">No</b></span></label>
+    </fieldset>
+    <div id="noteBox" hidden><label for="note" data-t="noteL">What should change?</label><textarea id="note" rows="2" maxlength="500"></textarea></div>
+  </div>
+
+  <div class="edit" id="edit">
+    <div class="tabs" role="tablist" aria-label="Clip"><button role="tab" type="button" id="t-cut" aria-controls="p-cut" aria-selected="true" data-t="tabCut">Cut</button><button role="tab" type="button" id="t-words" aria-controls="p-words" aria-selected="false" tabindex="-1" data-t="tabWords">Words</button><button role="tab" type="button" id="t-look" aria-controls="p-look" aria-selected="false" tabindex="-1" data-t="tabLook">Look</button><button role="tab" type="button" id="t-save" aria-controls="p-save" aria-selected="false" tabindex="-1" data-t="tabSave">Save</button></div>
+
+    <div role="tabpanel" id="p-cut" aria-labelledby="t-cut" tabindex="0">
+      <div class="nudge" id="nudge"><p><b data-t="startL">Start</b><button class="btn small line" type="button" data-n="a-1" data-t="earlier">Earlier</button><button class="btn small line" type="button" data-n="a1" data-t="later">Later</button></p><p><b data-t="endL">End</b><button class="btn small line" type="button" data-n="b-1" data-t="earlier">Earlier</button><button class="btn small line" type="button" data-n="b1" data-t="later">Later</button></p></div>
+      <div class="script" id="script"></div>
+      <h3 data-t="whyH">Why this bit</h3>
+      <ul class="why" id="why"></ul>
+    </div>
+
+    <div role="tabpanel" id="p-words" aria-labelledby="t-words" tabindex="0" hidden>
+      <fieldset class="titles"><legend data-t="titlesH">Title</legend><div id="titles"></div><label for="own" class="sr" data-t="ownL">Your own title</label><input id="own" type="text" maxlength="120" placeholder="Or write your own"></fieldset>
+      <h3 data-t="capH">Captions</h3>
+      <p class="quiet" data-t="capP">Correct any word here. The lines and the times adjust.</p>
+      <ol class="caps" id="caps"></ol>
+      <h3 data-t="fixH">Correct a name everywhere</h3>
+      <form class="fix" id="fix"><label for="fixA" data-t="fixA">The transcript says</label><input id="fixA" type="text" maxlength="80" autocomplete="off"><label for="fixB" data-t="fixB">It should say</label><input id="fixB" type="text" maxlength="80" autocomplete="off"><button class="btn small" type="submit" data-t="fixGo">Correct</button></form>
+      <p class="msg" id="fixMsg" role="status"></p>
+      <h3 data-t="whoH">Who speaks</h3><div id="people"></div>
+    </div>
+
+    <div role="tabpanel" id="p-look" aria-labelledby="t-look" tabindex="0" hidden>
+      <fieldset class="opts" id="oStyle"><legend data-t="styleH">Captions</legend><label><input type="radio" name="style" value="box"><span data-t="sBox">Box on the word</span></label><label><input type="radio" name="style" value="strip"><span data-t="sStrip">Solid strip</span></label><label><input type="radio" name="style" value="fill"><span data-t="sFill">Fill in as they speak</span></label></fieldset>
+      <fieldset class="opts" id="oFmt"><legend data-t="fmtH">Shape</legend><label><input type="radio" name="fmt" value="tall"><span data-t="fTall">Vertical
+9:16</span></label><label><input type="radio" name="fmt" value="square"><span data-t="fSquare">Square
+1:1</span></label><label><input type="radio" name="fmt" value="wide"><span data-t="fWide">Wide
+16:9</span></label></fieldset>
+      <fieldset class="opts pal" id="oPal"><legend data-t="palH">Colours</legend><label><input type="radio" name="pal" value="canary"><span><i class="c1"></i><em data-t="cCanary">Yellow</em></span></label><label><input type="radio" name="pal" value="ink"><span><i class="c2"></i><em data-t="cInk">Black</em></span></label><label><input type="radio" name="pal" value="paper"><span><i class="c3"></i><em data-t="cPaper">White</em></span></label><label><input type="radio" name="pal" value="sea"><span><i class="c4"></i><em data-t="cSea">Blue</em></span></label><label><input type="radio" name="pal" value="own"><span><em data-t="cOwn">My own</em></span></label></fieldset>
+      <div class="ownpal" id="ownPal" hidden><label for="bg"><span data-t="bgL">Background</span><input type="color" id="bg"></label><label for="accent"><span data-t="accL">Highlight</span><input type="color" id="accent"></label></div>
+      <label for="chars" data-t="charsL">Letters in a line</label><select id="chars"><option value="32" data-t="ch32">Up to 32, smaller words</option><option value="24" data-t="ch24">Up to 24, larger words</option><option value="16" data-t="ch16">Up to 16, very large words</option></select>
+      <label class="check"><input type="checkbox" id="names" checked><span data-t="namesL">Show who is speaking</span></label>
+      <div id="shiftBox" hidden><p><b data-t="shiftH">Captions too early or too late?</b></p><div class="row"><button class="btn small line" type="button" data-s="-0.1" data-t="shiftE">Earlier</button><button class="btn small line" type="button" data-s="0.1" data-t="shiftL">Later</button><span id="shiftV"></span></div></div>
+    </div>
+
+    <div role="tabpanel" id="p-save" aria-labelledby="t-save" tabindex="0" hidden>
+      <div class="file"><div><h3 data-t="vidH">Video</h3><p id="vidP"></p></div><button class="btn" id="dVideo" type="button" data-t="vidB">Record the video</button>
+        <div class="rec" id="rec" hidden><progress id="recBar" max="1" value="0"></progress><p id="recMsg" role="status"></p><button class="btn small line" id="recStop" type="button" data-t="stop">Stop</button></div>
+        <label class="check"><input type="checkbox" id="small"><span data-t="smallL">Smaller file, 720 pixels. Better on a slow computer.</span></label></div>
+      <div class="file"><div><h3 data-t="srtH">Captions, .srt</h3><p data-t="srtP">For YouTube, LinkedIn or your editing program.</p></div><button class="btn line" id="dSrt" type="button" data-t="srtB">Save the captions</button></div>
+      <div class="file"><div><h3 data-t="covH">Cover, .png</h3><p data-t="covP">The picture people see before the clip plays.</p></div><button class="btn line" id="dCover" type="button" data-t="covB">Save the cover</button></div>
+      <div class="file"><div><h3 data-t="txtH">Title and description, .txt</h3><p data-t="txtP">Words from the episode, ready to paste under the post.</p></div><button class="btn line" id="dText" type="button" data-t="txtB">Save the text</button></div>
+      <p class="msg" id="saveMsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="answers" id="answers" aria-labelledby="ansH">
+  <h2 id="ansH" data-t="ansH">Your shortlist</h2>
+  <p id="ansCount"></p>
+  <ol id="ansList"></ol>
+  <div class="row"><button class="btn" id="dCsv" type="button" data-t="csvB">Save my answers (.csv)</button><button class="btn line" id="copyAns" type="button" data-t="copyB">Copy my answers</button></div>
+  <p class="msg" id="ansMsg" role="status"></p>
+</section>
+
+<section class="ask" aria-labelledby="askH">
+  <h2 id="askH" data-t="askH">No time to do this for each episode?</h2>
+  <p data-t="askP">I'm Gabriel. I choose the moments, cut the clips and correct the captions by hand, in English or French. The first three clips, from one of your episodes, are free. You approve every clip before it goes anywhere.</p>
+  <div class="row"><a class="btn sun" id="mail" href="index.html#contact" data-t="askB">Ask for three free clips</a><button class="btn sunline" id="copyMail" type="button" data-t="copyMail">Copy address</button></div>
+  <p class="msg" id="mailMsg" role="status"></p>
+</section>
+</main>
+<footer class="foot"><p data-t="foot1">What you load and type stays in this browser. The tool remembers your last transcript and your cuts here, on this device. It does not remember the recording.</p><p><button class="btn small line" id="clear" type="button" data-t="clear">Clear my data</button> <span id="clearMsg" role="status"></span></p><p data-t="foot2">Not affiliated with YouTube, Zoom, Descript, Riverside or LinkedIn.</p></footer>
+
+<aside class="tour" id="tour" hidden aria-label="Tour"><div class="tbar"><i id="tBar"></i></div><p id="tText" aria-live="polite"></p><div class="row" id="tBtns"><button class="btn small sun" id="tPause" type="button"></button><button class="btn small sunline" id="tSkip" type="button"></button></div></aside>
+
+<script src="js-19bf0a.js"></script>
+<script src="js-3ea7f7.js"></script>
+<script src="js-9e625b.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
