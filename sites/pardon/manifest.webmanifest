@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Pardon ?",
+  "short_name": "Pardon ?",
+  "description": "Tu parles. On te dit où c’est flou. Tu le redis. / You talk. They show you where it gets foggy. You say it again.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#a9c4c6",
+  "theme_color": "#a6c5c7",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

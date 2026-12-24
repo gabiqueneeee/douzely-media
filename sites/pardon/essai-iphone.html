@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; media-src 'self' blob:; img-src 'self'">
+<title>Pardon ? : dix minutes d’essai</title>
+<style>
+body{ font:18px/1.45 system-ui,sans-serif; color:#06222b; background:#e9efec; max-width:34rem; margin:0 auto; padding:20px max(18px,env(safe-area-inset-right)) 60px max(18px,env(safe-area-inset-left)) }
+h1{ font-size:30px; line-height:1.1; margin:0 0 8px } h2{ font-size:21px; margin:34px 0 4px } p{ margin:4px 0 10px }
+button{ font:inherit; font-weight:700; display:block; width:100%; min-height:56px; margin:8px 0; border:0; border-radius:28px; background:#0c4351; color:#f1f5f0; touch-action:manipulation; -webkit-user-select:none; user-select:none }
+button.soft{ background:#c9d9d8; color:#06222b } #tap{ min-height:130px }
+label{ display:flex; gap:10px; align-items:center; min-height:48px } input{ width:24px; height:24px; flex:none }
+#state{ position:sticky; top:0; z-index:1; background:#e9efec; padding:10px 0; font-weight:700; margin:0 } #state.on{ color:#a3101f }
+canvas{ width:100%; height:50px; background:#d5e0de; display:block } #log{ white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.45 ui-monospace,monospace; background:#dbe5e2; padding:12px; min-height:80px }
+</style>
+</head>
+<body>
+<h1>Dix minutes d’essai</h1>
+<p>Cette page vérifie le son sur un vrai téléphone. Rien ne part d’ici : tout reste sur ce téléphone. Coche ce qui marche, puis copie le résultat à la fin.</p>
+<p id="state" role="status">Le micro est fermé.</p>
+<canvas id="c" width="700" height="50" aria-hidden="true"></canvas>
+
+<h2>1. Le premier son</h2>
+<p>Touche « Parler », accepte le micro, et compte jusqu’à dix à voix haute. Les barres doivent bouger.</p>
+<button id="go">Parler</button>
+<label><input type="checkbox" data-n="1 les barres bougent">Les barres bougent quand je parle</label>
+
+<h2>2. Le moment</h2>
+<p>Parle encore une demi-minute. Dis « maintenant » au milieu d’une phrase, et touche « Pardon ? » juste à ce mot. Finis, puis écoute le moment.</p>
+<button id="tap">Pardon ?</button>
+<button id="end">J’ai fini</button>
+<button id="hear">Écouter le moment</button>
+<button id="early" class="soft">Un peu plus tôt</button>
+<label><input type="checkbox" data-n="2 phrase entière avec le mot">J’entends la phrase depuis son début, avec « maintenant »</label>
+
+<h2>3. Le bouton silencieux</h2>
+<p>Mets le téléphone en mode silencieux, monte le volume, et réécoute tout.</p>
+<button id="all">Tout réécouter</button>
+<button id="hush" class="soft">Arrêter le son</button>
+<label><input type="checkbox" data-n="3 son fort, haut-parleur du bas">Le son est fort, et sort du haut-parleur du bas</label>
+<label><input type="checkbox" data-n="3 voix normale, sans clics">Ma voix est normale : ni trop lente, ni trop aiguë, sans clics</label>
+
+<h2>4. L’appel, le verrou, Siri</h2>
+<p>Touche « Parler » et parle. Pendant ce temps, fais-toi appeler et refuse l’appel. La page doit dire « Ça s’est arrêté ». Touche « Reprendre ». Recommence en appuyant sur le bouton du côté, puis en appelant Siri. Termine avec « J’ai fini » et réécoute tout.</p>
+<button id="on">Reprendre</button>
+<label><input type="checkbox" data-n="4 appel">Après l’appel : rien n’est perdu</label>
+<label><input type="checkbox" data-n="4 verrou">Après le verrou : rien n’est perdu</label>
+<label><input type="checkbox" data-n="4 Siri">Après Siri : rien n’est perdu</label>
+
+<h2>5. L’écran reste allumé</h2>
+<p>Touche « Parler », pose le téléphone, ne touche plus à rien pendant trois minutes.</p>
+<label><input type="checkbox" data-n="5 écran allumé 3 min">L’écran ne s’est pas éteint</label>
+
+<h2>6. Fermer d’un coup</h2>
+<p>Touche « Parler », parle vingt secondes, puis ferme Safari en le faisant glisser vers le haut. Reviens ici : le journal doit dire RETROUVÉ.</p>
+<label><input type="checkbox" data-n="6 retrouvé">Retrouvé, avec deux secondes de moins au pire</label>
+
+<h2>7. Avant, après</h2>
+<p>Il faut un moment (numéro 2). Touche « Redis-le », parle tout bas, touche encore pour finir, puis écoute les deux.</p>
+<button id="try">Redis-le</button>
+<button id="both">Avant, après</button>
+<button id="keep" class="soft">Garder ce fichier</button>
+<label><input type="checkbox" data-n="7 même force">Les deux sont aussi forts l’un que l’autre</label>
+<label><input type="checkbox" data-n="7 fichier envoyé et lu ailleurs">Le fichier, envoyé à quelqu’un, s’écoute sur son téléphone</label>
+
+<h2>8. Les écouteurs</h2>
+<p>Refais les numéros 1 et 2 avec des écouteurs sans fil.</p>
+<label><input type="checkbox" data-n="8 écouteurs">Ça marche aussi avec des écouteurs</label>
+
+<h2>9. La voix de l’exemple</h2>
+<button id="voice">Écouter la voix du téléphone</button>
+<label><input type="checkbox" data-n="9 voix française agréable">C’est une voix française normale, pas une voix de robot</label>
+
+<h2>10. L’autre chemin du micro</h2>
+<p>Touche ce bouton, puis refais le numéro 1.</p>
+<button id="old" class="soft">Ancien chemin du micro : non</button>
+<label><input type="checkbox" data-n="10 ancien chemin">Les barres bougent aussi</label>
+
+<h2>Le résultat</h2>
+<button id="copy">Copier le résultat</button>
+<button id="wipe" class="soft">Effacer mes essais</button>
+<p>« Effacer mes essais » n’enlève que ce qui a été enregistré sur cette page, pas tes sujets.</p>
+<div id="log" aria-label="Journal"></div>
+
+<script src="worklet.js"></script>
+<script src="find.js"></script>
+<script src="store.js"></script>
+<script src="play.js"></script>
+<script src="ear.js"></script>
+<script src="sample.js"></script>
+<script>
+const $ = i => document.getElementById(i), NAME = 'Essai du son', g = $('c').getContext('2d'), lines = [];
+const log = (...a) => { lines.push(a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ')); $('log').textContent = [...lines].reverse().join('\n') };
+const min = s => Math.floor(s / 60) + ' min ' + (s % 60).toFixed(1), say = (t, on) => { $('state').textContent = t; $('state').className = on ? 'on' : '' };
+let talk, take, moment, attempt, x = 0;
+Ear.on('level', v => { g.clearRect(x, 0, 8, 50); g.fillRect(x, 48 - 44 * v, 2, 44 * v + 2); x = (x + 2) % 700 });
+Ear.on('quiet', s => { say('On ne t’entend pas.', true); log('silence à', min(s)) }); Ear.on('heard', () => { say('● Ça enregistre', true); log('entendu') });
+Ear.on('cut', (s, why) => { say('Ça s’est arrêté. Touche « Reprendre ».'); log('COUPÉ', why, 'gardé jusqu’à', min(s)) });
+Ear.on('low', s => log('BIENTÔT PLEIN, encore', s, 's')); Ear.on('full', s => { say('Plus de place.'); log('PLEIN, gardé jusqu’à', min(s)) });
+const on = (id, f) => { $(id).onclick = async e => { try { await f(e) } catch (err) { log('ERREUR', id, err.message || String(err), String(err.detail || '')); say('Erreur : regarde le journal, en bas.') } } };
+const need = (v, t) => { if (!v) throw new Error(t) };
+on('go', async () => { const o = Ear.open(); o.catch(() => {}); const r = await Store.room(300); log('place', r); await o; talk = await Store.save({ is: 'talk', title: NAME }); take = await Store.save({ is: 'take', talk: talk.id }); await Ear.start(take.id); say('● Ça enregistre', true); log('micro', Ear.info()); Store.persist().then(p => log('gardé pour de bon ?', p ? 'oui' : 'non')) });
+on('tap', async e => { need(take, 'parle d’abord'); const s = Ear.state === 'on' ? Ear.now(e) : Play.now(e); await Store.tap(take.id, s); log('Pardon ? à', min(s)) });
+on('end', async () => { log('micro', Ear.info()); const r = await Ear.stop(); need(r, 'rien en cours'); say('Le micro est fermé.'); if (!r.id.startsWith('take')) return; const m = await Store.settle(r.id); moment = m[0]; log('fini', min(r.seconds), 'moments', m.map(m => [+m.from.toFixed(1), +m.to.toFixed(1), m.taps.length])) });
+on('on', async () => { const r = await Ear.resume(); say('● Ça enregistre', true); log('reprise à', min(r.second), Ear.info()) });
+const wake = () => Play.wake();
+on('hear', async () => { wake(); need(take, 'parle d’abord'); moment = (await Store.settle(take.id))[0]; need(moment, 'aucun moment : touche « Pardon ? » en parlant'); log('écouté', await Play.take(moment.take, moment.from, moment.to)) });
+on('early', async () => { wake(); need(moment, 'aucun moment'); moment = await Store.earlier(moment.id); log('écouté', await Play.take(moment.take, moment.from, moment.to)) });
+on('try', async () => { if (Ear.state === 'on') { const r = await Ear.stop(); say('Le micro est fermé.'); log('redit en', min(r.seconds)); return } need(moment, 'aucun moment'); const o = Ear.open(); o.catch(() => {}); attempt = await Store.save({ is: 'try', moment: moment.id }); await o; await Ear.start(attempt.id); say('● Ça enregistre', true) });
+on('both', async () => { wake(); need(moment, 'aucun moment'); log('avant, après', await Play.both(moment.id)) });
+let ready = null;
+on('keep', async () => { need(moment, 'aucun moment'); if (!ready) { ready = new File([await Play.file(moment.id)], 'pardon-essai.wav', { type: 'audio/wav' }); $('keep').textContent = 'Le fichier est prêt : touche encore'; return } const f = ready; ready = null; $('keep').textContent = 'Garder ce fichier'; if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click() } });
+on('all', async () => { wake(); need(take, 'parle d’abord'); log('tout', await Play.take(take.id)) }); on('hush', () => { Play.stop(); Sample.stop() });
+on('voice', () => { const v = Sample.pick('fr'); log('voix', v ? v.name + ' ' + v.lang : 'aucune voix française dans ce téléphone'); Sample.one('fr', 0, { how: h => log('lecture', h), second() { }, end: () => log('voix finie') }) });
+on('old', () => { Ear.avoidWorklet = !Ear.avoidWorklet; $('old').textContent = 'Ancien chemin du micro : ' + (Ear.avoidWorklet ? 'oui' : 'non') });
+on('wipe', async () => { let n = 0; for (const t of await Store.talks()) if (t.title === NAME) { await Store.wipe(t.id); n++ } take = moment = null; log('effacé :', n) });
+on('copy', async () => { const t = [...document.querySelectorAll('input')].map(i => (i.checked ? 'OUI ' : 'non ') + i.dataset.n).join('\n') + '\n\n' + navigator.userAgent + '\n' + lines.join('\n'); await navigator.clipboard.writeText(t); $('copy').textContent = 'Copié : colle-le dans un message' });
+Store.lost().then(async l => { for (const t of l) { if (!t.id.startsWith('take')) continue; const k = await Store.get(t.talk); if (!k || k.title !== NAME) continue; log('RETROUVÉ', min(t.seconds)); take = t; talk = k; Store.settle(t.id).then(m => { moment = m[0] }) } window.ready1 = true }, e => log('ERREUR', e.message, String(e.detail || '')));
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pardon ?</title>
+<meta name="description" content="Tu parles. Quelqu’un touche l’écran dès qu’il ne suit plus. Tu réentends ce moment, et tu le redis. / You talk. Someone taps when they stop following. You hear that moment again, and say it another way.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#a6c5c7">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pardon ?">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Pardon ?">
+<meta property="og:description" content="Tu parles. Quelqu’un touche l’écran dès qu’il ne suit plus. Tu réentends ce moment, et tu le redis.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pardon.douzely.com/">
+<meta property="og:image" content="https://pardon.douzely.com/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<canvas id="old" aria-hidden="true"></canvas>
+<main id="ui"><noscript><h1>Pardon ?</h1><p class="say">Cette page a besoin de JavaScript. / This page needs JavaScript.</p></noscript></main>
+<p id="told" role="status" class="hid"></p>
+<script src="worklet.js"></script>
+<script src="find.js"></script>
+<script src="store.js"></script>
+<script src="play.js"></script>
+<script src="ear.js"></script>
+<script src="trace.js"></script>
+<script src="pane.js"></script>
+<script src="words.js"></script>
+<script src="sample.js"></script>
+<script src="line.js"></script>
+<script src="screens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
