@@ -295,7 +295,7 @@
     doneH: 'Ou nous nous occupons de tout', doneP: 'Nous écrivons les huit emails avec vous, nous les installons dans votre outil d’envoi et nous les testons. 600 US$ pour les trois premières boutiques, puis 900 US$. Tout vous appartient, comptes compris.',
     write: 'Nous écrire', copy: 'Copier l’adresse', copied: 'Adresse copiée', copyNo: 'Copie impossible ici. L’adresse est',
     foot: 'Les textes et les règles tournent dans cette page. Rien de ce que vous tapez n’est envoyé. Sans lien avec Mailchimp ni Klaviyo.',
-    home: 'Page d’accueil', tourB: 'Voir la visite d’une minute',
+    home: 'Page d’accueil', tourB: 'Voir le film d’une minute (en anglais)',
     r_light: 'Clair', r_dark: 'Sombre', r_save: 'Télécharger', r_edit: 'Changer les mots', r_close: 'Fermer', r_done: 'Terminé', r_reset: 'Revenir au texte d’origine',
     r_subject: 'Objet', r_preview: 'Ligne d’aperçu', r_text: 'Texte', r_button: 'Bouton', r_marks: 'Gardez les repères comme [button] sur leur propre ligne : ils disent où vont ces éléments. Une ligne vide commence un paragraphe.',
     street: 'La rue. Faites défiler sur le côté pour regarder devant ou derrière.'
