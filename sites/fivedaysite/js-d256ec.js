@@ -474,7 +474,7 @@ window.FDS = window.FDS || {};
 
   /* Headings the visitor did not write. They can be changed in the preview too. */
   FDS.HEADINGS = {
-    en: { how: 'How it works', facts: 'Good to know', price: 'Price', start: 'How to start', contact: 'Contact', me: 'Write to me', us: 'Write to us', pre: 'For ', first: ['First', 'Then', 'Finally'], skip: 'Skip to the text', parts: 'Parts of this page', call: 'Phone', where: 'Where', when: 'When' },
+    en: { how: 'How it works', facts: 'Good to know', price: 'Price', start: 'How to start', contact: 'Contact', me: 'Write to us', us: 'Write to us', pre: 'For ', first: ['First', 'Then', 'Finally'], skip: 'Skip to the text', parts: 'Parts of this page', call: 'Phone', where: 'Where', when: 'When' },
     fr: { how: 'Comment ça se passe', facts: 'Bon à savoir', price: 'Prix', start: 'Pour commencer', contact: 'Contact', me: 'M’écrire', us: 'Nous écrire', pre: 'Pour ', first: ['D’abord', 'Ensuite', 'Enfin'], skip: 'Aller au texte', parts: 'Parties de la page', call: 'Téléphone', where: 'Où', when: 'Quand' }
   };
 

@@ -14,7 +14,7 @@
   };
   /* <div class="mail" data-subject="..."> gets one mail button and one copy button. LS.mailBody may add a text. */
   LS.contact = function (box) {
-    box.innerHTML = '<a class="btn main" href="#contact">' + LS.esc(box.getAttribute('data-button') || 'Email Gabriel') + '</a><button class="btn" type="button">Copy address</button><output></output>';
+    box.innerHTML = '<a class="btn main" href="#contact">' + LS.esc(box.getAttribute('data-button') || 'Email us') + '</a><button class="btn" type="button">Copy address</button><output></output>';
     var a = box.querySelector('a'), out = box.querySelector('output');
     function set() { a.href = LS.mailLink(box.getAttribute('data-subject') || 'LighterShop', LS.mailBody && box.hasAttribute('data-list') ? LS.mailBody() : ''); }
     ['pointerdown', 'focus', 'click'].forEach(function (n) { a.addEventListener(n, set); });

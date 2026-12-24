@@ -545,7 +545,7 @@ select string_agg(line, E'\\n' order by part, line) as copy_this from (
 
   function draw() {
     const r = S.res;
-    if (S.error) { out.innerHTML = '<div class="empty"><h2>The checker could not read this</h2><p>Something in the text stopped it. Try one table and its rules at a time. If it happens again, write to me and I will look.</p></div>'; return; }
+    if (S.error) { out.innerHTML = '<div class="empty"><h2>The checker could not read this</h2><p>Something in the text stopped it. Try one table and its rules at a time. If it happens again, write to us and we will look.</p></div>'; return; }
     if (!r) { out.innerHTML = '<div class="empty"><h2>Nothing to check yet</h2><p>Paste your SQL, or open one of the samples to see how it works.</p></div>'; return; }
     if (!r.now.panels.length) {
       out.innerHTML = `<div class="empty"><h2>No tables or rules in this text</h2><p>The checker looks for lines that start with <code>create table</code> or <code>create policy</code>. It found none.</p><p>Open "How to get your SQL" and copy the sentence into your app builder.</p></div>${unread(r)}`; return;
@@ -566,7 +566,7 @@ select string_agg(line, E'\\n' order by part, line) as copy_this from (
       <section class="limits"><h2>What this check cannot see</h2><ul><li>It reads what you paste. It never touches your running app.</li><li>It uses fixed rules, not a person's judgement. It does not know what your app is meant to do.</li><li>It does not see server functions, settings made by hand in a dashboard, or code outside the text.</li><li>It takes the usual Supabase permissions as given, unless your text has <code>grant</code> or <code>revoke</code> lines.</li></ul><p><b>So "nothing found" is not proof that your app is safe.</b></p></section>`;
     S.list = list;
     const n = r.found.filter(f => f.level <= 4 && !f.again);
-    $('#mailMe').href = mail('Diagnosis for my app', S.sample ? 'Hello Gabriel,\n\nMy app is at: \nIt was built with: \nWhat worries me: \n' : `Hello Gabriel,\n\nMy app is at: \nIt was built with: \n\nThe free check says:\n${n.slice(0, 12).map(f => '- ' + f.title.replace(/`/g, '')).join('\n') || '- nothing open found'}\n`);
+    $('#mailMe').href = mail('Diagnosis for my app', S.sample ? 'Hello,\n\nMy app is at: \nIt was built with: \nWhat worries me: \n' : `Hello,\n\nMy app is at: \nIt was built with: \n\nThe free check says:\n${n.slice(0, 12).map(f => '- ' + f.title.replace(/`/g, '')).join('\n') || '- nothing open found'}\n`);
     $('#mailNote').textContent = S.sample ? 'Your own mail program opens. You see everything before it is sent.' : 'Your own mail program opens with the list of findings in it. You can read and change it before you send it.';
     if (MMA.people) MMA.people.refresh(S);
   }

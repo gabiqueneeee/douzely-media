@@ -249,7 +249,7 @@ FDS.brief = function (st, notes, missing) {
     ['save', 'print', 'words'].forEach(function (b) { $(b).disabled = m.length === 8; });
     var f = fontCSS(FDS.DESIGNS[st.design].fonts);
     $('fontNote').textContent = /url\("?https?:/.test(f) ? 'Online, the file loads its typeface from the public font library jsDelivr. Without internet it uses a similar one from your device.' : f ? 'The typeface is inside the file.' : 'This copy of the tool was opened from a disk, so the file uses a similar typeface from your device.';
-    $('send').href = FDS.mailto('FiveDaySite: ' + (FDS.tidy(st.a.name) || 'my draft'), 'Hello Gabriel,\n\nHere is my draft. I would like to talk about the five days.\n\n' + words().slice(0, 1300) + '\n\nDesign: ' + FDS.DESIGNS[st.design].name + ', colour ' + FDS.colour.palette(st.a.colour).brand + '\n');
+    $('send').href = FDS.mailto('FiveDaySite: ' + (FDS.tidy(st.a.name) || 'my draft'), 'Hello,\n\nHere is my draft. I would like to talk about the five days.\n\n' + words().slice(0, 1300) + '\n\nDesign: ' + FDS.DESIGNS[st.design].name + ', colour ' + FDS.colour.palette(st.a.colour).brand + '\n');
   }
   function words() {
     return Q.map(function (q, i) {

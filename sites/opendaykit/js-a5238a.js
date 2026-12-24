@@ -18,7 +18,7 @@
     name: '繁體中文', f: f, title: '{school}：參觀與查詢 | OpenDayKit', skip: '跳到已亮燈的房間',
     family: '家長', school: '學校', sideLabel: '家長或學校', langLabel: '語言', sample: '示範資料',
     sampleNote: '學校和家庭均屬虛構。您輸入的資料只留在這個瀏覽器。', clear: '清除我的資料', watch: '觀看示範',
-    footBy: '這個示範把所有資料存放在您的瀏覽器。為學校製作時，我會加上一份網上共用名單，職員須登入才可查看。', footHome: '收費及製作人', footNot: '與 WhatsApp 並無關聯。',
+    footBy: '這個示範把所有資料存放在您的瀏覽器。為學校製作時，我們會加上一份網上共用名單，職員須登入才可查看。', footHome: '收費及製作人', footNot: '與 WhatsApp 並無關聯。',
     family_class: '入讀哪班？', family_hall: '預約參觀', family_library: '查詢', family_door: '我的參觀', family_office: '職員',
     school_class: '班級', school_hall: '參觀時間', school_library: '答案', school_door: '當日名單', school_office: '家庭',
     nWaiting: '{n} 個等候您回覆', nowSchool: '您現在看到的是學校的一面。', undo: '還原', close: '關閉', cancel: '取消', save: '儲存', 'delete': '刪除', done: '完成', remove: '移除', copy: '複製', copied: '已複製', copyNo: '瀏覽器不允許複製，請選取文字自行複製。', saved: '檔案已儲存', removed: '已移除', deleted: '已刪除', keepIt: '保留',
@@ -52,7 +52,7 @@
     addFamP: '適用於致電或親身到訪的家庭。', parentName: '家長姓名', how2: '回覆方式', addIt: '加入名單', added: '{child}已加入名單',
     numH: '數字一覽', lastDays: '過去 {n} 天', num_booked: '次預約參觀', num_visited: '個家庭到訪', num_offered: '個取錄通知', num_accepted: '個接受學位',
     avgWait: '家庭平均等候 {t} 才收到您的回覆。', avgNone: '這段時間您沒有回覆過任何家庭。', selfServe: '家長自行查看答案 {n} 次。', topH: '家長最常查看', topNone: '這段時間沒有家長查看答案。', langsH: '家庭使用的語言', langsP: '每塊積木代表名單上一個家庭。',
-    dataH: '您的資料', csvH: '帶走整份名單', csvP: '一個試算表檔案，共 {n} 個家庭，可用 Excel 或 Numbers 開啟。', csvBtn: '儲存為 CSV', keepH: '只保留需要的', keepP: '名單只有小朋友的名字、出生月份、家長姓名、一個聯絡方法、參觀和問題。沒有身份證號碼、照片或住址。', keepFor: '多久後刪除', delOld: '刪除 {n} 個舊家庭', noOld: '名單上沒有超過這個期限的家庭。', setupH: '把設定存為檔案', setupP: '包括班級、參觀時間和答案，不包括任何家庭。把檔案傳給我，我便由此開始製作您學校的版本。', setupSave: '儲存我的設定', setupOpen: '開啟設定檔案', setupBad: '這不是 OpenDayKit 的設定檔案。', setupOk: '已開啟您的設定', clearP2: '回復示範學校。您輸入過的資料會全部刪除。',
+    dataH: '您的資料', csvH: '帶走整份名單', csvP: '一個試算表檔案，共 {n} 個家庭，可用 Excel 或 Numbers 開啟。', csvBtn: '儲存為 CSV', keepH: '只保留需要的', keepP: '名單只有小朋友的名字、出生月份、家長姓名、一個聯絡方法、參觀和問題。沒有身份證號碼、照片或住址。', keepFor: '多久後刪除', delOld: '刪除 {n} 個舊家庭', noOld: '名單上沒有超過這個期限的家庭。', setupH: '把設定存為檔案', setupP: '包括班級、參觀時間和答案，不包括任何家庭。把檔案傳給我們，我們便由此開始製作您學校的版本。', setupSave: '儲存我的設定', setupOpen: '開啟設定檔案', setupBad: '這不是 OpenDayKit 的設定檔案。', setupOk: '已開啟您的設定', clearP2: '回復示範學校。您輸入過的資料會全部刪除。',
     c_child: '小朋友', c_birth: '出生月份', c_start: '入學', c_by: '聯絡方式', c_to: '聯絡資料', c_type: '參觀形式', c_date: '參觀日期', c_time: '時間', c_wait: '已等候天數',
 
     door_sheet: '當日名單', door_details: '學校資料', sheetNone: '暫時沒有訪客', sheetNoneP: '有家庭預約後，當天的名單會在這裏。', seeTimes: '查看參觀時間', sheetSum: '{f} 個家庭，共 {p} 人', prevDay: '前一天', nextDay: '後一天', printIt: '列印', arrived: '已到', arrivedBtn: '已到', missedBtn: '沒有來', here: '到訪', people: '人數', p_notes: '問題或備註', hello: '打招呼',

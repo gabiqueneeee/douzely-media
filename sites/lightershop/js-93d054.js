@@ -357,7 +357,7 @@
     });
     if (S.R) h += '<section class="part"><h3>On your page</h3><p class="soft">' + (C.F.length ? 'Give this part to the person who looks after your theme.' : 'The rules found nothing to report in the code you pasted.') + '</p><ul>' + C.F.map(function (f) { return '<li><b>' + esc(f.title) + '</b><span>' + where(f) + '</span><p>' + esc(f.text) + ' ' + LS.SURE[f.sure] + '.</p></li>'; }).join('') + '</ul></section>';
     h += '<div class="acts noprint keepit"><button class="btn main" type="button" id="print">Print or save as PDF</button><button class="btn" type="button" id="csv">Download for a spreadsheet</button></div>';
-    h += '<section class="offer noprint" id="contact"><h2>Want me to do the clean-up?</h2><p>I take out what you no longer need on a copy of your theme. You check it, then it goes live. The price is fixed: US$900 (HK$7,000) for the first three shops, then US$1,250 (HK$9,800).</p><div class="mail" data-list data-button="Email me this list" data-subject="LighterShop: my list"></div><p class="soft">Your own mail app opens with the list inside. Read it before you send it.</p></section>';
+    h += '<section class="offer noprint" id="contact"><h2>Want us to do the clean-up?</h2><p>We take out what you no longer need on a copy of your theme. You check it, then it goes live. The price is fixed: US$900 (HK$7,000) for the first three shops, then US$1,250 (HK$9,800).</p><div class="mail" data-list data-button="Email me this list" data-subject="LighterShop: my list"></div><p class="soft">Your own mail app opens with the list inside. Read it before you send it.</p></section>';
     P.innerHTML = h; LS.contact(P.querySelector('.mail'));
     function on(id, f) { var b = document.getElementById(id); if (b) b.addEventListener('click', f); }
     on('offAll', function () { V.ask.concat(V.merge).forEach(function (r) { S.off['r' + r.id] = true; }); LS.draw(true); });
@@ -375,7 +375,7 @@
     return '\ufeff' + L.map(function (r) { return r.map(function (c) { c = String(c); if (/^[=+\-@\t\r]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n') + '\r\n';
   };
   LS.mailBody = function () {
-    var S = LS.S, C = LS.C, V = C.V, t = ['Hello Gabriel,', '', 'My shop: ', ''];
+    var S = LS.S, C = LS.C, V = C.V, t = ['Hello,', '', 'My shop: ', ''];
     if (S.rows.length) t.push('App bill: ' + LS.cash(V.month) + ' a month, ' + LS.cash(V.year) + ' a year.');
     ['ask', 'merge', 'keep'].forEach(function (k) { if (V[k].length) t.push(LS.WORD[k] + ': ' + V[k].map(function (r) { return title(r) + ' ' + LS.cash(LS.month(r)); }).join(', ')); });
     if (S.R) { t.push('', 'Page code: ' + LS.many(C.before.scripts, 'script') + ', ' + LS.kb(C.before.bytes) + ' in the page.'); C.F.slice(0, 12).forEach(function (f) { t.push('- ' + f.title); }); }

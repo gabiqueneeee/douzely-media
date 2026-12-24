@@ -100,7 +100,7 @@
 
     tourLab: 'Tour', pause: 'Pause', play: 'Go on', skipTour: 'Skip', backStep: 'Back', nextStep: 'Next', stepOf: 'Step {n} of {all}', yourTurn: 'Your turn', yourTurnP: 'The sample order is still here. Change anything, or paste a list of your own.', endTry: 'Try it with this sample', endOwn: 'Start with my own list', endMail: 'Ask for this for my shop', endAgain: 'Watch it again', paused: 'Paused',
     c1: 'Your client picks the gifts. The price adds itself up, with your volume price.', c2: 'They paste their list straight from Excel. Every row becomes a gift tag.', c3: 'Rows with something missing turn yellow, and they fix them on the spot.', c4: 'Days that are too soon are blocked. Holidays are marked.', c5: 'The quote is ready, in English and Chinese.', c6: 'Now your side. The order is on your board. Confirm it, and the ribbon is tied.', c7: '24 address labels, 24 gift cards and the packing list, ready to print. Nothing was copied by hand.',
-    mailSubject: 'HamperDesk for my shop', mailBody: 'Hello Gabriel,\n\nMy shop:\nWhat we sell to companies:\nThe season we are thinking of:\n'
+    mailSubject: 'HamperDesk for my shop', mailBody: 'Hello,\n\nMy shop:\nWhat we sell to companies:\nThe season we are thinking of:\n'
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 ;
@@ -176,7 +176,7 @@
 
     tourLab: '示範', pause: '暫停', play: '繼續', skipTour: '略過', backStep: '上一步', nextStep: '下一步', stepOf: '第 {n} 步，共 {all} 步', yourTurn: '輪到你了', yourTurnP: '示範訂單仍在這裡。你可以隨意更改，或貼上自己的名單。', endTry: '用示範資料試試', endOwn: '用我自己的名單', endMail: '為我的店舖查詢', endAgain: '再看一次', paused: '已暫停',
     c1: '客戶選擇禮品，價錢連同你的批量優惠自動計算。', c2: '客戶從 Excel 直接貼上名單，每一行變成一張禮品牌。', c3: '資料有欠缺的會變成黃色，客戶即場修改。', c4: '太早的日子不能選，公眾假期已標明。', c5: '中英對照的報價單已準備好。', c6: '輪到你的店舖。訂單已在訂單板上，確認後便會繫上絲帶。', c7: '24 張地址標籤、24 張心意卡和包裝清單，可即時列印，無需逐一抄寫。',
-    mailSubject: '查詢 HamperDesk（我的店舖）', mailBody: 'Gabriel，你好：\n\n我的店舖：\n我們售賣給公司的產品：\n想應用的節日：\n'
+    mailSubject: '查詢 HamperDesk（我的店舖）', mailBody: '你好：\n\n我的店舖：\n我們售賣給公司的產品：\n想應用的節日：\n'
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 ;
@@ -252,7 +252,7 @@
 
     tourLab: 'Démonstration', pause: 'Pause', play: 'Reprendre', skipTour: 'Passer', backStep: 'Retour', nextStep: 'Suite', stepOf: 'Étape {n} sur {all}', yourTurn: 'À vous', yourTurnP: 'La commande d\'exemple est toujours là. Changez ce que vous voulez, ou collez votre propre liste.', endTry: 'Essayer avec l\'exemple', endOwn: 'Commencer avec ma liste', endMail: 'Le demander pour ma boutique', endAgain: 'Revoir', paused: 'En pause',
     c1: 'Votre client choisit les coffrets. Le prix se calcule seul, remise de volume comprise.', c2: 'Il colle sa liste depuis Excel. Chaque ligne devient une étiquette cadeau.', c3: 'Une ligne incomplète passe en jaune, et il la corrige sur place.', c4: 'Les jours trop proches sont bloqués. Les jours fériés sont marqués.', c5: 'Le devis est prêt, en anglais et en chinois.', c6: 'De votre côté, la commande est sur le tableau. Confirmez-la, et le ruban se noue.', c7: '24 étiquettes, 24 cartes et la liste de préparation, prêtes à imprimer. Rien n\'a été recopié à la main.',
-    mailSubject: 'HamperDesk pour ma boutique', mailBody: 'Bonjour Gabriel,\n\nMa boutique :\nCe que nous vendons aux entreprises :\nLa saison qui nous intéresse :\n'
+    mailSubject: 'HamperDesk pour ma boutique', mailBody: 'Bonjour,\n\nMa boutique :\nCe que nous vendons aux entreprises :\nLa saison qui nous intéresse :\n'
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 ;
