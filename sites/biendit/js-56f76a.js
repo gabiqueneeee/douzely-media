@@ -340,7 +340,7 @@
     zh: {
       title: 'BienDit | 地道的法语商品页，由母语者撰写', nTest: '上架小测', nPrices: '价格', nQ: '常见问题', nContact: '联系',
       h1: '地道法语商品页，\n由母语者撰写', lead: '适合在法国、比利时或瑞士销售的香港和内地品牌。商品页如果是机器翻译的，法国顾客一眼就看得出来。贴一页进来，看看他们看到了什么。',
-      bTest: '测一测我的法语页面', bTour: '观看 1 分钟演示', free: '免费，无需注册。文字只留在您的浏览器里。', sample: '示例数据', tap: '点一下红色标记。',
+      bTest: '测一测我的法语页面', bTour: '观看 1 分钟影片（英语）', free: '免费，无需注册。文字只留在您的浏览器里。', sample: '示例数据', tap: '点一下红色标记。',
       hWords: '机器写的是', hReads: '顾客读到的是', w1: '“不含避孕套”。机器想说的是“不含防腐剂”。', w2: '“cheveux” 是人的头发，宠物可没有。', w3: '一场温热的促销。机器想说的是“热卖”。', w4: '不会滴水的手机壳。机器想说的是“防摔”。', w5: '听起来像食物银行。机器想说的是“充电宝”。',
       hHow: '小测怎么用', s1: '贴入一个商品页的法语文字，或打开四个示例之一。', s2: '170 多条人工编写的规则，检查标点、大小写、数字、尺码、拼写和逐字直译。每个红色标记都有中文、英文和法文解释。', s3: '您会得到一个 20 分制的分数、一份改好小错误的文字、一份可存为 PDF 的报告，以及法国顾客对店铺的期望清单。', bOpen: '打开小测',
       hLimit: '它做不到什么', l1: '规则能找出错误，但听不出句子是否自然，所以最多只给 18 分。', l2: '最后两分，需要从小说法语的人。您付费请我们做的，就是这一部分。',
@@ -357,7 +357,7 @@
     fr: {
       title: 'BienDit | Des fiches produits en vrai français', nTest: 'Le test', nPrices: 'Tarifs', nQ: 'Questions', nContact: 'Contact',
       h1: 'Des fiches produits en vrai français, écrites par un francophone', lead: 'Pour les marques de Hong Kong et de Chine qui vendent en France, en Belgique ou en Suisse. Quand une page a été traduite par une machine, le client le voit. Collez-en une, et voyez ce qu’il voit.',
-      bTest: 'Tester ma page', bTour: 'Voir la visite d’une minute', free: 'Gratuit, sans inscription. Votre texte reste dans votre navigateur.', sample: 'Exemple', tap: 'Touchez une marque rouge.',
+      bTest: 'Tester ma page', bTour: 'Voir le film d’une minute (en anglais)', free: 'Gratuit, sans inscription. Votre texte reste dans votre navigateur.', sample: 'Exemple', tap: 'Touchez une marque rouge.',
       hWords: 'Ce que la machine a écrit', hReads: 'Ce que lit le client', w1: 'La machine voulait dire « sans agents conservateurs ». Le client pense à la pharmacie.', w2: 'Les cheveux poussent sur la tête des gens. Les animaux ont des poils.', w3: 'Une vente tiède, en somme. La machine voulait dire « hot sale ».', w4: 'Une coque qui ne goutte pas. La machine voulait parler de chutes.', w5: 'On dirait une banque alimentaire. La machine pensait « power bank ».',
       hHow: 'Comment marche le test', s1: 'Collez le texte français d’une fiche produit, ou ouvrez l’un des quatre exemples.', s2: 'Plus de 170 règles, écrites à la main, vérifient la ponctuation, les majuscules, les nombres, les tailles, l’orthographe et le mot à mot. Chaque marque rouge est expliquée en français, en anglais et en chinois.', s3: 'Vous obtenez une note sur 20, un texte où les corrections sûres sont faites, un rapport à enregistrer en PDF et la liste de ce qu’un client français attend d’une boutique.', bOpen: 'Ouvrir le test',
       hLimit: 'Ce qu’il ne sait pas faire', l1: 'Des règles trouvent les erreurs. Elles n’entendent pas si une phrase sonne juste, et ne donnent donc jamais plus de 18.', l2: 'Les deux derniers points demandent quelqu’un qui a grandi en français. C’est cette partie que vous nous confiez.',
