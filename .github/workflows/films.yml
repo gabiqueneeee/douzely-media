@@ -1,0 +1,59 @@
+# Draws the films of douzely.com: twenty machines each draw a few seconds, the last one joins the pieces.
+name: Draw films
+on:
+  workflow_dispatch:
+    inputs: { slugs: { description: "films to draw", default: "flatquote" } }
+  push: { branches: [main], paths: ["studio/DRAW"] }
+permissions: { contents: write }
+concurrency: { group: films, cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { jobs: "${{ steps.p.outputs.jobs }}", slugs: "${{ steps.p.outputs.slugs }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: studio }
+      - id: p
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os
+          s = ("${{ inputs.slugs }}" or open('studio/DRAW').read()).split()
+          j = [f'{x}:{a}:{b}' for x in s for a, b in json.load(open(f'studio/films/{x}/jobs.json'))['jobs']]
+          print('jobs=' + json.dumps(j)); print('slugs=' + json.dumps(s))
+          P
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: studio }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/cache@v4
+        with: { path: "~/.cache/pip\n~/.cache/ms-playwright", key: draw-v1 }
+      - run: |
+          sudo mkdir -p /home/claude && sudo ln -s "$PWD/studio" /home/claude/biz && sudo ln -s "$PWD/studio/film" /home/claude/film
+          sudo mkdir -p /usr/share/fonts/truetype/google-fonts && sudo cp studio/sysfonts/* /usr/share/fonts/truetype/google-fonts/
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q playwright numpy bpy==5.3.1 --extra-index-url https://download.blender.org/pypi/
+          playwright install --with-deps chromium >/dev/null
+      - run: bash studio/tools/film/job.sh "${{ matrix.job }}"
+      - id: n
+        run: echo "n=$(echo '${{ matrix.job }}' | tr ':' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: "seg-${{ steps.n.outputs.n }}", path: /tmp/out, retention-days: 3, if-no-files-found: error }
+  join:
+    needs: [plan, draw]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "seg-*", path: /tmp/in, merge-multiple: true }
+      - run: |
+          sudo mkdir -p /home/claude && sudo ln -s "$PWD/studio" /home/claude/biz; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          for s in $(echo '${{ needs.plan.outputs.slugs }}' | tr -d '[]",'); do bash studio/tools/film/join.sh $s "$PWD" || echo "$s is not complete"; done
+          git config user.name douzely; git config user.email douzely@users.noreply.github.com
+          git add m/films && git commit -m "Films drawn: ${{ needs.plan.outputs.slugs }}" && git pull --rebase && git push || echo nothing new
