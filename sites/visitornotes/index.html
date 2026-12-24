@@ -10,6 +10,8 @@
 <meta property="og:description" content="Notes in Simplified Chinese for small places in Hong Kong. Try the free note maker with your own place.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300573f'/%3E%3Cpath d='M7 9 H15 V23 H25' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='25' cy='23' r='4' fill='%23ffc02e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css-ea673b.css">
+
+<!-- share --><meta property="og:type" content="website"><meta property="og:url" content="https://visitornotes.douzely.com/"><meta property="og:image" content="https://douzely.com/m/films/visitornotes.jpg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image"><!-- /share -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -24,7 +26,7 @@
     <h1>Show mainland visitors the way to your door</h1>
     <div class="say">
       <p>Ready-to-post Xiaohongshu notes in Simplified Chinese, for independent cafés, restaurants, salons, small hotels and activities in Hong Kong. They say why to come, and how.</p>
-      <div class="cta"><a class="btn" href="app.html">Make three notes, free</a><a class="btn plain" href="app.html#tour">Watch the 1-minute tour</a></div>
+      <div class="cta"><a class="btn" href="app.html">Make three notes, free</a><a data-film href="app.html#tour" class="btn plain" >Watch the 1-minute film</a></div>
     </div>
   </div>
   <div class="scene">
@@ -106,5 +108,14 @@
 <script src="js-b4f07d.js"></script>
 <script src="js-66b8ca.js"></script>
 <script src="js-24a475.js"></script>
+
+<!-- film -->
+<style>#filmbox{margin:auto;padding:0;border:0;background:#000;color:#fff;width:min(94vw,1180px);max-width:none;border-radius:10px;overflow:hidden}#filmbox::backdrop{background:rgba(0,0,0,.78)}#filmbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}#filmbox div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 14px}#filmbox a,#filmbox button{font-family:inherit;font-weight:600;font-size:17px;line-height:1.3;color:#fff;background:none;border:0;padding:12px 6px;min-height:48px;cursor:pointer;text-decoration:underline;text-underline-offset:5px}#filmbox :focus-visible{outline:3px solid #fff;outline-offset:-3px}</style>
+<dialog id="filmbox" aria-label="Film"><video controls playsinline preload="none" poster="https://douzely.com/m/films/visitornotes.jpg" src="https://douzely.com/m/films/visitornotes.mp4"></video><div><a id="filmtour" href="#">Try it step by step</a><button type="button" id="filmend">Close</button></div></dialog>
+<script>(function(){var B=document.querySelectorAll('[data-film]'),d=document.getElementById('filmbox'),v=d.querySelector('video'),go=false;if(!B.length||!d.showModal)return;
+B.forEach(function(b){b.addEventListener('click',function(e){if(go){go=false;return}e.preventDefault();e.stopImmediatePropagation();d.showModal();v.play().catch(function(){})},true)});
+document.getElementById('filmtour').addEventListener('click',function(e){e.preventDefault();d.close();go=true;B[0].click()});
+document.getElementById('filmend').addEventListener('click',function(){d.close()});d.addEventListener('close',function(){v.pause()});d.addEventListener('click',function(e){if(e.target===d)d.close()})})()</script>
+<!-- /film -->
 </body>
 </html>
