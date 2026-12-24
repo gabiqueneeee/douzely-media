@@ -18,9 +18,9 @@ jobs:
           import json, os
           s = ("${{ inputs.slugs }}" or open('studio/DRAW').read()).split()
           # a word is a whole film ("flatquote"), one piece ("flatquote:10:20") or an older run whose pieces are reused ("run=123")
-          runs = [x[4:] for x in s if x.startswith('run=')]; s = [x for x in s if not x.startswith('run=')]
+          runs = [x[4:] for x in s if x.startswith('run=')]; joi = [x[5:] for x in s if x.startswith('join=')]; s = [x for x in s if '=' not in x]
           j = [y for x in s for y in ([x] if ':' in x else [f'{x}:{a}:{b}' for a, b in json.load(open(f'studio/films/{x}/jobs.json'))['jobs']])]
-          print('jobs=' + json.dumps(j)); print('slugs=' + ' '.join(dict.fromkeys(x.split(':')[0] for x in s))); print('runs=' + ' '.join(runs))
+          print('jobs=' + json.dumps(j)); print('slugs=' + ' '.join(dict.fromkeys([x.split(':')[0] for x in s] + joi))); print('runs=' + ' '.join(runs))
           P
   draw:
     needs: plan
@@ -38,7 +38,7 @@ jobs:
           sudo mkdir -p /home/claude && sudo ln -s "$PWD/studio" /home/claude/biz && sudo ln -s "$PWD/studio/film" /home/claude/film
           sudo mkdir -p /usr/share/fonts/truetype/google-fonts && sudo cp studio/sysfonts/* /usr/share/fonts/truetype/google-fonts/
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
-          pip install -q playwright numpy bpy==5.3.1 --extra-index-url https://download.blender.org/pypi/
+          pip install -q fonttools brotli opencv-python-headless playwright numpy bpy==5.3.1 --extra-index-url https://download.blender.org/pypi/
           playwright install --with-deps chromium >/dev/null
       - run: bash studio/tools/film/job.sh "${{ matrix.job }}"
       - id: n
@@ -55,5 +55,4 @@ jobs:
       - run: |
           mkdir -p /tmp/in; sudo mkdir -p /home/claude && sudo ln -s "$PWD/studio" /home/claude/biz; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           git config user.name douzely; git config user.email douzely@users.noreply.github.com
-          for r in ${{ needs.plan.outputs.runs }}; do gh run download $r -R ${{ github.repository }} -p 'seg-*' -D /tmp/old/$r; for d in /tmp/old/$r/*/; do cp -r --update=none "$d". /tmp/in/; done; done
-          python3 studio/tools/film/joiner.py ${{ github.repository }} ${{ github.run_id }} ${{ needs.plan.outputs.slugs }}
+          python3 studio/tools/film/joiner.py ${{ github.repository }} "${{ github.run_id }} ${{ needs.plan.outputs.runs }}" ${{ needs.plan.outputs.slugs }}
