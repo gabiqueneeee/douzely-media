@@ -292,7 +292,7 @@
     linksH: 'Mettre vos liens dans les fichiers', linksP: 'Facultatif. Ce que vous laissez vide devient un repère comme [[SHOP_LINK]], facile à trouver et à remplacer.',
     l_shop: 'Adresse de la boutique', l_product: 'Page du produit', l_address: 'Adresse postale, en bas de chaque email', l_tool: 'Repères écrits pour', l_any: 'n’importe quel outil',
     csvB: 'Plan des emails (.csv)', listB: 'Liste de contrôle (.txt)', printB: 'Imprimer la liste',
-    doneH: 'Ou nous nous occupons de tout', doneP: 'Nous écrivons les huit emails avec vous, nous les installons dans votre outil d’envoi et nous les testons. 600 US$ pour les trois premières boutiques, puis 900 US$. Tout vous appartient, comptes compris.',
+    doneH: 'Ou nous nous occupons de tout', doneP: 'Nous écrivons les huit emails avec vous, nous les installons dans votre outil d’envoi et nous les testons. 300 US$ pour les trois premières boutiques, puis 450 US$. Tout vous appartient, comptes compris.',
     write: 'Nous écrire', copy: 'Copier l’adresse', copied: 'Adresse copiée', copyNo: 'Copie impossible ici. L’adresse est',
     foot: 'Les textes et les règles tournent dans cette page. Rien de ce que vous tapez n’est envoyé. Sans lien avec Mailchimp ni Klaviyo.',
     home: 'Page d’accueil', tourB: 'Voir le film d’une minute (en anglais)',
