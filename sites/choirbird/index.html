@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Choirbird: hum, and it flies. Then a whole choir of you sings back.</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="A singing game in your browser. Your voice steers a bird through songs and rings, and then a whole choir sings back in your own voice. 17 songs, 25 birds to find, a new sky every day. Free, nothing to install.">
+<meta name="description" content="A singing game in your browser. Your voice steers a bird, and the game trains your pitch, agility, range and breath. Then a whole choir sings back in your own voice. Free, nothing to install.">
 <link rel="canonical" href="https://choirbird.douzely.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://choirbird.douzely.com/">
 <meta property="og:title" content="Choirbird: hum, and it flies.">
-<meta property="og:description" content="Steer a bird with your voice. Then hear a whole choir sing, and every singer is you.">
+<meta property="og:description" content="A game that trains your singing voice. Steer a bird, get better, then hear a whole choir sing. Every singer is you.">
 <meta property="og:image" content="https://choirbird.douzely.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f6f86">
 <link rel="manifest" href="manifest.webmanifest">
@@ -26,7 +26,7 @@
 <header class="hero">
  <a class="mark" href="#about">Choirbird</a>
  <div class="low"><h1>Hum.<br>It flies.</h1>
- <p>Steer the bird with your voice. Then hear a whole choir sing back, and every singer in it is you.</p>
+ <p>A game that trains your singing voice. Steer the bird, get better, and hear a whole choir sing back. Every singer in it is you.</p>
  <div class="row"><button class="go" id="start">Use my microphone</button><button class="soft" id="film">Watch the film</button></div>
  <p class="tiny">Your voice is worked on inside this device and never leaves it. <button class="inl" id="nomic">No microphone?</button></p></div>
 </header>
@@ -37,13 +37,18 @@
   <li><img src="pic/2.webp" width="900" height="640" alt="The bird flies along rounded bars that show the notes of the song" loading="lazy"><h3>Follow the line</h3><p>You hear a line of the song, then you sing it. The bars show where the notes are. If you get lost, the bird waits for you.</p></li>
   <li><img src="pic/3.webp" width="900" height="640" alt="A flock of coloured birds flies together in front of a huge sun" loading="lazy"><h3>Your flock sings it back</h3><p>Seven more birds arrive, and all eight sing the whole song in harmony. Nobody else is in there. We build every voice out of yours.</p></li>
  </ol></section>
-<section class="hear"><div class="lp" aria-hidden="true"><i></i></div><div><h2>Two seconds in. Twelve voices out.</h2><p>This is one woman singing a single “laa”. Then the same two seconds, turned into Silent Night by the engine inside Choirbird.</p>
- <div class="row"><button class="go" data-play="voice/one.mp3">Play the “laa”</button><button class="go" data-play="voice/choir.mp3">Play the choir</button></div><p class="tiny">We used a voice from a sound library for this. In the app it’s yours.</p></div></section>
+<section class="train"><h2>Every flight is practice</h2><p>Singers train the same few things for years. Choirbird turns them into short flights, listens, and gives you a number for each one, so you can see it move.</p>
+ <dl><div><dt>Pitch</dt><dd>How much of your singing lands on the note. Steps and skips train it.</dd><b>86%</b></div>
+ <div><dt>Agility</dt><dd>How fast you land on a new note. Runs, turns and quick feet train it.</dd><b>0.21 s</b></div>
+ <div><dt>Range</dt><dd>From your lowest note to your highest. Arpeggios and big leaps train it.</dd><b>2.4 octaves</b></div>
+ <div><dt>Breath</dt><dd>The longest sound you hold on one breath. Long notes train it.</dd><b>9.2 s</b></div></dl><p class="tiny">Sample numbers. Yours appear after your first training flight.</p></section>
+<section class="hear"><div class="lp" aria-hidden="true"><i></i></div><div><h2>Three seconds in. Twelve voices out.</h2><p>This is one woman singing a single “laa”. Then the same three seconds, turned into Silent Night by the engine inside Choirbird.</p>
+ <div class="row"><button class="go" data-play="voice/one-2.mp3">Play the “laa”</button><button class="go" data-play="voice/choir-2.mp3">Play the choir</button></div><p class="tiny">We used a voice from a sound library for this. In the app it’s yours.</p></div></section>
 <section class="run"><div class="rt"><h2>Then see how far you can fly</h2><p>In Sky Run there is no song and no end. Rings come at you, high and low, and your voice is the only control. Three feathers, one new sky a day, and everyone gets the same one, so you can challenge a friend.</p></div><img src="pic/run.webp" width="1600" height="896" alt="The bird flies out of a ring over a river, trailing a full rainbow ribbon, with more rings ahead" loading="lazy"></section>
 <section class="finds"><h2>25 birds to find</h2><p>One is with you from the start. Seventeen arrive when you land their song. The last seven take something special: a gold record, a thousand metres, seven days of singing. Nothing is left to chance. You can always see how to get the next one.</p><div class="all" role="img" aria-label="Drawings of twenty-five birds in different colours, crests and tails"></div></section>
 <section class="songs"><h2>Seventeen songs, moved to fit your voice</h2><p>Before the first song we find your lowest and highest comfortable notes. After that, every song sits where your voice is at ease. You start with five songs in First Light, and three more places open as you collect suns.</p><div class="shelf" id="shelf"></div></section>
 <section class="more">
- <div><h3>You hear yourself get better</h3><p>Every flight tells you how much of it was in tune. Five short warm-ups train long notes, steps, jumps and quick notes. After a few weeks you can play your first song next to your latest one.</p></div>
+ <div><h3>You hear yourself get better</h3><p>Every flight tells you how much of it was in tune. Nine training flights work on runs, turns, leaps, long notes and close steps. After a few weeks you can play your first song next to your latest one.</p></div>
  <div><h3>You can make your own music</h3><p>Pick a mood and your flock hums the chords. Sing anything on top. Choirbird moves each note to the right place, adds harmony if you want it, and plays it round and round. Up to six birds.</p></div>
  <div><h3>You leave with something to send</h3><p>Each song ends as a video for your phone and a record sleeve with your name on it. “Happy Birthday” sung by eight of you is a hard present to beat.</p></div>
 </section>
@@ -60,7 +65,7 @@
  <details><summary>Where does my voice go?</summary><p>Nowhere. The listening and the choir both run inside your browser. We have no copy, and you can delete everything on the “My voice” page.</p></details>
  <details><summary>What do I need?</summary><p>A phone or a computer with a microphone and an up-to-date browser. A quiet room helps. Headphones are nice for the choir, but you don’t need them.</p></details>
  <details><summary>Can I sing pop songs?</summary><p>No. The songs here are old ones that belong to everyone. In “Make” you can sing any tune you invent.</p></details>
- <details><summary>Will it teach me to sing beautifully?</summary><p>It hears whether a note is right and steady, and that is what it trains. It can’t judge your tone or your breathing the way a teacher in the room can. If your throat hurts, stop.</p></details>
+ <details><summary>Will it teach me to sing beautifully?</summary><p>It hears whether a note is right, steady, quick and long, and that is what it trains. It can’t judge your tone or your breathing the way a teacher in the room can. If your throat hurts, stop.</p></details>
  <details><summary>Is there an age limit?</summary><p>Choirbird is for people aged 13 and over.</p></details>
 </section>
 <section class="last"><h2>Go on. One note.</h2><button class="go" id="start2">Use my microphone</button></section>

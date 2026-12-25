@@ -125,3 +125,6 @@ nav.tabs button[aria-current=true]{background:var(--ink);color:var(--paper)}
 @media (prefers-reduced-motion:reduce){.pop,.win .suns.big i.on,.lb i{animation-duration:.01s}}
 /* on wide screens words sit on the land, so they get the same ink edge as the birds */
 @media (min-width:600px){.low h1,.low h2,.low p,.low .soft,.turn,.hint,.note{-webkit-text-stroke:4.5px var(--ink);paint-order:stroke fill;font-weight:600}.low h1,.low h2,.turn,.note{-webkit-text-stroke-width:9px;font-weight:400}.low .inl{-webkit-text-stroke:inherit;paint-order:stroke fill}}
+.scroll h4{font:400 18px/1 Caprasimo,Georgia,serif;margin:22px 0 8px}
+.skills{border-top:2px solid var(--ink)}.sk{padding:14px 0;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 28%,var(--paper))}.sk>div:first-child{display:flex;justify-content:space-between;align-items:baseline}.sk b{font-weight:700}.sk strong{font:400 25px/1 Caprasimo,Georgia,serif;font-variant-numeric:tabular-nums}.sk p{font-size:15.5px;margin-top:7px}.sk em{font-style:normal;font-weight:700}.sk .soft{padding:8px 0;min-height:40px;font-size:15.5px}
+.here{margin-top:16px}

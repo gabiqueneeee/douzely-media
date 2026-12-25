@@ -46,3 +46,6 @@ dialog{border:0;padding:0;background:transparent;margin:auto;width:min(94vw,1120
 .run .rt{padding:clamp(56px,8vw,100px) clamp(22px,6vw,96px) clamp(30px,4vw,48px)}.run img{width:100%;height:auto;display:block}
 .finds .all{margin-top:34px;aspect-ratio:1;background:url(pic/birds.webp) center/contain no-repeat;max-width:560px}
 @media (min-width:1000px){#site .finds{display:grid;grid-template-columns:1fr minmax(0,620px);column-gap:60px}.finds .all{grid-column:2;grid-row:1/3;margin:0;max-width:none}.finds h2{align-self:end}}
+#site .train dl{margin-top:34px;border-top:3px solid var(--ink)}#site .train dl>div{display:grid;grid-template-columns:7.5em 1fr auto;gap:8px 28px;align-items:baseline;padding:20px 0;border-bottom:2px solid color-mix(in srgb,var(--ink) 28%,var(--paper))}#site .train dt{font:400 clamp(25px,2.6vw,32px)/1.1 Caprasimo,Georgia,serif}#site .train dd{margin:0;font-size:18px;max-width:32em}#site .train b{font:400 clamp(28px,3.4vw,44px)/1 Caprasimo,Georgia,serif;font-variant-numeric:tabular-nums;text-align:right}
+@media (max-width:700px){#site .train dl>div{grid-template-columns:1fr auto}#site .train dd{grid-row:2;grid-column:1/-1}}
+.hero .low h1{-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}
