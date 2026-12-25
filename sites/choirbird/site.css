@@ -3,7 +3,7 @@ html.in #site{display:none}
 html.out #ui{display:none}
 #site{position:relative}
 .hero{position:relative;height:100svh;min-height:560px}
-.hero h1{font-size:clamp(58px,14.5vw,132px)}
+.hero h1{font-size:clamp(58px,14.5vw,132px);white-space:nowrap}
 .inl{text-decoration:underline;text-underline-offset:3px;font-weight:650;min-height:32px}
 #site main,#site footer{background:var(--paper);color:var(--ink);position:relative}
 #site main::before{content:"";display:block;height:56px;background:linear-gradient(var(--r1) 0 20%,var(--r2) 0 40%,var(--r3) 0 60%,var(--r4) 0 80%,var(--r5) 0)}
