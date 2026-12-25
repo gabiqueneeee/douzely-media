@@ -388,7 +388,7 @@
   $('#envstamp').innerHTML = SO.stamp('w1', ui, 60);
 
   /* ---------- contact: put together here, so that robots don't collect the address ---------- */
-  function address() { return ['gleplingardquenette', ['gmail', 'com'].join('.')].join('@'); }
+  function address() { return ['hello', ['douzely', 'com'].join('.')].join('@'); }
   $('[data-mail]').addEventListener('click', function () { location.href = 'mailto:' + address() + '?subject=' + encodeURIComponent(fr ? 'SecondOrder pour ma boutique' : 'SecondOrder for my shop'); });
   $('[data-copy]').addEventListener('click', function () {
     var out = $('#copied'), no = function () { out.textContent = (fr ? 'Copie impossible ici. L’adresse est ' : 'Copying isn’t possible here. The address is ') + address(); };

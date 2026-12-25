@@ -725,7 +725,7 @@ FDS.DESIGNS = {
 window.FDS = window.FDS || {};
 (function () {
   /* The address is put together here, so that robots reading the page do not collect it. */
-  function address() { return ['gleplingard' + 'quenette', 'gmail.com'].join('@'); }
+  function address() { return ['hello', 'douzely.com'].join('@'); }
   FDS.mailto = function (subject, body) {
     return 'mailto:' + address() + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
   };

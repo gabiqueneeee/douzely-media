@@ -229,7 +229,7 @@
     i.onchange = function () { var f = i.files[0]; i.remove(); if (!f || f.size > 5e6) return then(null); var r = new FileReader(); r.onload = function () { try { then(JSON.parse(r.result)); } catch (e) { then(null); } }; r.readAsText(f); };
     i.click();
   };
-  HD.mail = function () { return 'mailto:' + ['gleplingardquenette', 'gmail.com'].join('@') + '?subject=' + encodeURIComponent(t('mailSubject')) + '&body=' + encodeURIComponent(t('mailBody')); };
+  HD.mail = function () { return 'mailto:' + ['hello', 'douzely.com'].join('@') + '?subject=' + encodeURIComponent(t('mailSubject')) + '&body=' + encodeURIComponent(t('mailBody')); };
 
   /* ---------- actions that belong to the frame ---------- */
   HD.act.lang = function (el) { HD.lang = el.getAttribute('data-a'); try { localStorage.setItem(LANG, HD.lang); } catch (e) { /* private window: the choice is simply not remembered */ } if (HD.touring) HD.tour.words(); };

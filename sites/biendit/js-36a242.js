@@ -408,7 +408,7 @@
 /* contact.js */
 /* BienDit, language memory and the one contact button. The address is put together here so that robots do not collect it. */
 (function (root) {
-  var BD = root.BD = root.BD || {}, who = ['gleplingard', 'quenette'], at = ['gmail', 'com'];
+  var BD = root.BD = root.BD || {}, who = ['hello'], at = ['douzely', 'com'];
   BD.address = function () { return who.join('') + '\u0040' + at.join('.'); };
   BD.mailto = function (subject, body) { return 'mailto:' + BD.address() + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : ''); };
   BD.copyText = function (t, done) {

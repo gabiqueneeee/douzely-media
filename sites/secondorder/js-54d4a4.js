@@ -477,7 +477,7 @@
     A.links[k] = v; files(); store(); }); });
 
   /* ---------- contact: the address is put together here, so that robots don't collect it ---------- */
-  function address() { return ['gleplingardquenette', ['gmail', 'com'].join('.')].join('@'); }
+  function address() { return ['hello', ['douzely', 'com'].join('.')].join('@'); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-mail],[data-copy]'); if (!b) return;
     if (b.hasAttribute('data-mail')) { location.href = 'mailto:' + address() + '?subject=' + encodeURIComponent((A.ui === 'fr' ? 'SecondOrder pour ' : 'SecondOrder for ') + (A.touched && SO.clean(A.o.shop, 60) || (A.ui === 'fr' ? 'ma boutique' : 'my shop'))); return; }

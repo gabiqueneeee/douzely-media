@@ -246,7 +246,7 @@
 /* VisitorNotes: contact, copy, downloads and small helpers used on both pages */
 (function (VN) {
   'use strict';
-  var parts = ['gleplingard' + 'quenette', 'gmail' + '.' + 'com'];
+  var parts = ['hello', 'douzely' + '.' + 'com'];
   VN.mail = function () { return parts.join(String.fromCharCode(64)); };
   VN.$ = function (s, r) { return (r || document).querySelector(s); };
   VN.$$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };

@@ -59,7 +59,7 @@ $('#sheet').addEventListener('click', e => { const b = e.target.closest('.cell')
 draw();
 
 /* The address is put together here, so that robots do not collect it. */
-const address = ['gleplingard' + 'quenette', 'gmail.com'].join('@');
+const address = ['hello', 'douzely.com'].join('@');
 $('#mail').href = 'mailto:' + address + '?subject=' + encodeURIComponent('SquadBook for our academy') + '&body=' + encodeURIComponent('Hello,\n\nWe run (sports, ages, number of children):\n\nParents sign up today with:\n\nBest regards,\n');
 $('#copy').addEventListener('click', async () => { let ok = true; try { await navigator.clipboard.writeText(address); } catch (e) { ok = false; } $('#addr').textContent = (ok ? 'Copied: ' : 'My address: ') + address; });
 })();

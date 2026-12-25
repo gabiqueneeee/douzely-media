@@ -182,7 +182,7 @@ HD.SITE = {
   if (!calm && root.IntersectionObserver) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); var r = e.target.querySelector('.ribbon') || e.target; r.classList.add('tie'); } }); }, { threshold: .6 }); io.observe($('#fig-o')); io.observe($('#bow')); }
 
   /* ---------- contact: the address is put together here so that robots do not collect it ---------- */
-  function address() { return ['gleplingardquenette', 'gmail.com'].join('@'); }
+  function address() { return ['hello', 'douzely.com'].join('@'); }
   $('#mail').addEventListener('click', function () { location.href = 'mailto:' + address() + '?subject=' + encodeURIComponent(HD.t('mailSubject')) + '&body=' + encodeURIComponent(HD.t('mailBody')); });
   $('#copy').addEventListener('click', function () {
     function done(ok) { $('#copied').textContent = (ok ? HD.t('copied') + ': ' : '') + address(); }

@@ -228,7 +228,7 @@
     lang = l; K.S.lang = l; pieces(); document.documentElement.lang = K.CODES[l]; document.title = w('title'); document.querySelectorAll('[data-i]').forEach(function (e) { e.textContent = w(e.getAttribute('data-i')); });
     $('#h-en').setAttribute('aria-pressed', l === 'en'); $('#h-tc').setAttribute('aria-pressed', l === 'tc'); document.querySelectorAll('a[href^="app.html"]').forEach(function (a) { if (a.hash) a.href = 'app.html' + a.hash.split('/')[0] + (l === 'tc' ? '/tc' : ''); else a.href = 'app.html' + (l === 'tc' ? '#class/tc' : ''); }); mail();
   }
-  var addr = ['gleplingardquenette', 'gmail.com'].join('@');
+  var addr = ['hello', 'douzely.com'].join('@');
   function mail() { $('#mail').href = 'mailto:' + addr + '?subject=' + encodeURIComponent(w('subject')); }
 
   document.querySelectorAll('[data-i]').forEach(function (e) { EN[e.getAttribute('data-i')] = e.textContent; });

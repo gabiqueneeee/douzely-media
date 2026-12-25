@@ -62,7 +62,7 @@ BB.pickLang = function () {
 };
 
 /* Contact. The address is put together here so that robots do not collect it from the page. */
-BB.address = function () { return ['gleplingardquenette', 'gmail.com'].join('@'); };
+BB.address = function () { return ['hello', 'douzely.com'].join('@'); };
 BB.mailto = function (subject, body) {
   return 'mailto:' + BB.address() + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n')) : '');
 };

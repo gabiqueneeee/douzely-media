@@ -6,7 +6,7 @@
   LS.esc = function (s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
   /* The address is put together here so that robots do not collect it from the page. */
-  function address() { return ['gleplingard' + 'quenette', ['gmail', 'com'].join('.')].join('@'); }
+  function address() { return ['hello', ['douzely', 'com'].join('.')].join('@'); }
   LS.mailLink = function (subject, body) { return 'mailto:' + address() + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : ''); };
   LS.copy = function (text, done) {
     function old() { var t = document.createElement('textarea'), ok = false; t.value = text; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } document.body.removeChild(t); done(ok); }

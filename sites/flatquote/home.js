@@ -12,4 +12,4 @@ function sum(){const s=+$('size').value;let t=0;$('so').textContent=s.toLocaleSt
 function lang(z){zh=z?1:0;document.documentElement.lang=zh?'zh-Hant':'en';W.forEach(e=>e.textContent=zh?Z[e.dataset.w]:E[e.dataset.w]);$('lang').textContent=zh?'English':'中文';$('lang').lang=zh?'en':'zh-Hant';sum();try{localStorage.setItem('fq-lang',zh)}catch{}}
 $('q').addEventListener('input',sum);$('lang').onclick=()=>lang(!zh);
 let z=/^zh/i.test(navigator.language);try{const k=localStorage.getItem('fq-lang');if(k!==null)z=k==='1'}catch{}if(new URLSearchParams(location.search).get('lang')==='zh')z=true;lang(z);
-$('mail').onclick=()=>{const a=['gleplingardquenette','gmail.com'].join('@');location.href='mailto:'+a+'?subject=FlatQuote';$('said').textContent=a};
+$('mail').onclick=()=>{const a=['hello','douzely.com'].join('@');location.href='mailto:'+a+'?subject=FlatQuote';$('said').textContent=a};

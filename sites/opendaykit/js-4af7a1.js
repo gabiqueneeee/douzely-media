@@ -363,7 +363,7 @@
     else $('#windows').classList.add('on');
     window.addEventListener('resize', function () { var H = window.innerWidth < 760 ? '138' : '168'; if ($('#house').getAttribute('data-h') !== H) K.draw(); });
     window.addEventListener('hashchange', function () { if (location.hash === '#tour') window.Tour.start(); });
-    var u = 'gleplingardquenette', a = [u, 'gmail.com'].join('@'); K.mailTo = a;
+    var u = 'hello', a = [u, 'douzely.com'].join('@'); K.mailTo = a;
     if (room === 'tour') window.Tour.start();
   };
 })();

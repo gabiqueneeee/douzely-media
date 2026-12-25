@@ -320,7 +320,7 @@ select string_agg(line, E'\\n' order by part, line) as copy_this from (
   }
 
   /* The address is put together here so that robots do not collect it. */
-  const address = () => ['gleplingardquenette', ['gmail', 'com'].join('.')].join(String.fromCharCode(64));
+  const address = () => ['hello', ['douzely', 'com'].join('.')].join(String.fromCharCode(64));
   const mail = (subject, body) => 'mailto:' + address() + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
   function wireContact(el) {
     $$('[data-mail]', el).forEach(a => { a.href = mail(a.dataset.mail, a.dataset.body); });
