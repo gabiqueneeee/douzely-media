@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; (cd studio/choirbird && npm ci --silent); IFS=: read n i a b <<< "${{ matrix.job }}"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; (cd studio/choirbird && npm ci --silent); (cd studio/reels && npm ci --silent); IFS=: read n i a b <<< "${{ matrix.job }}"
           mkdir -p out; node studio/reels/draw.mjs "$n" film "$a" "$b" "out/$n-$i.mp4"; echo "tag=$n-$i" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with: { name: "reel-${{ env.tag }}", path: out, retention-days: 2, if-no-files-found: error }

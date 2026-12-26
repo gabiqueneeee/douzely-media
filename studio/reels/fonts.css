@@ -1,0 +1,9 @@
+@font-face{font-family:Capra;src:url(../choirbird/node_modules/@fontsource/caprasimo/files/caprasimo-latin-400-normal.woff2)}
+@font-face{font-family:Hank;src:url(../choirbird/node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Shoulders;src:url(node_modules/@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Instr;src:url(node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2);font-weight:400 700}
+@font-face{font-family:Unb;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:ArchB;src:url(node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2)}
+@font-face{font-family:Arch;src:url(node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Sora;src:url(node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2);font-weight:100 800}
+@font-face{font-family:Bric;src:url(node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800}
