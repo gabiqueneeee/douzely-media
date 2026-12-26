@@ -71,7 +71,7 @@ export class Flight {
     } else {
       g.want = 0; g.hy = g.dz = g.dx = undefined; const l = L || next;
       if (l && l.kind === 'sing') {
-        if (!l.on) { l.on = 1; this.ni = 0; this.noteAt = undefined; }
+        if (!l.on) { l.on = 1; this.ni = 0; this.noteAt = undefined; this.oct = undefined; }
         const before = b < l.at; let n = l.notes[Math.min(this.ni, l.notes.length - 1)];
         while (!before && this.ni < l.notes.length && b >= n.b + n.l - 0.02) { this.pass(n); this.ni++; n = l.notes[Math.min(this.ni, l.notes.length - 1)]; }
         const early = !before && me.on && this.early(l, n, me.m, b, dt); if (early === 1) n = l.notes[this.ni];
@@ -79,20 +79,20 @@ export class Flight {
         if (me.on) {
           // roomy at the start, roomier on quick notes, once you are on the note, and the longer you look for it
           const e = fold(me.m, n.m), tol = (n.l * this.spb < 0.5 ? 1.3 : 0.95) + (n.on ? 0.3 : 0) + Math.min(1.2, this.stuck * 0.4); const hit = Math.abs(e) < tol || early === 2; level = 0.35 + Math.min(0.65, me.rms * 7);
-          const pull = hit ? 0.55 : 0; y = w.yOf(n.m + e * (1 - pull));
+          this.pull = (this.pull || 0) + ((hit ? 0.55 : 0) - (this.pull || 0)) * Math.min(1, dt * 9); if (this.oct === undefined || Math.abs(me.m + this.oct - n.m) > 8.5) this.oct = 12 * Math.round((n.m - me.m) / 12); y = w.yOf(n.m + Math.max(-9, Math.min(9, me.m + this.oct - n.m)) * (1 - this.pull)); // the same octave from note to note, so the bird never flips the wrong way
           if (before) { if (hit && l.at - b < 0.6 / this.spb) want = 1.7; } else if (early !== 2) { const sliding = !n.on && (n.in = (n.in || 0) + dt) < 0.12 && Math.abs(e) > 0.5; if (hit) n.on = 1; if (Math.abs(e) < 0.6) this.leftAt = this.clock; if (!sliding) this.err.push(Math.abs(e)); (n.e ||= []).push(Math.abs(e)); (n.s ||= []).push(e); n.sung = (n.sung || 0) + (hit ? dt : 0); this.raw = me.m - e; n.t0 ??= this.clock; n.near = Math.abs(e) < 0.6 ? (n.near || 0) + dt : 0; if (n.near > 0.05 && n.got === undefined) n.got = Math.max(0, this.clock - n.t0 - n.near); if (hit) this.lastHit = this.clock; want = hit || this.clock - this.lastHit < 0.25 ? 1 : Math.abs(e) < 2 ? 0.5 : 0.2; this.stuck = hit ? 0 : this.stuck + dt; l === this.cur && ui.hint(hit || this.stuck < 0.3 ? 0 : e > 0 ? -1 : 1, Math.abs(e)); if (hit) { this.quiet = 0; w.bloom(4 + this.stripes * 3, 3); if (Math.random() < dt * 14) w.burst(1, undefined, pitchHex(this.bars[n.bar].c)); } }
         } else if (!before) { // a breath or a new syllable is not a mistake, and a note you let go near its end counts as sung
           const left = (n.b + n.l - b) * this.spb, rest = n.on && (left < 0.6 || (!this.firm && b - n.b > n.l * 0.5)); const go = rest || this.clock - this.lastHit < 0.3; want = go ? (rest ? 1.3 : 1) : 0; this.quiet = (this.quiet || 0) + dt; if (!go) this.stuck += dt * 0.6; if (!go && this.quiet > 0.35 && l === this.cur) ui.hint(2); }
         // a line can never be a wall: after a while the bird is carried over
         if (this.stuck > 3.5) { want = 0.9; n.help = 1; if (this.stuck > 5) this.stuck = 1.5; }
         // you moved on before the bird did: it hurries to where you are
-        if (this.lead) { const gap = (this.lead.b - b) * this.spb + this.clock - this.lead.at; if (gap < 0.03 || this.clock - this.lastHit > 0.3) this.lead = null; else want = Math.max(want, Math.min(6, 1 + gap * 7)); }
+        if (this.lead) { const gap = (this.lead.b - b) * this.spb + this.clock - this.lead.at; if (gap < 0.03 || this.clock - this.lastHit > 0.3) this.lead = null; else want = Math.max(want, Math.min(3.2, 1 + gap * 5)); }
         if (before && l.at - b < 0.25 / this.spb && !me.on) { want = 0.0; this.quiet = (this.quiet || 0) + dt; if (this.quiet > 0.6) ui.hint(2); if (this.quiet > 5) { this.quiet = 0; this.again(l); } } else if (before && me.on) this.quiet = 0;
         if (!before) { const f = Math.max(0, Math.min(1, (b - n.b) / n.l)); this.setBar(n.bar, f, 1); }
       } else y = this.lastY ?? 0;
     }
     this.lastY = y;
-    this.rate += (want - this.rate) * Math.min(1, dt * (want < this.rate ? 9 : 7)); w.speed = (this.rate * this.Zb) / this.spb;
+    this.aim = (this.aim ?? this.rate) + (want - (this.aim ?? this.rate)) * Math.min(1, dt * 11); this.rate += (this.aim - this.rate) * Math.min(1, dt * 11); w.speed = (this.rate * this.Zb) / this.spb;
     if (b > this.end - 0.9 / this.spb) this.land();
     return { y, level, eye, stiff: me.on && this.cur?.kind === 'sing' ? 13 : 5, ribbon: level > 0 ? 1 : 0, stripes: this.stripes, rays: this.stripes > 4 ? 1 : 0 };
   }

@@ -1,0 +1,23 @@
+// Is the flight smooth? A pretend singer goes from note to note; we measure how suddenly the bird, the camera and the speed change.
+import fs from 'fs';import path from 'path';import {pathToFileURL} from 'url';const src=path.resolve('src'),imp=(f)=>import(pathToFileURL(f));
+globalThis.localStorage={getItem:()=>null,setItem(){}};globalThis.innerWidth=800;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;globalThis.matchMedia=()=>({matches:false});globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>({addColorStop(){},data:[]})}),style:{}})};globalThis.window=globalThis;
+const old=process.argv[2]==='old';if(old){fs.copyFileSync('/tmp/world_old.js',src+'/_w.js');fs.writeFileSync(src+'/_f.js',fs.readFileSync('/tmp/flight_old2.js','utf8').replaceAll("'./world.js'","'./_w.js'"))}
+const {World}=await imp(src+(old?'/_w.js':'/world.js')),F=await imp(src+(old?'/_f.js':'/flight.js')),{SONGS}=await imp(src+'/songs.js');if(old){fs.rmSync(src+'/_w.js');fs.rmSync(src+'/_f.js')}
+// the real movement code, without a screen
+const w=Object.create(World.prototype);const any=()=>new Proxy(function(){}, {get:(t,k)=>k===Symbol.toPrimitive?()=>0:any(),set:()=>true,apply:()=>any()});
+let step;{const s=World.prototype.step.toString();step=s}
+const cam={aspect:.6,position:{x:0,y:0,z:0,set(x,y,z){this.x=x;this.y=y;this.z=z}},setViewOffset(){},updateProjectionMatrix(){},lookAt(){},updateMatrixWorld(){},getWorldDirection(f){f.set(0,0,-1)},matrixWorldInverse:null};
+const {Matrix4,Vector3}=await import('three');cam.matrixWorldInverse=new Matrix4();cam.projectionMatrix=new Matrix4();
+const uni=new Proxy({},{get:(t,k)=>t[k]||={value:typeof k==='string'&&/uOff|uBird|uCam|uSunXZ|uSunAt/.test(k)?{set(){},copy(){}}:0}});const arr=()=>({array:new Float32Array(4000),needsUpdate:0});
+Object.assign(w,{U:uni,time:0,level:0,z:0,speed:7,y:0,ty:0,vy:0,mix:1,bl:new Float32Array(1024*4),blT:{},slot:()=>0,fA:arr(),fB:arr(),fC:arr(),fD:arr(),fg:{},fn:5,cam,W:400,H:800,rn:40,rpos:new Float32Array(9000),rib:{geometry:{attributes:{position:{}}}},sA:arr(),sB:arr(),S:[],waves:[],base:60,shot:{yaw:.66,back:14.5,up:3.7,ahead:5.4,lift:2.3,fov:46,sunUp:96,sun:-.5,ease:2.2}});w.cur={...w.shot};w.rp=Array.from({length:40},()=>({x:0,y:0,z:0,w:0}));
+w.flock=Array.from({length:5},(_,i)=>({on:i<3?1:0,x:0,y:0,z:0,vy:0,ph:0,sing:0,size:1,col:{r:0,g:0,b:0},sp:{crest:0,tail:0}}));for(const k of ['setBars','bar','hideBar','bloom','burst','wave','spin','setGate'])w[k]=()=>{};
+let seed=3;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const out={bird:[],cam:[],speed:[],guide:[],far:[]};
+for(const song of SONGS.slice(0,6)){let now=0,cur={on:false,m:0,rms:.1};w.z=0;const s={get mark(){return Math.round(now*48000)},ctx:{sampleRate:48000},sing:async()=>({}),play(){},record(){},take:()=>new Float32Array(10),stop(){},tap(){}};
+ const f=new F.Flight({world:w,sound:s,ui:{turn(){},hint(){},progress(){},score(){},pop(){}},S:{range:{lo:50,hi:74}},voice:()=>cur,size:8,finger:false},song,{});f.prepare=()=>{f.ready=Promise.resolve();f.parts=[]};let res;f.start();f.finish=r=>res=r||1;f.z0=0;f.state='fly';f.guides=new Proxy({},{get:()=>Promise.resolve({})});
+ let line,t0=0,held=0,hold=0;const Y=[],C=[],S=[],G=[];
+ for(let i=0;i<60*60&&!res;i++){const dt=1/60*(1+.25*(rnd()-.5));now+=dt;const l=f.cur;let on=false,m=0;if(l&&l.kind==='sing'&&f.b>l.at-.3){if(line!==l){line=l;t0=now+.2}const u=(now-t0)/f.spb,k=l.notes.findIndex(n=>u<n.b-l.at+n.l),n=l.notes[k<0?l.notes.length-1:k];if(u>=0){on=true;const a=(u-(n.b-l.at))*f.spb;m=n.m+.12*Math.sin(now*34);if(k>0&&a<.09)m=l.notes[k-1].m+(n.m-l.notes[k-1].m)*a/.09}}
+  if((hold+=dt)>.024){hold=0;cur={on,m:on?m-12+(rnd()-.5)*.12:0,rms:.1}} // the ear answers about 40 times a second, an octave lower than the bird
+  const o=f.tick(dt)||{y:w.ty};w.step(dt,o);Y.push([now,w.y]);C.push([now,cam.position.y]);S.push([now,w.speed]);G.push([now,w.flock[1].y]);if(on&&Math.abs(w.y-w.yOf(m))>w.yOf(6.5)-w.yOf(0))out.far.push(1)}
+ const jolt=(L)=>{const v=[];for(let i=2;i<L.length;i++)v.push([L[i][0],(L[i][1]-L[i-1][1])/(L[i][0]-L[i-1][0])]);const a=[];for(let i=1;i<v.length;i++)a.push(Math.abs(v[i][1]-v[i-1][1]));return a.sort((x,y)=>x-y)};
+ for(const [k,L] of [['bird',Y],['cam',C],['speed',S],['guide',G]])out[k].push(...jolt(L))}
+const q=(a,p)=>{a.sort((x,y)=>x-y);return a.length?a[Math.floor(a.length*p)].toFixed(2):'-'};console.log(old?'OLD':'NEW','change of speed from one picture to the next (99 of 100, and worst): bird',q(out.bird,.99),q(out.bird,.99999),'| guide',q(out.guide,.99),q(out.guide,.99999),'| camera',q(out.cam,.99),q(out.cam,.99999),'| flying speed',q(out.speed,.99),q(out.speed,.99999),'| pictures with the bird in the wrong octave',out.far.length);process.exit()

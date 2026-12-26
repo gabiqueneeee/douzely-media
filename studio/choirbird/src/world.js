@@ -293,7 +293,7 @@ export class World {
     U.uRays.value += ((s.rays ?? this.rays ?? 0) - U.uRays.value) * Math.min(1, dt * 1.8); this.stripes = s.stripes ?? this.stripes ?? 5; U.uN.value = this.stripes;
     { let i = this.slot(this.z - 175) * 4; for (let k = 0; k < 4; k++) { this.bl[i] = -99; i = (i + 4) % (256 * 4); } if ((this.blc = (this.blc || 0) + 1) % 8 === 0) this.blT.needsUpdate = true; }
     if (s.y !== undefined) this.ty = s.y;
-    const k = s.stiff ?? 9; const ny = this.y + (this.ty - this.y) * (1 - Math.exp(-k * dt)); this.vy += ((ny - this.y) / Math.max(dt, 1e-3) - this.vy) * Math.min(1, dt * 10); this.y = ny;
+    this.sq = (this.sq ?? 9) + ((s.stiff ?? 9) - (this.sq ?? 9)) * Math.min(1, dt * 6); glide(this, 'y', 'vy', this.ty, this.sq * 1.5, dt); // the bird has weight
     const x = pathX(this.z), tx = (pathX(this.z - 1) - pathX(this.z + 1)) / 2; this.bx = x;
     U.uOff.value.set(x, this.z); U.uBird.value.set(x, this.z, this.y, 0.86);
     // birds
@@ -306,10 +306,10 @@ export class World {
         const q8 = SHOW[i], nr = this.cam.aspect < 1 ? 0.62 : 1; const bx2 = q8 ? q8[0] * nr : bx, bz2 = q8 ? q8[2] : bz;
         const zz = this.z + (f.dz ?? az + (bz2 - az) * show), gx = pathX(zz) + (f.dx ?? ax + (bx2 - ax) * show);
         const gy = (f.hy ?? this.y * 0.6 + (1 - show) * (1.6 + (i % 3) * 1.1)) + show * (SHOW[i] ? SHOW[i][1] : 0.25 * row) + Math.sin(this.time * 0.9 + i * 2.1) * 0.35;
-        if (f.fresh) { f.x = gx + sd * 16; f.y = gy + 7; f.z = zz + 10; f.fresh = 0; }
-        const q = 1 - Math.exp(-2.4 * dt); f.x += (gx - f.x) * q; f.vy = ((gy - f.y) * q) / Math.max(dt, 1e-3); f.y += (gy - f.y) * q; f.z += (zz - f.z) * (1 - Math.exp(-3 * dt)) - this.speed * dt * Math.exp(-3 * dt);
+        if (f.fresh) { f.x = gx + sd * 16; f.y = gy + 7; f.z = zz + 10; f.fresh = 0; f.vx = f.vy = 0; }
+        glide(f, 'x', 'vx', gx, 4.4, dt); glide(f, 'y', 'vy', gy, f.hy === undefined || show ? 4.4 : 11, dt); f.z += (zz - f.z) * (1 - Math.exp(-3 * dt)) - this.speed * dt * Math.exp(-3 * dt);
       }
-      const up = Math.max(-1, Math.min(1, (f.vy || 0) / 7)); const rate = 5.2 + 5 * Math.max(0, up) + f.sing * 2.5; f.ph += dt * rate;
+      const up = (f.up = (f.up || 0) + (Math.max(-1, Math.min(1, (f.vy || 0) / 7)) - (f.up || 0)) * Math.min(1, dt * 9)); const rate = 5.2 + 5 * Math.max(0, up) + f.sing * 2.5; f.ph += dt * rate;
       f.sing += ((f.want || 0) - f.sing) * Math.min(1, dt * 9);
       const e = Math.min(1, f.on);
       A.set([f.x, f.y, f.z, f.size * e], i * 4); B.set([f.ph, 0.28 + 0.38 * Math.max(0, up) + f.sing * 0.14, 0.17 + up * 0.5, -tx * 0.9 - lean + (f.spun ? ((f.spun = f.spun - dt * 1.35) <= 0 ? (f.spun = 0) : 6.2832 * (1 - (1 - f.spun) * (1 - f.spun) * (1 + 2 * f.spun)) * (i % 2 ? -1 : 1)) : 0) + (i === 0 && this.hit > 0 ? Math.sin(this.hit * 6.283) * 0.9 : 0)], i * 4); C.set([f.col.r, f.col.g, f.col.b, f.sing], i * 4); D.set([yaw + (f.turn || 0), f.sp.crest, f.sp.tail, 0], i * 4);
@@ -322,16 +322,16 @@ export class World {
     this.rw = (this.rw || 0) + (w - (this.rw || 0)) * Math.min(1, dt * 14);
     this.wide = (this.wide ?? 1) + (0.3 + 0.14 * this.stripes - (this.wide ?? 1)) * Math.min(1, dt * 5);
     const head = { x, y: this.y + 0.02, z: this.z + 0.85, w: this.rw };
-    if (this.acc > 1 / 50) { this.acc = 0; this.rp.pop(); this.rp.unshift(head); } else this.rp[0] = head;
-    for (let i = 0; i < this.rn; i++) { const p = this.rp[i], u = Math.min(1, i / this.rn / (this.tail ?? 1)), h = 0.44 * this.wide * p.w * Math.min(1, 0.3 + i / 10) * Math.pow(1 - u, 0.45), wv = Math.sin(p.z * 0.55 + this.time * 2.4) * 0.16 * Math.min(1, i / 20); this.rpos.set([p.x + wv, p.y - h + wv * 0.4, p.z, p.x + wv, p.y + h + wv * 0.4, p.z], i * 6); }
+    { const o = this.lastHead || head, H = 1 / 60; let n = 0; while (this.acc > H && n++ < 6) { this.acc -= H; const u = Math.max(0, Math.min(1, 1 - this.acc / Math.max(dt, 1e-3))), p = this.rp.pop(); p.x = o.x + (head.x - o.x) * u; p.y = o.y + (head.y - o.y) * u; p.z = o.z + (head.z - o.z) * u; p.w = o.w + (head.w - o.w) * u; this.rp.splice(1, 0, p); } if (n > 6) this.acc = 0; this.rp[0] = this.lastHead = head; } const part = this.acc * 60; // points at even times, whatever the speed of the pictures
+    for (let i = 0; i < this.rn; i++) { const p = this.rp[i], u = Math.min(1, (i ? i - 1 + part : 0) / this.rn / (this.tail ?? 1)), h = 0.44 * this.wide * p.w * Math.min(1, 0.3 + i / 10) * Math.pow(1 - u, 0.45), wv = Math.sin(p.z * 0.55 + this.time * 2.4) * 0.16 * Math.min(1, i / 20); this.rpos.set([p.x + wv, p.y - h + wv * 0.4, p.z, p.x + wv, p.y + h + wv * 0.4, p.z], i * 6); }
     this.rib.geometry.attributes.position.needsUpdate = true;
     // sparks
     const sa = this.sA.array, sb = this.sB.array;
     this.S.forEach((q, i) => { if (q.l > 0) { q.l -= dt * 1.3; q.x += q.vx * dt; q.y += q.vy * dt; q.z += (q.vz - this.speed * 0.6) * dt; q.vy -= 5 * dt; q.a += dt * 5; sa.set([q.x, q.y, q.z, Math.max(0, q.s * Math.min(1, q.l * 2))], i * 4); sb.set([q.c.r, q.c.g, q.c.b, q.a], i * 4); } else sa[i * 4 + 3] = 0; });
     this.sA.needsUpdate = this.sB.needsUpdate = true;
     // camera
-    const c = this.cur, t = this.shot, cq = 1 - Math.exp(-(t.ease ?? 2.2) * dt); for (const n of ['yaw', 'back', 'up', 'ahead', 'fov', 'lift']) c[n] += (t[n] - c[n]) * cq;
-    this.cy = (this.cy ?? this.y) + ((s.eye ?? this.y * 0.55 + (s.mid ?? 0) * 0.45) - (this.cy ?? this.y)) * (1 - Math.exp(-2.6 * dt));
+    const c = this.cur, t = this.shot, cq = 1 - Math.exp(-(t.ease ?? 2.2) * dt); this.cv ||= {}; for (const n of ['yaw', 'back', 'up', 'ahead', 'fov', 'lift']) { const q = { a: c[n], v: this.cv[n] }; glide(q, 'a', 'v', t[n], (t.ease ?? 2.2) * 1.8, dt); c[n] = q.a; this.cv[n] = q.v; }
+    this.cy ??= this.y; glide(this, 'cy', 'cyv', s.eye ?? this.y * 0.55 + (s.mid ?? 0) * 0.45, 4.6, dt);
     const port = this.cam.aspect < 1, bk = c.back * (port ? 1.18 : 1), yw = c.yaw * (port ? 0.5 : 1);
     const lz = this.z - c.ahead * (port ? 0.95 : 1), lx = pathX(this.z - c.ahead) + (port ? 0.5 : 0);
     this.U.uNear.value = bk + (port ? 13 : 12); this.U.uCam.value.copy(this.cam.position); this.U.uSunXZ.value.set(this.sx ?? -0.52, -1);
@@ -358,3 +358,5 @@ export class World {
   at(x, y, z) { const v = new THREE.Vector3(x, y, z).project(this.cam); return [(v.x * 0.5 + 0.5) * this.W, (0.5 - v.y * 0.5) * this.H]; }
 }
 export { STEP, col };
+// a move with weight: it speeds up and slows down instead of starting at full speed. w is how quick, o[v] keeps the speed between pictures
+export function glide(o, k, v, to, w, dt) { const x = o[k] - to, e = Math.exp(-w * dt), q = ((o[v] || 0) + w * x) * dt; o[v] = ((o[v] || 0) - w * q) * e; o[k] = to + (x + q) * e; }
