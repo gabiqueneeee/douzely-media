@@ -1,5 +1,7 @@
 # The reel factory
 
+> **Since 26 December, evening: read ANIMATION.md first.** Every reel is animated 3D (or real gameplay). The picture, chat and receipt styles below are kept for their code only and are no longer made.
+
 One reel = one short script in `scripts/NAME.json`. Everything else is worked out from it: timing, mouth, captions, sound, pictures, last card. GitHub draws it.
 
 ```

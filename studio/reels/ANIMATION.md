@@ -1,0 +1,28 @@
+# The animation plan (26 December 2026). This replaces the picture style.
+
+Every reel is a real 3D animation made in Blender, one toy world, like a small animated film: soft rounded vinyl toys, warm light, a moving camera. No realistic fur or skin. Choirbird stays real gameplay. No AI pictures, no still photos, no reel that is only a chat or only a receipt (a phone or a receipt may be a moving object inside a 3D scene).
+
+## The cast, built once and reused (blend/cast/)
+| Business | Character | First scene |
+|---|---|---|
+| FiveDaySite | the sloth web designer | he reaches for one key while the seasons pass at the window and cobwebs grow |
+| MendMyApp | the polite raccoon | he walks round a gate with nine locks, because there is no fence |
+| BestBits | the goose | he tells his story, giant scissors cut him off each time |
+| SecondOrder | the mug left behind | it hops after a shopper, all the way home |
+| LighterShop | the little shop (pile.py exists) | app boxes crash onto it until it bends |
+| BienDit | the serious label tester, any toy animal | a phone case under a running tap, because the label says it does not drip |
+| Choirbird | the bird | real gameplay |
+
+Each character can: blink and look around, open its mouth with the voice (use the loudness curve in the time file), nod, shake its head, point or hold, walk or hop, look surprised, and never stands still: breathing, small weight shifts, ears or tail following late. Moves are functions that take a time, so they can be combined and every picture can be drawn on its own.
+
+## Good movement
+Get ready before a big move, overshoot, settle. Arcs, not straight lines. Squash on landing, stretch in the air. One thing moves at a time when the viewer must look at it. The camera has a reason to move. Hold the funny face for a beat before the cut.
+
+## Order of work
+1. [ ] Engine: one Blender timeline behind all the beats of a script (today "@blend" only covers one beat), the voice curve passed to the scene, a quick small preview film, and a motion check in check.mjs: a reel where nothing but the captions moves for one second is refused (the last card is the exception).
+2. [ ] The sloth, and one finished reel. Send it to him.
+3. [ ] Raccoon and goose, one reel each.
+4. [ ] Mug, label tester, a better little shop, one reel each.
+5. [ ] All six exist: 1 reel a day for each business.
+6. [ ] Three days in a row with nothing dropped and drawing under two hours: 2 reels a day for each business, which is what he asked for.
+Tick a line with its date when it is really done.
