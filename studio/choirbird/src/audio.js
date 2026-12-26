@@ -11,7 +11,7 @@ export class Sound {
       this.dry = c.createGain(); this.wet = c.createGain(); this.wet.gain.value = 0.5; this.rev = c.createConvolver(); this.rev.buffer = this.hall(2.9);
       this.lim = c.createDynamicsCompressor(); Object.entries({ threshold: -9, knee: 8, ratio: 5, attack: 0.004, release: 0.2 }).forEach(([k, v]) => (this.lim[k].value = v));
       this.dry.connect(this.out); this.dry.connect(this.wet); this.wet.connect(this.rev); this.rev.connect(this.out); this.out.connect(this.lim); this.lim.connect(c.destination);
-      const wu = this.base + 'choir.worker.js'; try { this.w = new Worker(wu); } catch (e) { if (!ART) throw e; this.w = new Worker(await blobOf(wu)); } this.w.onmessage = (e) => { const j = this.jobs[e.data.id]; delete this.jobs[e.data.id]; if (j) e.data.err ? j[1](new Error(e.data.err)) : j[0](e.data); };
+      const wu = this.base + 'choir.worker' + V + '.js'; try { this.w = new Worker(wu); } catch (e) { if (!ART) throw e; this.w = new Worker(await blobOf(wu)); } this.w.onmessage = (e) => { const j = this.jobs[e.data.id]; delete this.jobs[e.data.id]; if (j) e.data.err ? j[1](new Error(e.data.err)) : j[0](e.data); };
     }
     await this.run();
     return this.ctx;
@@ -30,7 +30,7 @@ export class Sound {
   // microphone: the sound goes into the page and nowhere else
   async listen(fake) {
     await this.wake(); const c = this.ctx;
-    if (!this.hasEar) { const u = this.base + 'ear.worklet.js'; try { await c.audioWorklet.addModule(u); } catch (e) { if (!ART) throw e; await c.audioWorklet.addModule(await blobOf(u)); } this.hasEar = true; }
+    if (!this.hasEar) { const u = this.base + 'ear.worklet' + V + '.js'; try { await c.audioWorklet.addModule(u); } catch (e) { if (!ART) throw e; await c.audioWorklet.addModule(await blobOf(u)); } this.hasEar = true; }
     if (navigator.audioSession) try { navigator.audioSession.type = 'play-and-record'; } catch {}
     if (fake) { this.src = c.createGain(); this.fakeIn = this.src; }
     else {

@@ -31,9 +31,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 export const plain = (m) => name(m).replace('♯', ' sharp ').replace('♭', ' flat ');
 const small = Math.min(innerWidth, innerHeight) < 700;
 
+// no 3D graphics in this browser: say so, with a picture, and stop
+let sky; try { sky = new World(document.getElementById('sky'), { pixel: small ? 1.6 : 1.75 }); } catch (e) {
+  document.documentElement.classList.add('flat'); const t = $('<p class="no3d">This browser can’t draw 3D pictures, so the bird can’t fly here. Please open choirbird.douzely.com in Chrome, Safari or Edge, on a phone or a computer.</p>'), r = document.querySelector('.hero .row'); r ? r.replaceChildren(t) : document.body.append(t); document.getElementById('start2')?.remove(); document.getElementById('labgo')?.remove(); document.getElementById('nomic')?.remove(); throw new Error('no 3D graphics here');
+}
 const app = (window.choirbird = {
   S, size: 8, voiceKey: 'choir', drive: null, finger: null,
-  world: new World(document.getElementById('sky'), { pixel: small ? 1.6 : 1.75 }), sound: new Sound('./'),
+  world: sky, sound: new Sound('./'),
   voice() { if (this.finger) return this.finger; const n = this.sound.now; return { on: n.on, m: n.m, rms: n.rms || 0 }; },
 });
 const { world: w, sound: s } = app;

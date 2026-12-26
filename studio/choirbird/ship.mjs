@@ -1,0 +1,3 @@
+// node ship.mjs : build the website and put it in sites/choirbird. The last two builds stay, for people whose page is a few minutes old.
+import {execSync} from 'child_process'; import fs from 'fs'; const to = '../../sites/choirbird/'; execSync('node build.mjs', { stdio: 'inherit' }); fs.cpSync('dist', to, { recursive: true });
+const st = [...new Set(fs.readdirSync(to).map((f) => /-(m[a-z0-9]{7})\.(js|css)$/.exec(f)?.[1]).filter(Boolean))].sort(); for (const f of fs.readdirSync(to)) { const m = /-(m[a-z0-9]{7})\.(js|css)$/.exec(f); if (m && !st.slice(-2).includes(m[1])) fs.rmSync(to + f); } console.log('kept', st.slice(-2).join(', '));

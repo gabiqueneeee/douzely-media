@@ -158,3 +158,5 @@ nav.tabs button[aria-current=true]{background:var(--ink);color:var(--paper)}
 #ui.fever::before{content:"";position:absolute;inset:0;pointer-events:none;border:7px solid transparent;border-image:linear-gradient(115deg,var(--r1),var(--r2),var(--r3),var(--r4),var(--r5)) 1;animation:glow .9s ease-in-out infinite alternate}@keyframes glow{from{opacity:.55}}
 nav.tabs button{font-size:16px;padding-inline:2px}
 @media (prefers-reduced-motion:reduce){.petal,.gn,.pts.hop b,#ui.fever::before{animation:none}}
+
+.no3d{background:var(--ink);color:var(--paper);padding:14px 18px;border-radius:10px;font-weight:650;max-width:32em}.flat .hero{background:url(pic/1.webp) center 30%/cover}.flat #sky{display:none}

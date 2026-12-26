@@ -1,6 +1,6 @@
 import * as esbuild from 'esbuild'; import fs from 'fs';
-const ART = process.argv[2] === 'art', o = ART ? 'dist-art' : 'dist';  fs.mkdirSync(o + '/fonts', { recursive: true }); fs.mkdirSync(o + '/voice', { recursive: true });
-const b = { bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'error', legalComments: 'none', define: { ART: String(ART) } };
+const STAMP = Date.now().toString(36), ART = process.argv[2] === 'art', o = ART ? 'dist-art' : 'dist';  fs.mkdirSync(o + '/fonts', { recursive: true }); fs.mkdirSync(o + '/voice', { recursive: true });
+const b = { bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'error', legalComments: 'none', define: { ART: String(ART), V: JSON.stringify(ART ? '' : '-' + STAMP) } };
 await esbuild.build({ ...b, entryPoints: { app: 'src/app.js' }, outdir: o, splitting: false });
 await esbuild.build({ ...b, format: 'iife', entryPoints: { 'ear.worklet': 'src/ear.worklet.js', 'choir.worker': 'src/choir.worker.js' }, outdir: o });
 fs.copyFileSync('src/app.css', o + '/app.css'); fs.copyFileSync('sing/index.html', o + '/index.html');
@@ -13,4 +13,7 @@ if (ART) { // the copy that runs as a claude.ai artifact
   fs.writeFileSync(o + '/index.html', h); }
 for (const f of ['app.js', 'choir.worker.js']) console.log(f, (fs.statSync(o + '/' + f).size / 1024) | 0, 'KB');
 
-const sw = o + '/sw.js'; if (!ART) fs.writeFileSync(sw, fs.readFileSync(sw, 'utf8').replace('BUILD', Date.now().toString(36)));
+// every build gives its files new names, so an old copy in someone's cache can never meet a new page
+const STAMPED = ['app.js', 'app.css', 'site.css', 'choir.worker.js', 'ear.worklet.js'], named = (f) => f.replace(/\.(\w+)$/, `-${STAMP}.$1`), rename = (t) => STAMPED.reduce((a, f) => a.replaceAll(`"${f}"`, `"${named(f)}"`).replaceAll(`'${f}'`, `'${named(f)}'`), t);
+if (!ART) { for (const f of fs.readdirSync(o)) if (/-m[a-z0-9]{7}\.(js|css)$/.test(f)) fs.rmSync(o + '/' + f); for (const f of STAMPED) fs.renameSync(o + '/' + f, o + '/' + named(f)); fs.writeFileSync(o + '/index.html', rename(fs.readFileSync(o + '/index.html', 'utf8'))); }
+const sw = o + '/sw.js'; if (!ART) fs.writeFileSync(sw, rename(fs.readFileSync(sw, 'utf8').replace('BUILD', STAMP)));

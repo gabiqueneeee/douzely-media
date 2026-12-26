@@ -23,7 +23,7 @@ This repository is public. Never put client names, email addresses, keys or pers
 ## Choirbird
 
     cd studio/choirbird && npm ci
-    node build.mjs        # the website, in dist/   -> copy into sites/choirbird/
+    node ship.mjs         # builds the website into sites/choirbird/, with new file names each time
     node build.mjs art    # the claude.ai artifact, in dist-art/
     node test/forgive.mjs # a pretend singer tests the note rules
     node test/first.mjs   # a pretend singer plays a whole first visit
