@@ -1,0 +1,53 @@
+# Draws upright reels. Write the names of the folders in studio/reels into studio/REELS and push: every reel is cut into six pieces, drawn at the same time, then joined with its sound into m/reels/.
+name: Draw reels
+on:
+  workflow_dispatch: { inputs: { names: { description: "reels to draw", default: "judge" } } }
+  push: { branches: [main], paths: ["studio/REELS"] }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { jobs: "${{ steps.p.outputs.jobs }}", names: "${{ steps.p.outputs.names }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: studio }
+      - id: p
+        env: { ASK: "${{ inputs.names }}" }
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          names = [n for n in (os.environ['ASK'] or open('studio/REELS').read()).split() if re.fullmatch(r'[a-z0-9-]+', n)]; jobs = []
+          for n in names:
+              frames = round(float(re.search(r'SECONDS = ([\d.]+)', open(f'studio/reels/{n}/scene.js').read()).group(1)) * 30); k = 6
+              jobs += [f'{n}:{i}:{round(frames*i/k)}:{round(frames*(i+1)/k)}' for i in range(k)]
+          print('jobs=' + json.dumps(jobs)); print('names=' + ' '.join(names))
+          P
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: studio }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; (cd studio/choirbird && npm ci --silent); IFS=: read n i a b <<< "${{ matrix.job }}"
+          mkdir -p out; node studio/reels/draw.mjs "$n" film "$a" "$b" "out/$n-$i.mp4"; echo "tag=$n-$i" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: { name: "reel-${{ env.tag }}", path: out, retention-days: 2, if-no-files-found: error }
+  join:
+    needs: [plan, draw]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "studio\nm/reels" }
+      - uses: actions/download-artifact@v4
+        with: { path: in, merge-multiple: true }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; mkdir -p m/reels
+          for n in ${{ needs.plan.outputs.names }}; do
+            for i in 0 1 2 3 4 5; do echo "file '$PWD/in/$n-$i.mp4'"; done > list.txt; v=1; while [ -e "m/reels/$n-$v.mp4" ]; do v=$((v+1)); done
+            ffmpeg -v error -f concat -safe 0 -i list.txt -i "studio/reels/$n/sound.flac" -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "m/reels/$n-$v.mp4"; ls -la m/reels; done
+          git config user.name douzely; git config user.email douzely@users.noreply.github.com; git add m/reels; git commit -qm "Reels drawn: ${{ needs.plan.outputs.names }}"; git pull -q --rebase; git push -q

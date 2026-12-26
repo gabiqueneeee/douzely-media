@@ -1,0 +1,34 @@
+// Reel 1: "The bird judges you". 15 s, 30 pictures a second. scene(i) draws picture i.
+import { World } from '../../choirbird/src/world.js';
+import bad from './bad.json';
+export const SECONDS = 15;
+const lerp = (a, b, u) => a + (b - a) * u, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = (u) => { u = cl(u); return u * u * (3 - 2 * u); }, at = (t, a, b) => cl((t - a) / (b - a));
+const good = [[0, 48], [0.12, 48], [0.78, 48], [1.2, 48], [1.26, 53], [2.1, 53]];
+const curve = (L, t) => { let i = 0; while (i < L.length - 2 && L[i + 1][0] < t) i++; const [a, p] = L[i], [b, q] = L[i + 1]; return lerp(p, q, ease(at(t, a, b))); };
+const badAt = (t) => { const T = bad.t, i = Math.max(0, Math.min(T.length - 2, T.findIndex((x) => x > t) - 1)); return lerp(bad.m[i], bad.m[i + 1], at(t, T[i], T[i + 1])); };
+const line2 = [[8.72, 55], [9.25, 55], [9.4, 57], [10.55, 57], [10.7, 55], [12, 55], [12.2, 53], [13, 53]];
+export function make(canvas, cap) {
+  const w = new World(canvas, { preserve: true }); w.resize(1080, 1920, 1); w.edge.forEach((e) => e.uniforms.uO.value.set((e.o[0] * 6.4) / 1080, (e.o[1] * 6.4) / 1920)); w.setWorld(0, true); w.base = 52; w.pad = 0.02; w.side = 0; w.tail = 1; w.speed = 9; w.y = -2.5; w.z = -40;
+  const base = { yaw: 0.78, back: 13.2, up: 3.0, ahead: 3.2, fov: 46, lift: 1.4, sunUp: 96, sun: -0.4, ease: 3 }; Object.assign(w.shot, base); Object.assign(w.cur, base);
+  const f = w.flock; for (let i = 1; i < 9; i++) f[i].on = 0; let hidden = 0; const V = 9, z0 = w.z;
+  // the bars of the tune: two easy ones, then one far too high
+  const bar = (t0, t1, m, c) => ({ z: z0 - t0 * V, len: (t1 - t0) * V - 0.5, y: w.yOf(m), c, fill: 0 }); w.setBars([bar(0.12, 0.72, 48, 0.2), bar(0.72, 1.28, 48, 0.2), bar(1.32, 1.75, 53, 0.45), bar(1.75, 2.15, 53, 0.45), bar(2.5, 4.0, 69, 0.95)]);
+  const say = (t, L) => { let h = ''; for (const [a, b, html, cls] of L) if (t >= a && t < b) { const u = at(t, a, a + 0.16), z = 0.82 + 0.18 * (1 - (1 - u) ** 3) * (1 + 0.12 * Math.sin(u * 3.14)); h += `<div class="${cls || 'c'}" style="transform:translateX(-50%) scale(${z.toFixed(3)});opacity:${cl(u * 2)}">${html}</div>`; } if (cap.innerHTML !== h) cap.innerHTML = h; };
+  return (i) => {
+    const t = i / 30, dt = 1 / 30; let o = { y: 0, level: 0, eye: 0.6, stiff: 14, ribbon: 0, stripes: 2 };
+    if (t < 2.2) { const y = w.yOf(curve(good, t)); o = { ...o, y, level: 0.6, ribbon: 1, eye: y * 0.5 + 0.4 }; w.speed = V; if (Math.abs(t - 1.3) < 0.017) w.wave(undefined, 0.45, 1); if (Math.abs(t - 0.14) < 0.017) w.wave(undefined, 0.2, 0.8); [[0.12, 0.72], [0.72, 1.28], [1.32, 1.75], [1.75, 2.15]].forEach(([a, b], k) => w.bar(k, at(t, a, b), t > a && t < b ? 1 : 0)); }
+    else if (t < 4.45) { const m = badAt(t), y = w.yOf(m) * 0.62 - 0.6, k = at(t, 2.6, 3.9); o = { ...o, y, level: 0.7, ribbon: 1, stiff: 18, eye: y * 0.6 + 0.5 }; w.speed = lerp(V, 6.5, k); f[0].turn = Math.sin(t * 23) * 0.35 * k; w.flockTilt = k; w.cam.zoomKick = 0; if (t > 3.78 && t < 3.815) { w.hit = 1; w.burst(16, undefined, '#fff1d3'); } if (Math.random() < 0.25 * k) w.burst(1, undefined, '#fff1d3'); }
+    else if (t < 6.2) { const u = at(t, 4.45, 5.55), y = lerp(2.2, -6.6, u * u); o = { ...o, y, level: 0, stiff: 22, eye: lerp(1.2, -1.6, ease(u)) }; w.speed = lerp(6.5, 0.4, ease(u)); f[0].turn = u * 9; if (!f[0].spun && u < 0.8 && u > 0.05) w.spin(0); if (t >= 5.5 && !hidden) { hidden = 1; w.burst(40, -5.2, '#bfe0dc'); w.burst(24, -5.0, '#ffffff'); w.wave(-5.3, 0.9, 1.3); f[0].size = 0; } if (hidden && t > 5.5 && i % 7 === 0 && t < 5.9) w.burst(5, -5.4, '#ffffff'); }
+    else if (t < 8.7) { // it comes back up, wet, and looks at you
+      const u = ease(at(t, 6.2, 6.75)); if (hidden === 1) { hidden = 2; f[0].size = 0.95; f[0].spun = 0; w.y = -6; w.ty = -6; w.setBars([]); w.rp.forEach((p) => (p.w = 0)); w.rw = 0; Object.assign(w.shot, { yaw: 0.16, back: 3.9, up: 0.7, ahead: 0, lift: 0.0, fov: 40, ease: 9 }); Object.assign(w.cur, w.shot); w.cy = -1.0; w.pad = w.pb = 0.02; w.side = w.sd = 430; }
+      const turn = lerp(2.0, 3.05, ease(at(t, 7.0, 7.45))); f[0].turn = turn; o = { ...o, y: lerp(-5, -1.2, u) + Math.sin(t * 2.2) * 0.06, stiff: 12, eye: -1.05 }; w.speed = 0.25; f[0].slow = 1; if (i % 9 === 0 && t < 8.2) w.burst(1, -1.7, '#bfe0dc'); }
+    else { if (hidden === 2) { hidden = 3; f[0].turn = 0; f[0].slow = 0; Object.assign(w.shot, { yaw: 0.6, back: 15.5, up: 3.4, ahead: 1, lift: 1.7, fov: 46, ease: 1.1 }); Object.assign(w.cur, { yaw: 0.8, back: 13, up: 2.6, lift: 1.4 }); w.side = w.sd = 0; w.show = 1; for (let k = 1; k < 8; k++) { f[k].on = 1; f[k].fresh = 1; } w.y = -1; w.cy = 0.3; w.spin(0); w.wave(undefined, 0.6, 2); for (let k = 0; k < 5; k++) w.burst(10); w.bloom(90, 30); }
+      const s = t - 8.7, y = w.yOf(curve(line2, t)) * 0.55; for (let k = 1; k < 8; k++) f[k].want = t < 12.4 ? 1 : 0; o = { ...o, y, level: t < 12.4 ? 0.85 : 0.2, ribbon: 1, stripes: 5, rays: 1, eye: 0.7, stiff: 7 }; w.speed = 10; for (const q of [9.38, 10.68, 12.05]) if (Math.abs(t - q) < 0.017) { w.wave(undefined, 0.7, 1.6); w.burst(14); for (let k = 0; k < 8; k++) w.spin(k); } }
+    w.step(dt, o); w.render();
+    // big eyes for the look into the camera
+    { const k = at(t, 7.36, 7.5), E = document.getElementById('eyes'); if (k <= 0 || t >= 8.7) E.style.display = 'none'; else {
+      const c = w.cam.position, b = f[0], d = Math.hypot(c.x - b.x, c.z - b.z), hx = b.x + ((c.x - b.x) / d) * 1.02, hz = b.z + ((c.z - b.z) / d) * 1.02, [x, y] = w.at(hx, b.y + 0.24, hz), blink = t > 7.95 && t < 8.1 ? 1 - Math.abs(t - 8.025) / 0.075 : 0, lid = 0.42 + 0.58 * blink, lean = t > 8.25 ? ease(at(t, 8.25, 8.4)) : 0;
+      E.style.display = 'block'; E.style.transform = `translate(${x}px,${y}px) scale(${1.45 * (0.6 + 0.4 * (1 - (1 - k) ** 3)) * (1 + 0.06 * lean)})`; E.innerHTML = [-1, 1].map((q) => `<g transform="translate(${q * 78} 0)"><circle r="70" fill="#fff8e6" stroke="#33163a" stroke-width="13"/><circle cx="${-q * 10}" cy="12" r="27" fill="#33163a"/><circle cx="${-q * 10 + 9}" cy="3" r="8" fill="#fff8e6"/><clipPath id="l${q + 1}"><circle r="70"/></clipPath><rect x="-80" y="-80" width="160" height="${(lid * 146).toFixed(1)}" fill="#e2503f" clip-path="url(#l${q + 1})"/><path d="M-70 ${(-80 + lid * 146).toFixed(1)}H70" stroke="#33163a" stroke-width="13" clip-path="url(#l${q + 1})"/><circle r="70" fill="none" stroke="#33163a" stroke-width="13"/></g>`).join('') + '<path d="M-40 74Q0 58 40 74Q22 128 0 150Q-22 128-40 74z" fill="#f58a2c" stroke="#33163a" stroke-width="12" stroke-linejoin="round"/>'; } }
+    say(t, [[-1, 2.2, 'This bird flies<br>with your voice'], [2.2, 4.75, 'Then came the<br>high note'], [7.35, 8.62, 'It heard that.', 'c low'], [8.78, 11.9, 'Second try'], [12.05, 15.1, '<b>Choirbird</b><span>A free game you play<br>by singing</span><em>choirbird.douzely.com</em>', 'end']]);
+  };
+}
