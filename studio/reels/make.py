@@ -37,7 +37,7 @@ def build(name):
             if ty: q['type']=ty
             if o.get('shake'): q['shake']=1
             T['msgs'].append(q)
-            if k=='time': t+=.35
+            if k=='time': t+=.35 if len(T['msgs'])>1 else 0
             else: it.append([round(t,3),o.get('sfx','ping' if k=='them' else 'sent'),{'gain':.8}]); t+=o.get('stay',read_time(x))
         t+=S.get('hold',.5)
     elif S['format']=='receipt':

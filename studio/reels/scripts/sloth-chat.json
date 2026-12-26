@@ -1,0 +1,68 @@
+{
+ "business": "fivedaysite",
+ "format": "chat",
+ "hook": "Texting the guy who is|building my website",
+ "name": "Leo, web guy",
+ "sub": "last seen 3 weeks ago",
+ "avatar": "🦥",
+ "avatarBg": "#cfe3c4",
+ "me": "#1f7a5a",
+ "small": "invented chat",
+ "end": "Five working days. One fixed price.|You pay only when it’s live.",
+ "msgs": [
+  [
+   "time",
+   "JANUARY"
+  ],
+  [
+   "me",
+   "Is it live?"
+  ],
+  [
+   "them",
+   "Almost"
+  ],
+  [
+   "time",
+   "APRIL"
+  ],
+  [
+   "me",
+   "Is it live?"
+  ],
+  [
+   "them",
+   "Almost"
+  ],
+  [
+   "time",
+   "AUGUST"
+  ],
+  [
+   "me",
+   "Leo?"
+  ],
+  [
+   "them",
+   "Send me the logo again"
+  ],
+  [
+   "time",
+   "DECEMBER"
+  ],
+  [
+   "me",
+   "IS IT LIVE"
+  ],
+  [
+   "them",
+   "I’m a DJ now",
+   {
+    "type": 1.1,
+    "stay": 1.9,
+    "shake": 1
+   }
+  ]
+ ],
+ "bg": "sloth-year"
+}

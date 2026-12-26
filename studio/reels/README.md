@@ -33,7 +33,8 @@ Real screens: open `../../sites/NAME/app.html` with playwright-core at 720x1280,
 4. **It is about something the customer lived through.** We laugh with them, never at them.
 5. **It works with the sound off.** Every spoken word is written.
 6. **The business comes at the very end**, one sentence, and it is the answer to the joke.
-7. Specific beats general: "key under the plant pot", not "personal data".
+7. A chat has a picture behind it (`bg`) and its first message is there from the first picture.
+8. Specific beats general: "key under the plant pot", not "personal data".
 
 ## The test before you push
 Look at the sheet as someone who has never heard of us and write down, in one sentence, what happens and why it is funny. Then answer: would you send this to a friend who has nothing to do with the business? If the sentence is hard to write or the answer is no, throw the script away and write another. Give 1 to 10 for hook, clear, funny, looks. Nothing under 8 goes out.

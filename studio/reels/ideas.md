@@ -23,7 +23,7 @@ Each business has one running character, so people recognise the next one. Use a
 ## FiveDaySite: the sloth web designer (voice Alex `RF3HDoxDr6x5xY9QUrX9`, very slow)
 - I hired someone to build my website. Day 365. (made 2026-12-26)
 - He presents three designs. All three are the same grey rectangle. "This one... is bolder."
-- Chat: "Is it live?" "Almost" for eleven months; month twelve: "I'm a DJ now".
+- Chat: "Is it live?" "Almost" for eleven months; month twelve: "I'm a DJ now". (made 2026-12-26)
 - He asks for your logo a ninth time. You sent it eight times. Counter on screen.
 - Receipt for one website: 1 homepage, 14 meetings, 1 "quick call" (2 h 40), 1 photo of a handshake.
 - Blender: a "coming soon" sign in a field; seasons pass; a bird nests on it.
