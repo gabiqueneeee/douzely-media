@@ -1,5 +1,5 @@
 // The choir behind you: recorded choir singers, one recording every two half steps, played by section.
-// Recordings: FluidR3 GM by Frank Wen, "Choir Aahs" and "Voice Oohs" (MIT licence, see voice/LICENCE.txt).
+// Recordings: FluidR3 GM by Frank Wen, "Choir Aahs" and "Voice Oohs" (MIT licence, see voice/licence.html).
 const SLOT = 3.1, HEAD = 0.2; // seconds per note, and from the tick to the first note
 export const AAH = Array.from({ length: 24 }, (_, i) => 37 + i * 2), OOH = [45, 49, 53, 57, 61, 65, 69, 73, 77];
 export function openBank(pcm, sr) {
