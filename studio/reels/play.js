@@ -54,6 +54,6 @@ export async function start(S, T, root, extra) {
   }
   const FORM = { beats, game: beats, chat, receipt };
   const endCard = (t) => { const e = t - END; return `<div id="end" style="background:${F.bg};color:${F.ink};clip-path:circle(${(out(e / 0.3) * 150).toFixed(1)}% at 47% 56%)"><u style="font:${F.weight} ${F.size}px/1 ${F.font};letter-spacing:-.03em">${F.name}</u><p>${lines(S.end)}</p><em style="background:${F.chip};color:${F.chipInk};transform:scale(${pop((e - 0.25) / 0.25).toFixed(3)})">${F.url}</em></div>`; };
-  const draw = (i) => { const t = i / 30; if (extra) extra(i, t); let h = t < END + 0.35 ? (FORM[S.format] ? FORM[S.format](Math.min(t, END), Math.min(i, Math.floor(END * 30))) : '') + (t < END && !(S.beats && S.beats[B.findIndex((b) => t < b.b)]?.fake) ? hookH : '') : ''; if (t >= END) h += endCard(t); R.innerHTML = h; };
+  const draw = (i) => { const t = i / 30; if (extra) extra(i, t); if (S.bare) return; let h = t < END + 0.35 ? (FORM[S.format] ? FORM[S.format](Math.min(t, END), Math.min(i, Math.floor(END * 30))) : '') + (t < END && !(S.beats && S.beats[B.findIndex((b) => t < b.b)]?.fake) ? hookH : '') : ''; if (t >= END) h += endCard(t); R.innerHTML = h; };
   return { draw, N: Math.round(all * 30) };
 }
