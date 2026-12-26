@@ -1,0 +1,90 @@
+{
+ "business": "secondorder",
+ "format": "chat",
+ "hook": "You left one mug in your|basket. The shop, at 2 a.m.:",
+ "name": "The Mug Shop",
+ "sub": "typing since 14:06",
+ "avatar": "☕",
+ "avatarBg": "#ffd9a8",
+ "me": "#de3321",
+ "end": "Two kind reminders, then we stop.|Write yours, free.",
+ "small": "invented shop",
+ "msgs": [
+  [
+   "them",
+   "You forgot something 👀",
+   {
+    "type": 0
+   }
+  ],
+  [
+   "them",
+   "The mug misses you."
+  ],
+  [
+   "time",
+   "18:40"
+  ],
+  [
+   "them",
+   "It asked where you went."
+  ],
+  [
+   "time",
+   "23:58"
+  ],
+  [
+   "them",
+   "u up?",
+   {
+    "stay": 1.0
+   }
+  ],
+  [
+   "them",
+   "10% off"
+  ],
+  [
+   "them",
+   "15%",
+   {
+    "type": 0.3,
+    "stay": 0.5
+   }
+  ],
+  [
+   "them",
+   "20% and I stop, I promise",
+   {
+    "type": 0.3
+   }
+  ],
+  [
+   "time",
+   "02:14"
+  ],
+  [
+   "them",
+   "We saw you look at a bowl."
+  ],
+  [
+   "me",
+   "STOP",
+   {
+    "wait": 0.35,
+    "stay": 0.75
+   }
+  ],
+  [
+   "them",
+   "So you ARE there ❤️",
+   {
+    "type": 0.7,
+    "stay": 1.5,
+    "shake": 1
+   }
+  ]
+ ],
+ "theme": "dark",
+ "bg": "mug-night"
+}

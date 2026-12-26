@@ -1,0 +1,49 @@
+{
+ "business": "lightershop",
+ "format": "receipt",
+ "hook": "What a Shopify store|pays for every month",
+ "title": "MY SHOP",
+ "under": "sample bill, US$ a month",
+ "pace": 0.95,
+ "hold": 2.0,
+ "end": "Weigh your Shopify store.|It’s free.",
+ "items": [
+  [
+   "Reviews app",
+   "15.00"
+  ],
+  [
+   "Pop-up app",
+   "29.00"
+  ],
+  [
+   "App to block pop-ups",
+   "9.00"
+  ],
+  [
+   "Chat (0 chats)",
+   "25.00"
+  ],
+  [
+   "Second reviews app",
+   "15.00"
+  ],
+  [
+   "Countdown (resets)",
+   "12.00"
+  ],
+  [
+   "App deleted in May",
+   "19.00"
+  ],
+  [
+   "Nobody knows",
+   "24.00"
+  ],
+  [
+   "TOTAL",
+   "148.00",
+   "big"
+  ]
+ ]
+}

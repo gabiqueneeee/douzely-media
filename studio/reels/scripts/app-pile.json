@@ -1,0 +1,15 @@
+{
+ "business": "lightershop",
+ "format": "beats",
+ "blend": "pile",
+ "hook": "Your Shopify store,|three years of apps later",
+ "end": "Weigh your Shopify store.|It’s free.",
+ "beats": [
+  {
+   "pic": "@blend",
+   "sec": 11,
+   "counter": "US$# a month",
+   "small": "sample prices"
+  }
+ ]
+}

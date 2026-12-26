@@ -1,0 +1,137 @@
+{
+ "business": "bestbits",
+ "format": "beats",
+ "hook": "When a robot cuts|your podcast clips",
+ "ai": true,
+ "end": "A person chooses every cut.|Three clips free, from your episode.",
+ "beats": [
+  {
+   "pic": "goose",
+   "talk": "goose-talk",
+   "voice": "v_goose1",
+   "focus": [
+    0.42,
+    0.38
+   ],
+   "from": 0.09,
+   "to": 5.0,
+   "after": 0,
+   "chop": 1,
+   "say": "So the doctor looks at me, and he says: sir, you have exactly one",
+   "zoom": [
+    1.05,
+    1.3
+   ]
+  },
+  {
+   "fake": "Thanks for|watching!",
+   "sub": "Follow for part 2",
+   "sec": 1.15,
+   "sfx": [
+    [
+     0,
+     "jingle",
+     {
+      "gain": 0.8
+     }
+    ]
+   ]
+  },
+  {
+   "pic": "goose",
+   "talk": "goose-talk",
+   "voice": "v_goose1",
+   "focus": [
+    0.42,
+    0.38
+   ],
+   "from": 6.51,
+   "to": 11.35,
+   "before": 0.0,
+   "after": 0,
+   "chop": 1,
+   "say": "The secret to a forty-year marriage is very simple. Every morning, you just",
+   "zoom": [
+    1.05,
+    1.3
+   ]
+  },
+  {
+   "fake": "Thanks for|watching!",
+   "sub": "Follow for part 2",
+   "sec": 1.15,
+   "sfx": [
+    [
+     0,
+     "jingle",
+     {
+      "gain": 0.8
+     }
+    ]
+   ]
+  },
+  {
+   "pic": "goose",
+   "talk": "goose-talk",
+   "voice": "v_goose1",
+   "focus": [
+    0.42,
+    0.38
+   ],
+   "from": 12.57,
+   "to": 16.7,
+   "before": 0,
+   "after": 0,
+   "chop": 1,
+   "say": "And that is the day I found out I was not a duck. I was",
+   "zoom": [
+    1.05,
+    1.3
+   ]
+  },
+  {
+   "fake": "Thanks for|watching!",
+   "sub": "Follow for part 2",
+   "sec": 0.95,
+   "sfx": [
+    [
+     0,
+     "jingle",
+     {
+      "gain": 0.8
+     }
+    ]
+   ]
+  },
+  {
+   "pic": "goose",
+   "sec": 1.0,
+   "zoom": [
+    1.6,
+    1.62
+   ],
+   "focus": [
+    0.42,
+    0.38
+   ]
+  },
+  {
+   "pic": "goose",
+   "talk": "goose-talk",
+   "voice": "v_goose1",
+   "focus": [
+    0.42,
+    0.38
+   ],
+   "from": 17.67,
+   "to": 19.21,
+   "before": 0,
+   "after": 0.45,
+   "say": "Can I finish one sentence?",
+   "zoom": [
+    1.62,
+    1.75
+   ]
+  }
+ ]
+}

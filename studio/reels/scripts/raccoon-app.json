@@ -1,0 +1,128 @@
+{
+ "business": "mendmyapp",
+ "format": "beats",
+ "hook": "This raccoon has your|app’s customer list",
+ "ai": true,
+ "end": "See what a stranger can read|in your app. The check is free.",
+ "beats": [
+  {
+   "pic": "raccoon",
+   "talk": "raccoon-talk",
+   "voice": "v_raccoon1",
+   "focus": [
+    0.47,
+    0.5
+   ],
+   "from": 0.15,
+   "to": 2.19,
+   "after": 0.35,
+   "say": "Hi. I’m in your app.",
+   "zoom": [
+    1.12,
+    1.2
+   ]
+  },
+  {
+   "pic": "raccoon",
+   "talk": "raccoon-talk",
+   "voice": "v_raccoon1",
+   "focus": [
+    0.47,
+    0.5
+   ],
+   "from": 3.78,
+   "to": 8.2,
+   "after": 0.25,
+   "say": "I didn’t break in. I asked for the customer list, and your app said: sure.",
+   "zoom": [
+    1.35,
+    1.5
+   ]
+  },
+  {
+   "pic": "raccoon",
+   "talk": "raccoon-talk",
+   "voice": "v_raccoon1",
+   "focus": [
+    0.47,
+    0.5
+   ],
+   "from": 9.46,
+   "to": 13.35,
+   "after": 0.2,
+   "quiet": 1,
+   "zoom": [
+    1.12,
+    1.16
+   ],
+   "rowsTitle": "customers · 1,204 rows · sample data",
+   "rowsAt": 1062,
+   "rows": [
+    [
+     "Anna",
+     "22 Mill Lane · back door sticks"
+    ],
+    [
+     "Theo",
+     "14 Fern Road · key under plant pot"
+    ],
+    [
+     "Priya",
+     "9 Harbour St · away until the 14th"
+    ]
+   ],
+   "hi": 1,
+   "hiAt": 1.0,
+   "sfx": [
+    [
+     0.1,
+     "keys",
+     {
+      "dur": 0.8,
+      "gain": 0.7
+     }
+    ]
+   ]
+  },
+  {
+   "pic": "raccoon-sip",
+   "sec": 1.5,
+   "zoom": [
+    1.45,
+    1.5
+   ],
+   "focus": [
+    0.47,
+    0.52
+   ],
+   "sfx": [
+    [
+     0.1,
+     "sip",
+     {
+      "from": 1.75,
+      "to": 3.1,
+      "gain": 1.2
+     }
+    ]
+   ]
+  },
+  {
+   "pic": "raccoon",
+   "talk": "raccoon-talk",
+   "voice": "v_raccoon1",
+   "focus": [
+    0.47,
+    0.5
+   ],
+   "from": 14.37,
+   "to": 15.17,
+   "after": 0.55,
+   "say": "Thanks, Theo.",
+   "zoom": [
+    1.55,
+    1.6
+   ]
+  }
+ ]
+}

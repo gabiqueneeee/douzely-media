@@ -1,0 +1,82 @@
+{
+ "business": "choirbird",
+ "format": "game",
+ "hook": "This game has no buttons.|You have to sing.",
+ "end": "A free game you play|by singing. No buttons.",
+ "small": "",
+ "game": {
+  "shot": "side",
+  "hush": 7.6,
+  "first": 1.6,
+  "every": 0.95,
+  "do": [
+   {
+    "at": 3.2,
+    "shot": "behind"
+   },
+   {
+    "at": 7.75,
+    "shake": 1
+   },
+   {
+    "at": 8.0,
+    "cut": "front"
+   },
+   {
+    "at": 7.9,
+    "turn": 3.05
+   },
+   {
+    "at": 8.65,
+    "shake": 1
+   }
+  ]
+ },
+ "beats": [
+  {
+   "voice": "badsing",
+   "from": 0.7,
+   "to": 7.4,
+   "before": 0.1,
+   "after": 0.1,
+   "gain": 0.8,
+   "notes": [
+    {
+     "at": 0.6,
+     "to": 2.6,
+     "text": "your voice steers it",
+     "y": 520
+    },
+    {
+     "at": 3.3,
+     "to": 5.6,
+     "text": "higher = up",
+     "y": 520
+    }
+   ]
+  },
+  {
+   "sec": 2.9,
+   "sfx": [
+    [
+     0.35,
+     "badsing",
+     {
+      "from": 9.36,
+      "to": 11.0,
+      "gain": 1.1
+     }
+    ]
+   ],
+   "notes": [
+    {
+     "at": 0.45,
+     "to": 2.9,
+     "text": "minute 2: the neighbour",
+     "y": 520,
+     "tilt": 1.5
+    }
+   ]
+  }
+ ]
+}

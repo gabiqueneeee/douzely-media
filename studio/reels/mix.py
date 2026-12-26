@@ -20,10 +20,17 @@ def fx(n,p):
     if n=='tick': t=T(.03); return bp(rg.normal(size=len(t)),1800*k,5200*k)*np.exp(-t*160)*.7
     if n=='boing': t=T(.5); return np.sin(2*np.pi*np.cumsum(190*k*(1+.5*np.exp(-t*7)*np.sin(2*np.pi*14*t)))/sr)*np.exp(-t*7)*.5
     if n=='creak': t=T(.5); return bp(np.sign(np.sin(2*np.pi*np.cumsum(62*k*(1+.5*t))/sr))*.4,500,1900)*np.sin(np.pi*t/.5)*.8
+    if n=='ping': t=T(.42); return (np.sin(2*np.pi*1046*k*t)*np.exp(-t*16)+np.where(t>.07,np.sin(2*np.pi*1568*k*(t-.07))*np.exp(-np.maximum(0,t-.07)*13),0))*.42
+    if n=='sent': return sweep(520*k,1250*k,.13,.7)*np.exp(-T(.13)*20)*.5
+    if n=='buzz': t=T(.5); return np.sign(np.sin(2*np.pi*165*t))*np.where((t<.18)|((t>.27)&(t<.45)),.16,0)
+    if n=='jingle': t=T(1.0); return sum(np.where(t>=a,np.sin(2*np.pi*f*(t-a))*np.exp(-np.maximum(0,t-a)*6),0) for a,f in [(0,784),(.11,988),(.22,1175),(.33,1568)])*.3
+    if n=='keys': t=T(p.get('dur',.9)); y=np.zeros(len(t)); [y.__setitem__(slice(i,i+900),y[i:i+900]+rg.normal(size=len(y[i:i+900]))*np.exp(-np.arange(len(y[i:i+900]))/170)*rg.uniform(.3,.7)) for i in np.cumsum(rg.integers(3000,6500,200)) if i<len(t)-900]; return bp(y,900,6000)
     raise SystemExit('no sound called '+n)
 def main(name):
-    J=json.load(open(f'{here}/{name}/sound.json')); N=int(J['seconds']*sr); O={'voice':np.zeros((N,2)),'music':np.zeros((N,2)),'fx':np.zeros((N,2))}; C={}
-    for at,n,*p in J['items']:
+    J=json.load(open(f'{here}/{name}/sound.json')); render(J['seconds'],J['items'],f'{here}/{name}/sound.flac')
+def render(seconds,items,out):
+    N=int(seconds*sr); O={'voice':np.zeros((N,2)),'music':np.zeros((N,2)),'fx':np.zeros((N,2))}; C={}
+    for at,n,*p in items:
         p=p[0] if p else {}; f=f'{here}/snd/{n}.mp3'
         if os.path.exists(f):
             if n not in C: C[n]=librosa.load(f,sr=sr,mono=False)[0]
@@ -35,5 +42,6 @@ def main(name):
         q=p.get('pan',0); x=x*p.get('gain',1)*[min(1,1-q),min(1,1+q)]; s=int(at*sr); x=x[:max(0,N-s)]; O[bus][s:s+len(x)]+=x
     env=librosa.feature.rms(y=O['voice'].mean(1),frame_length=4096,hop_length=1024)[0]; e=np.interp(np.arange(N),np.arange(len(env))*1024,(env>.012).astype(float)); w=int(.12*sr); e=np.convolve(e,np.ones(w)/w,'same')
     y=O['voice']+O['music']*(1-.62*e)[:,None]+O['fx']*(1-.25*e)[:,None]; g=int(.35*sr); y[-g:]*=np.linspace(1,0,g)[:,None]
-    y=np.tanh(y*1.25); y*=.93/abs(y).max(); sf.write(f'{here}/{name}/sound.flac',y,sr,subtype='PCM_16'); print(name,'ok',J['seconds'],'s, loudness',round(20*np.log10(np.sqrt((y**2).mean())),1))
-for n in sys.argv[1:]: main(n)
+    m=np.sqrt((y**2).mean(1)); loud=m[m>.01]; k=.16/(np.sqrt((loud**2).mean())+1e-6); y=np.tanh(y*min(6,k)); y*=.93/abs(y).max(); sf.write(out,y,sr,subtype='PCM_16')
+if __name__=='__main__':
+    for n in sys.argv[1:]: main(n)
