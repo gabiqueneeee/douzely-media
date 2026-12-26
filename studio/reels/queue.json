@@ -1,0 +1,65 @@
+{
+ "about": "One reel a day at most, in this order. posted: {platform: date}. Each reel goes once to each platform.",
+ "line": [
+  {
+   "reel": "sidewall",
+   "file": "m/reels/sidewall-1.mp4",
+   "business": "MendMyApp",
+   "title": "Very nice front door 🦝",
+   "text": "You built an app with AI. Nine locks on the front door. Nobody checked the side.\n\nSee what a stranger could read in yours: the self-check is free.",
+   "link": "https://mendmyapp.douzely.com",
+   "tags": "#vibecoding #appsecurity #buildinpublic",
+   "posted": {}
+  },
+  {
+   "reel": "forest",
+   "file": "m/reels/forest-1.mp4",
+   "business": "SecondOrder",
+   "title": "Mei lives in the forest now",
+   "text": "She left one cup in her basket. The shop sent a reminder. And another. And another.\n\nTwo good reminders are enough.",
+   "link": "https://secondorder.douzely.com",
+   "tags": "#ecommerce #emailmarketing #onlineshop",
+   "posted": {}
+  },
+  {
+   "reel": "judge",
+   "file": "m/reels/judge-1.mp4",
+   "business": "Choirbird",
+   "title": "This bird judges your singing",
+   "text": "It flies with your voice. It also hears everything.\n\nChoirbird: a free game you play by singing, in the browser.",
+   "link": "https://choirbird.douzely.com",
+   "tags": "#singing #indiegame #browsergame",
+   "posted": {}
+  },
+  {
+   "reel": "minute40",
+   "file": "m/reels/minute40-1.mp4",
+   "business": "BestBits",
+   "title": "Your podcast is 1 hour 52 minutes",
+   "text": "By minute 40, only your mum is listening. The best bit is at 1 hour 12.\n\nWe cut it out so people hear it. Three sample clips are free.",
+   "link": "https://bestbits.douzely.com",
+   "tags": "#podcast #podcasters #podcastclips",
+   "posted": {}
+  },
+  {
+   "reel": "twoweeks",
+   "file": "m/reels/twoweeks-1.mp4",
+   "business": "FiveDaySite",
+   "title": "They said two weeks",
+   "text": "It is now March. Of another year.\n\nYour company’s website in five working days. You pay when it’s live.",
+   "link": "https://fivedaysite.douzely.com",
+   "tags": "#smallbusiness #webdesign #website",
+   "posted": {}
+  },
+  {
+   "reel": "apps",
+   "file": "m/reels/apps-1.mp4",
+   "business": "LighterShop",
+   "title": "The apps you forgot you pay for",
+   "text": "Reviews, pop-ups, more popups, popups again. Your Shopify store is carrying all of them.\n\nWeigh yours first, it is free.",
+   "link": "https://lightershop.douzely.com",
+   "tags": "#shopify #shopifytips #ecommerce",
+   "posted": {}
+  }
+ ]
+}
