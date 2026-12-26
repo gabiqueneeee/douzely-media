@@ -1,6 +1,6 @@
 // Once opened, Choirbird works without a network. It keeps its own files and asks nobody else for anything.
-const KEEP = 'choirbird-my43xvfs';
-const FILES = ['./', 'app-my43xvfs.js', 'app-my43xvfs.css', 'site-my43xvfs.css', 'choir.worker-my43xvfs.js', 'ear.worklet-my43xvfs.js', 'fonts/caprasimo.woff2', 'fonts/hanken.woff2', 'voice/sample-2.mp3', 'voice/bank-1.mp3', 'icon.svg', 'manifest.webmanifest'];
+const KEEP = 'choirbird-my44pnbl';
+const FILES = ['./', 'app-my44pnbl.js', 'app-my44pnbl.css', 'site-my44pnbl.css', 'choir.worker-my44pnbl.js', 'ear.worklet-my44pnbl.js', 'fonts/caprasimo.woff2', 'fonts/hanken.woff2', 'voice/sample-2.mp3', 'voice/bank-1.mp3', 'icon.svg', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(KEEP).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('choirbird-') && k !== KEEP) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('fetch', (e) => {
