@@ -19,7 +19,7 @@ export const ribbon = () => { const r = RIBBONS[S.rib] || RIBBONS[0]; return r.l
 const GOALS = [
   { k: 'song', n: 1, t: 'Fly a whole song' }, { k: 'perfect', n: 20, t: 'Hit 20 perfect notes' }, { k: 'ribbon', n: 1, t: 'Fill all five stripes of your ribbon' },
   { k: 'run', n: 1, t: 'Fly today’s Sky Run' }, { k: 'rings', n: 25, t: 'Fly through 25 rings' }, { k: 'seeds', n: 40, t: 'Catch 40 seeds in Sky Run' },
-  { k: 'warm', n: 1, t: 'Finish a warm-up' }, { k: 'acc', n: 75, t: 'Fly a song 75% in tune', u: '%' }, { k: 'secs', n: 240, t: 'Sing for four minutes', d: 60 },
+  { k: 'warm', n: 1, t: 'Do a training' }, { k: 'acc', n: 75, t: 'Fly a song 75% in tune', u: '%' }, { k: 'secs', n: 240, t: 'Sing for four minutes', d: 60 },
 ];
 export function goals() { let h = 0; for (const c of today()) h = (h * 31 + c.charCodeAt(0)) >>> 0; const g = GOALS, a = h % 3, b = (h >>> 5) % 3, c = (h >>> 9) % 3; const d = day(true); return [g[a], g[3 + b], g[6 + c]].map((x) => ({ ...x, v: Math.min(x.n, Math.floor((d.g || {})[x.k] || 0)), done: ((d.g || {})[x.k] || 0) >= x.n })); }
 // tell the day what happened; big means: keep the highest instead of adding up

@@ -1,0 +1,2 @@
+import {open} from './run.mjs';const p=await open(900,560,'/?test&manual',8152,1.4);
+await p.evaluate(()=>{choirbird.S.range={lo:52,hi:70};choirbird.home();document.getElementById('ui').style.display='none';const c=choirbird,w=c.world;w.pad=0;w.side=0;Object.assign(w.shot,{yaw:0.62,back:16,up:3.4,lift:1.6,sunUp:96});w.setWorld(0);for(let i=0;i<160;i++){w.stripes=5;w.step(0.03,{...(c.drive(0.03)),ribbon:1,level:.6,stripes:5})}});await p.shot('hero');await p.end();

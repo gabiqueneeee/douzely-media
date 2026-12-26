@@ -1,0 +1,3 @@
+// how long a frame takes here, drawn by the processor: only good for comparing two versions
+import {open} from './run.mjs';const p=await open(390,844,'/?test&manual',8160,2);
+console.log(await p.evaluate(async()=>{const c=choirbird,w=c.world,g=w.r.getContext(),px=new Uint8Array(4);c.S.range={lo:52,hi:70};c.home();const go=()=>{w.step(0.016,(c.drive&&c.drive(0.016))||{});w.render();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px)};for(let i=0;i<4;i++)go();const t=performance.now();for(let i=0;i<12;i++)go();return {ms:Math.round((performance.now()-t)/12),ratio:w.r.getPixelRatio()}}));await p.end();

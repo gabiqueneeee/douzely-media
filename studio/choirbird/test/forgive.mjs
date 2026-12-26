@@ -4,7 +4,7 @@ const src=path.resolve('src');fs.copyFileSync('test/flight_old.js',src+'/_old.js
 globalThis.localStorage={getItem:()=>null,setItem(){}};globalThis.performance??={now:()=>0};globalThis.innerWidth=800;globalThis.innerHeight=800;globalThis.matchMedia=()=>({matches:false});globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>({addColorStop(){},data:[]})}),style:{}})};globalThis.window=globalThis;
 const N=await import(pathToFileURL(src+'/flight.js')),O=await import(pathToFileURL(src+'/_old.js'));fs.rmSync(src+'/_old.js');const {SONGS}=await import(pathToFileURL(src+'/songs.js'));const W=(await import(pathToFileURL(src+'/songs.js'))).WARM||[];
 let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-function fly(F,song,{tempo,off,cut,wrong=0,drone=0}){seed=7;const w={z:0,speed:0,flock:[{},{}],base:0,shot:{},yOf:m=>m,setBars(){},bar(){},bloom(){},burst(){}};let now=0,cur={on:false,m:0,rms:.1};
+function fly(F,song,{tempo,off,cut,wrong=0,drone=0}){seed=7;const w={z:0,speed:0,flock:[{},{}],base:0,shot:{},yOf:m=>m,setBars(){},bar(){},bloom(){},burst(){},wave(){},spin(){}};let now=0,cur={on:false,m:0,rms:.1};
  const s={get mark(){return Math.round(now*48000)},ctx:{sampleRate:48000},sing:async()=>({}),play(){},record(){},take:()=>new Float32Array(10),stop(){},tap(){}};
  const f=new F.Flight({world:w,sound:s,ui:{turn(){},hint(){},progress(){},score(){},pop(){}},S:{range:{lo:50,hi:74}},voice:()=>cur,size:8,finger:true},song,{});f.prepare=()=>{f.ready=Promise.resolve();f.parts=[]};let res;f.start().then(r=>res=r);f.finish=r=>res=r;f.z0=0;f.state='fly';f.guides=new Proxy({},{get:()=>Promise.resolve({})});
  const dt=1/60;let line=null,t0=0,stall=0,sing=0,wantT=0,behind=0,maxB=0;

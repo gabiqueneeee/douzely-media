@@ -26,6 +26,11 @@ This repository is public. Never put client names, email addresses, keys or pers
     node build.mjs        # the website, in dist/   -> copy into sites/choirbird/
     node build.mjs art    # the claude.ai artifact, in dist-art/
     node test/forgive.mjs # a pretend singer tests the note rules
+    node test/first.mjs   # a pretend singer plays a whole first visit
+    node test/replay.mjs  # the replay, on a pretend iPhone with the faults real ones show
+    node test/rest2.mjs   # every other room
+
+Add `?speed` to the address (or tap the name four times) to see how fast a device draws.
 
 ## Draw a film
 

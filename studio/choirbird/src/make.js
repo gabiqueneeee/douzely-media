@@ -31,7 +31,7 @@ export class Maker {
   say(t) { if (this.msg) this.msg.textContent = t; }
   birds() { this.app.flock(4 + this.layers.length); }
   async start() {
-    const { sound: s, app } = { sound: this.app.sound, app: this.app }; if (this.busy) return; this.busy = true; await s.wake(); if (app.voiceKey === 'demo') await app.demoVoice(); this.say('Your flock is warming up…');
+    const { sound: s, app } = { sound: this.app.sound, app: this.app }; if (this.busy) return; this.busy = true; await s.wake(); await s.choir(); this.say('Your flock is warming up…');
     if (!this.bed) this.bed = await this.makeBed(); this.busy = false; this.on = true; this.t0 = s.ctx.currentTime + 0.15; for (const x of this.bed) x.h = s.play(x, this.t0, { loop: true, gain: 0.42 }); for (const l of this.layers) this.sound(l); this.panel(this.b); this.say('');
   }
   // wrap the end of the sound round to the start, so the loop has no gap
@@ -39,7 +39,7 @@ export class Maker {
   async makeBed() {
     const p = parseSong({ tune: 'E4:4 G4:4 E4:4 C4:4', chords: this.mood.chords }), k = this.key(), v = voicing(p), sp = this.spb, out = []; this.p = p;
     for (const [part, name, f, pan, g] of [['bass', 'bass', 0.86, 0, 1], ['tenor', 'tenor', 0.95, 0.5, 0.75], ['alto', 'alto', 1, -0.5, 0.75]]) for (const u of [0, 1]) { if (u && part === 'bass') continue;
-      const notes = v.map((c) => ({ t: c.b * sp, d: c.l * sp * 0.98, m: c[part] + k, v: 0.85 })); const r = await this.app.sound.sing(this.app.voiceKey, { part, notes, voice: { formant: f + u * 0.05, detune: u ? 0.07 : -0.02, seed: 5 + out.length * 6, late: 0.01 + u * 0.02, attack: 0.16, release: 0.4 } }, this.len + 0.6); out.push({ pcm: this.wrap(r.pcm), pan: pan * (u ? 1.5 : 0.8), gain: g * (u ? 0.6 : 1) }); }
+      const notes = v.map((c) => ({ t: c.b * sp, d: c.l * sp * 0.98, m: c[part] + k, v: 0.85 })); const r = await this.app.sound.sing(this.app.voiceKey, { part, notes, voice: { vowel: part === 'bass' ? 'aah' : 'ooh', formant: f + u * 0.05, detune: u ? 0.07 : -0.02, seed: 5 + out.length * 6, late: 0.01 + u * 0.02, attack: 0.16, release: 0.4 } }, this.len + 0.6); out.push({ pcm: this.wrap(r.pcm), pan: pan * (u ? 1.5 : 0.8), gain: g * (u ? 0.6 : 1) }); }
     return out;
   }
   sound(l) { const s = this.app.sound, c = s.ctx.currentTime, into = this.t0 > c ? 0 : (c + 0.06 - this.t0) % this.len; const at = this.t0 > c ? this.t0 : c + 0.06; l.h = s.play(l, at, { loop: true, offset: into, gain: 0.8 }); if (l.harm) l.harm.h = s.play(l.harm, at, { loop: true, offset: into, gain: 0.5 }); }

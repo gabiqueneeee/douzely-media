@@ -20,12 +20,12 @@ export class Flight {
   constructor(app, song, { straight = false } = {}) {
     this.app = app; this.p = parseSong(song); this.song = song; this.straight = straight;
     this.shift = fit(this.p, app.S.range); this.spb = 60 / (song.bpm * (song.ease ?? 0.84));
-    this.Zb = 6.4 * this.spb; this.state = 'ready'; this.err = []; this.wob = []; this.agi = []; this.sheet = { trace: [], notes: [] }; this.takes = []; this.cut = 0; this.vibs = []; this.loud = []; this.done2 = []; this.breath = 0; this.held = 0; this.off = 9; this.clock = 0; this.streak = 0; this.stripes = 1; this.pts = 0; this.tally = [0, 0, 0]; this.full = 0; this.rate = 0; this.ni = 0; this.stuck = 0; this.lead = null; this.ahead = 0; this.leftAt = 0; this.lastHit = -9; this.firm = song.kind === 'Breath';
+    this.Zb = 6.4 * this.spb; this.state = 'ready'; this.err = []; this.wob = []; this.agi = []; this.sheet = { trace: [], notes: [], src: {} }; this.takes = []; this.cut = 0; this.vibs = []; this.loud = []; this.done2 = []; this.breath = 0; this.held = 0; this.off = 9; this.clock = 0; this.streak = 0; this.stripes = 1; this.pts = 0; this.tally = [0, 0, 0]; this.full = 0; this.rate = 0; this.ni = 0; this.stuck = 0; this.lead = null; this.ahead = 0; this.leftAt = 0; this.lastHit = -9; this.firm = song.kind === 'Breath';
     // lay the tune out along the way: hear a line, then sing it
     this.lines = []; const bars = []; let at = 3.2 / this.spb; const seen = {};
     this.p.phrases.forEach((ph, i) => {
       const b0 = ph[0].b, end = ph[ph.length - 1], len = end.b + end.l - b0, sig = ph.map((n) => n.m + ':' + n.l).join(' ');
-      const put = (kind) => { const o = { kind, i, at, len, notes: ph.map((n) => ({ m: n.m + this.shift, raw: n.m, b: at + n.b - b0, l: n.l })) }; o.notes.forEach((n) => { n.bar = bars.length; bars.push({ b: n.b, l: n.l, m: n.m, c: colourOf(this.p, n.raw), hide: false }); }); this.lines.push(o); at += len; };
+      const put = (kind) => { const o = { kind, i, at, len, notes: ph.map((n) => ({ m: n.m + this.shift, raw: n.m, k: this.p.mel.indexOf(n), b: at + n.b - b0, l: n.l })) }; o.notes.forEach((n) => { n.bar = bars.length; bars.push({ b: n.b, l: n.l, m: n.m, c: colourOf(this.p, n.raw), hide: false }); }); this.lines.push(o); at += len; };
       if (!straight && !seen[sig]) { put('hear'); at += 0.75 / this.spb; }
       seen[sig] = 1; put('sing'); at += 1.05 / this.spb;
     });
@@ -34,9 +34,9 @@ export class Flight {
   async start() {
     const { world: w, sound: s } = this.app; w.base = (this.p.low + this.p.high) / 2 + this.shift; w.show = 0;
     this.z0 = w.z; this.off = 0; this.page(0);
-    // the guide is your own voice whenever we have it
+    // the line you repeat is sung by the recorded choir, a few voices only
     this.guides = {}; const key = this.app.voiceKey;
-    for (const l of this.lines) if (l.kind === 'hear') { const b0 = l.notes[0].b; this.guides[l.i] = s.sing(key, { part: 'guide', gain: 0.95, pan: 0, notes: l.notes.map((n) => ({ t: 0.1 + (n.b - b0) * this.spb, d: n.l * this.spb * 0.96, m: n.m, v: 1 })), voice: { seed: 3, vib: 0.1 } }, 0.1 + l.len * this.spb + 0.5); }
+    for (const l of this.lines) if (l.kind === 'hear') { const b0 = l.notes[0].b; this.guides[l.i] = s.sing(key, { part: 'guide', gain: 0.95, pan: 0, notes: l.notes.map((n) => ({ t: 0.1 + (n.b - b0) * this.spb, d: n.l * this.spb * 0.96, m: n.m, v: 1 })), voice: { seed: 3, vowel: 'aah', groups: 2 } }, 0.1 + l.len * this.spb + 0.5); }
     // while you fly, the inner voices are already being prepared
     this.prepare();
     s.record(); this.state = 'fly';
@@ -49,7 +49,7 @@ export class Flight {
   setBar(i, f, g) { this.bars[i].fill = f; this.app.world.bar(i - this.p0, f, g); }
   prepare() {
     const sc = (this.sc = score(this.p, { shift: this.shift, size: this.app.size, bpm: this.song.bpm })); this.parts = [];
-    this.ready = (async () => { await Promise.all(Object.values(this.guides)); for (const pt of sc.parts.filter((x) => x.part !== 'melody')) { this.parts.push(await this.app.sound.sing(this.app.voiceKey, pt, sc.total)); } })();
+    this.ready = (async () => { await Promise.all(Object.values(this.guides)); for (const pt of sc.parts.filter((x) => x.part !== 'melody')) { this.parts.push(await this.app.sound.sing('choir', pt, sc.total)); } })();
   }
   tick(dt) {
     if (this.state !== 'fly') return null;
@@ -108,12 +108,16 @@ export class Flight {
   }
   // how close was that note? 2 perfect, 1 good, 0 through. In-tune notes in a row add stripes to the ribbon.
   pass(n) {
-    if (n.ok) return; n.ok = 1; const { world: w, ui } = this.app; const e = (n.e || []).slice().sort((a, b) => a - b), mid = e.length ? e[e.length >> 1] : 9; const k = n.help ? 0 : mid < 0.3 ? 2 : mid < 0.7 ? 1 : 0; this.tally[k]++;
+    if (n.ok) return; n.ok = 1; const { world: w, ui } = this.app; const e = (n.e || []).slice().sort((a, b) => a - b), mid = e.length ? e[e.length >> 1] : 9; const k = n.help ? 0 : mid < 0.3 ? 2 : mid < 0.7 ? 1 : 0; this.tally[k]++; n.k2 = k;
     { const i = this.cur ? this.cur.notes.indexOf(n) : -1, b = i > 0 && this.cur.notes[i - 1]; if (b && n.got !== undefined && b.ok && Math.abs(b.m - n.m) >= 1 && Math.abs(b.b + b.l - n.b) < 0.05) this.agi.push(n.got); if (n.l * this.spb > 1 && n.s?.length > 40) { const v = n.s.slice(18), a = v.reduce((x, y) => x + y, 0) / v.length; this.wob.push(Math.sqrt(v.reduce((x, y) => x + (y - a) ** 2, 0) / v.length)); } }
     const was = this.stripes; this.streak = k ? this.streak + (k === 2 ? 1.5 : 1) : Math.max(0, this.streak - 3); this.stripes = Math.min(5, 1 + Math.floor(this.streak / 3)); const got = [1, 2, 3][k] * this.stripes; this.pts += got;
-    { const v = (n.s || []).slice(7), p = this.pos || 0, held = (n.s || []).length / 60; if (v.length > 6 && !n.help && !n.quick) { const a = v.slice().sort((x, y) => x - y)[v.length >> 1], ab = v.reduce((x, y) => x + Math.abs(y), 0) / v.length; const i = this.cur ? this.cur.notes.indexOf(n) : -1, b = i > 0 && this.cur.notes[i - 1]; this.done2.push({ m: Math.round(this.raw ?? n.m), sec: held, off: a, abs: ab, jump: b && b.ok ? n.m - b.m : null, got: n.got, dev: v.filter((_, j) => j % 3 === 0).map((x) => Math.round(x * 100)) }); if (held > 0.9) { const vb = vibrato(n.s.slice(14), 60); if (vb) this.vibs.push(vb); } } if (!n.quick) this.sheet.notes.push([+(this.noteAt ?? Math.max(0, p - held)).toFixed(3), +p.toFixed(3), Math.round(this.raw ?? n.m)]); this.noteAt = p; }
+    { const v = (n.s || []).slice(7), p = this.pos || 0, held = (n.s || []).length / 60; if (v.length > 6 && !n.help && !n.quick) { const a = v.slice().sort((x, y) => x - y)[v.length >> 1], ab = v.reduce((x, y) => x + Math.abs(y), 0) / v.length; const i = this.cur ? this.cur.notes.indexOf(n) : -1, b = i > 0 && this.cur.notes[i - 1]; this.done2.push({ m: Math.round(this.raw ?? n.m), sec: held, off: a, abs: ab, jump: b && b.ok ? n.m - b.m : null, got: n.got, dev: v.filter((_, j) => j % 3 === 0).map((x) => Math.round(x * 100)) }); if (held > 0.9) { const vb = vibrato(n.s.slice(14), 60); if (vb) this.vibs.push(vb); } } if (!n.quick && !n.help && held > 0.12) this.sheet.src[n.k] = [+(this.noteAt ?? Math.max(0, p - held)).toFixed(3), +p.toFixed(3), this.raw ?? n.m]; if (!n.quick) this.sheet.notes.push([+(this.noteAt ?? Math.max(0, p - held)).toFixed(3), +p.toFixed(3), Math.round(this.raw ?? n.m)]); this.noteAt = p; }
     this.setBar(n.bar, 1, 0); this.done++; const hex = pitchHex(this.bars[n.bar].c); w.burst(k === 2 ? 12 : 5, w.yOf(n.m), hex); ui.progress(this.done / this.total); ui.score(this.pts, got);
-    if (this.stripes > was && this.stripes === 5) { this.full++; ui.pop('Full ribbon!', 1); for (let i = 0; i < 5; i++) w.burst(8, undefined); w.bloom(70, 20); } else if (this.stripes > was) ui.pop(`${this.stripes} stripes`); else if (k === 2) ui.pop('Perfect');
+    if (this.stripes > was && this.stripes === 5) { this.full++; ui.pop('Full ribbon!', 1); for (let i = 0; i < 5; i++) w.burst(8, undefined); w.bloom(70, 20); } else if (this.stripes > was) ui.pop(`${this.stripes} stripes`); else if (k === 2) ui.pop(this.streak >= 12 ? `Perfect ×${Math.floor(this.streak / 1.5)}` : 'Perfect');
+    if (k) w.wave(w.yOf(n.m), this.bars[n.bar].c, k === 2 ? 1 : 0.6); if (k === 2) try { navigator.vibrate?.(8); } catch {}
+    if (this.stripes === 5 && was < 5) { w.spin(0); for (let i = 1; i < 5; i++) setTimeout(() => w.spin(i), i * 130); } ui.fever?.(this.stripes === 5);
+    // the end of a line: a clean one gets its own moment
+    { const l = this.cur; if (l && l.kind === 'sing' && n === l.notes[l.notes.length - 1]) { const g = l.notes.map((q) => q.k2 ?? 0), all = g.every((x) => x > 0), top = g.every((x) => x === 2); if (all && l.notes.length > 2) { this.pts += top ? 20 : 8; ui.score(this.pts); setTimeout(() => { if (this.state !== 'fly') return; ui.pop(top ? 'Flawless line!' : 'Clean line', top); w.spin(0); w.bloom(top ? 60 : 26, 10); for (let i = 0; i < (top ? 4 : 2); i++) w.burst(9); }, 180); } } }
     if (this.app.finger) this.app.sound.tap(n.m + 12, k === 2 ? 0.09 : 0.05);
   }
   again(l) { const g = this.guides[l.i]; if (g) g.then((q) => this.app.sound.play(q, undefined, { gain: 0.8 })); }
@@ -121,12 +125,12 @@ export class Flight {
   stop() { this.state = 'off'; this.app.sound.take(); this.app.sound.stop(0.2); this.finish && this.finish(null); }
 }
 
-// The concert: every bird is one voice, and every voice is yours.
+// The concert: the red bird is you, the others are the choir.
 export class Concert {
   constructor(app, { parts, sc, p, shift, quick }) { Object.assign(this, { app, parts, sc, p, shift, quick }); }
   begin(at) {
     const { world: w, sound: s } = this.app; this.t0 = at ?? s.ctx.currentTime + 0.35; w.show = 1; w.setBars([]);
-    this.hs = this.parts.map((q) => s.play(q, this.t0, { gain: 0.42 }));
+    const own = this.parts.some((q) => q.own); this.hs = this.parts.map((q) => s.play(q, this.t0, { gain: q.own ? 0.62 : own ? 0.36 : 0.44, wet: q.own ? 0.55 : 1 }));
     this.on = true; this.cam = 0; return new Promise((r) => (this.finish = r));
   }
   tick(dt) {

@@ -62,11 +62,15 @@ export class Sound {
   job(o, tr = []) { const id = ++this.k; return new Promise((a, b) => { this.jobs[id] = [a, b]; this.w.postMessage({ id, ...o }, tr); }); }
   learn(key, pcm, sr = this.ctx.sampleRate) { return this.job({ op: 'voice', key, pcm, sr }); }
   join(key, a, b) { return this.job({ op: 'join', key, a, b }); }
-  async sing(key, part, total) { const r = await this.job({ op: 'sing', key, notes: part.notes, voice: part.voice, total }); return { ...part, pcm: r.pcm }; }
+  // the recorded choir, fetched once
+  choir() { return (this.bank ||= (async () => { const b = await (await fetch(this.base + 'voice/bank-1.mp3')).arrayBuffer(); const a = await new Promise((r, j) => this.ctx.decodeAudioData(b, r, j)); const x = a.getChannelData(0).slice(); await this.job({ op: 'bank', key: 'choir', pcm: x, sr: a.sampleRate }, [x.buffer]); })().catch((e) => { this.bank = null; throw e; })); }
+  // the player's own recording, moved into the song's time
+  async lead(key, part, src, total) { const r = await this.job({ op: 'sing', key, notes: part.notes, src, voice: {}, total }); return { ...part, own: 1, pcm: r.pcm }; }
+  async sing(key, part, total) { if (key === 'choir') await this.choir(); const r = await this.job({ op: 'sing', key, notes: part.notes, voice: part.voice, total }); return { ...part, pcm: r.pcm }; }
   buffer(pcm, sr = this.ctx.sampleRate) { const b = this.ctx.createBuffer(1, Math.max(1, pcm.length), sr); b.copyToChannel(pcm, 0); return b; }
   play(part, at = this.ctx.currentTime + 0.05, { gain = 1, wet = 1, offset = 0, dur, loop = false, sr } = {}) {
     const c = this.ctx, s = c.createBufferSource(); s.buffer = part.buf || (part.buf = this.buffer(part.pcm, sr)); s.loop = loop; const g = c.createGain(); g.gain.value = (part.gain ?? 1) * gain; const p = c.createStereoPanner ? c.createStereoPanner() : c.createGain(); if (p.pan) p.pan.value = part.pan || 0;
-    s.connect(g); g.connect(p); p.connect(this.dry); dur ? s.start(at, offset, dur) : s.start(at, offset); const h = { s, g, at }; this.playing.push(h); s.onended = () => { this.playing = this.playing.filter((x) => x !== h); }; return h;
+    s.connect(g); g.connect(p); if (wet === 1) p.connect(this.dry); else { p.connect(this.out); const w = c.createGain(); w.gain.value = wet; p.connect(w); w.connect(this.wet); }  dur ? s.start(at, offset, dur) : s.start(at, offset); const h = { s, g, at }; this.playing.push(h); s.onended = () => { this.playing = this.playing.filter((x) => x !== h); }; return h;
   }
   stop(t = 0.4) { const n = this.ctx?.currentTime || 0; this.playing.forEach((h) => { try { h.g.gain.cancelScheduledValues(n); h.g.gain.setValueAtTime(h.g.gain.value, n); h.g.gain.linearRampToValueAtTime(0, n + t); h.s.stop(n + t + 0.05); } catch {} }); this.playing = []; }
   // a soft wooden tap and a small bell, made on the spot

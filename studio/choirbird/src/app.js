@@ -15,6 +15,7 @@ import { MAP } from './map.js';
 import { BIRDS, RIBBONS } from './flock.js';
 import { SkyRun } from './run.js';
 import { SKILLS, skill, learnt } from './skills.js';
+import { Train, FIVE, five, lev, best, part, first as began, todays, trainedToday, checked, wheel, spark, moved } from './train.js';
 import { at, levelOf, rank, suns, allSuns, isOpen, has, lead, company, ribbon, goals, note, look, near } from './progress.js';
 
 const q = new URLSearchParams(location.search);
@@ -31,25 +32,31 @@ export const plain = (m) => name(m).replace('♯', ' sharp ').replace('♭', ' f
 const small = Math.min(innerWidth, innerHeight) < 700;
 
 const app = (window.choirbird = {
-  S, size: 8, voiceKey: 'demo', drive: null, finger: null,
-  world: new World(document.getElementById('sky'), { pixel: small ? 2 : 1.75 }), sound: new Sound('./'),
+  S, size: 8, voiceKey: 'choir', drive: null, finger: null,
+  world: new World(document.getElementById('sky'), { pixel: small ? 1.6 : 1.75 }), sound: new Sound('./'),
   voice() { if (this.finger) return this.finger; const n = this.sound.now; return { on: n.on, m: n.m, rms: n.rms || 0 }; },
 });
 const { world: w, sound: s } = app;
 
 // ---------- the loop ----------
-let last = performance.now(), slow = 0, idle = null;
+let last = performance.now();
+// add ?speed to the address, or tap the name four times, to see how fast this device draws
+let meter = null;
+function speed() {
+  if (meter) { meter = null; document.getElementById('meter')?.remove(); return; } const e = document.createElement('div'); e.id = 'meter'; document.body.append(e); let a = [], n = 0;
+  meter = (ms) => { a.push(ms); if (a.length > 180) a.shift(); if (++n % 20) return; const s = a.slice().sort((x, y) => x - y), m = a.reduce((x, y) => x + y, 0) / a.length; e.textContent = `${Math.round(1000 / m)} pictures a second. Slowest ${Math.round(s[Math.floor(s.length * 0.98)])} ms. Detail ${w.r.getPixelRatio().toFixed(2)}`; };
+}
+{ let k = 0, at = 0; addEventListener('click', (e) => { if (!e.target.closest?.('.mark')) return; k = performance.now() - at < 700 ? k + 1 : 1; at = performance.now(); if (k === 4) { speed(); k = 0; } }); }
 function frame(t) {
-  const dt = Math.min(0.05, (t - last) / 1000); last = t;
+  const raw = t - last, dt = Math.min(0.05, raw / 1000); last = t;
   if (!document.hidden && !(scrollY > innerHeight * 1.05 && document.documentElement.classList.contains('out'))) {
     const o = (app.drive && app.drive(dt)) || {}; w.step(dt, o); w.render(); app.onframe && app.onframe();
-    // if this phone struggles, draw fewer dots rather than fewer pictures
-    if (dt > 0.028) slow++; else slow = Math.max(0, slow - 0.5);
-    if (slow > 50 && w.r.getPixelRatio() > 1) { w.resize(innerWidth, innerHeight, Math.max(1, w.r.getPixelRatio() - 0.35)); slow = 0; }
+    if (!app.filming) w.pace(raw);
+    if (meter) meter(raw);
   }
   if (!app.manual) requestAnimationFrame(frame);
 }
-addEventListener('resize', () => w.resize());
+addEventListener('resize', () => w.resize(innerWidth, innerHeight, app.filming ? undefined : w.r.getPixelRatio()));
 app.frame = frame;
 
 // a bird flying by itself through a tune, for the first picture and the menus
@@ -67,7 +74,7 @@ app.flock = flock;
 // ---------- small pieces of screen ----------
 const HOMESHOT = { yaw: 0.66, back: 14.5, up: 3.7, ahead: 5.4, fov: 46, lift: 2.3, sunUp: 96, sun: -0.52, ease: 2.2 };
 const port = () => innerHeight > innerWidth * 1.05;
-const clear = () => { root.replaceChildren(); root.className = ''; w.side = 0; w.pad = port() ? 0.26 : 0.1; w.tail = 1; Object.assign(w.shot, HOMESHOT); w.stripes = 5; w.rays = 0; w.show = 0; w.noRun(); };
+const clear = () => { root.replaceChildren(); root.className = ''; app.ui && (app.ui.hot = false); w.side = 0; w.pad = port() ? 0.26 : 0.1; w.tail = 1; Object.assign(w.shot, HOMESHOT); w.stripes = 5; w.rays = 0; w.show = 0; w.noRun(); };
 const cover0 = () => { w.pad = port() ? 0.62 : 0; w.side = port() ? 0 : 480; w.show = 1; Object.assign(w.shot, port() ? { back: 21, lift: 0.9, up: 4.4, yaw: 0.9 } : { back: 19, up: 4.4, lift: 2.4, ahead: 2 }); };
 app.clear = clear;
 // on a phone, lift the picture clear of the words and give the wings room
@@ -84,9 +91,11 @@ const click = (e, sel, f) => { const b = sel ? e.querySelector(sel) : e; b && b.
 app.ui = {
   turn(kind) { const t = root.querySelector('.turn'); if (!t) return; const h = root.querySelector('.hint'); if (kind === 'hear') { t.textContent = 'Listen'; h.textContent = ''; } else { t.textContent = 'You sing'; h.textContent = app.finger ? 'Hold and slide your finger to steer' : 'Any sound works: hum, “la” or “aah”'; } this.h = null; },
   hint(k, e) { if (k === this.h) return; this.h = k; const h = root.querySelector('.hint'); if (!h) return; h.textContent = k === 9 ? '' : k === 0 ? 'That’s it' : k === 2 ? (app.finger ? 'Hold your finger down to sing' : 'Sing to move on') : k > 0 ? (e > 2.5 ? 'Higher ↑' : 'A little higher ↑') : e > 2.5 ? 'Lower ↓' : 'A little lower ↓'; },
-  score(n) { const e = root.querySelector('.pts b'); if (e) e.textContent = n; },
+  score(n) { const e = root.querySelector('.pts b'); if (!e || e.textContent === '' + n) return; e.textContent = n; const p = e.parentNode; p.classList.remove('hop'); void p.offsetWidth; p.classList.add('hop'); },
   // a word that rises from the bird
-  pop(t, big) { if (!big) root.querySelectorAll('.pop:not(.big)').forEach((e) => e.remove()); const [x, y] = w.at(w.bx, w.y + 1.2, w.z - 1); const e = show(`<div class="pop${big ? ' big' : ''}" aria-hidden="true">${t}</div>`); const m = big ? Math.min(210, innerWidth * 0.44) : 80; e.style.left = Math.max(m, Math.min(innerWidth - m, x)) + 'px'; e.style.top = Math.max(big ? 170 : 120, y - 30) + 'px'; setTimeout(() => e.remove(), big ? 1500 : 900); },
+  pop(t, big) { root.querySelectorAll('.pop:not(.big)').forEach((e) => e.remove()); const [x, y] = w.at(w.bx, w.y + 1.2, w.z - 1); const e = show(`<div class="pop${big ? ' big' : ''}" aria-hidden="true">${t}</div>`); const m = big ? Math.min(210, innerWidth * 0.44) : 80; e.style.left = Math.max(m, Math.min(innerWidth - m, x)) + 'px'; e.style.top = Math.max(big ? 170 : 120, y - 30) + 'px'; setTimeout(() => e.remove(), big ? 1500 : 900); },
+  // all five stripes: the whole screen glows until you slip
+  fever(on) { if (!!on === !!this.hot) return; this.hot = on; root.classList.toggle('fever', !!on); },
   lives(n) { root.querySelectorAll('.lives i').forEach((e, i) => e.classList.toggle('off', i >= n)); },
   meters(d, p) { const e = root.querySelector('.far'); if (e) e.textContent = Math.round(d) + ' m'; const q = root.querySelector('.pts b'); if (q && q.textContent !== '' + p) q.textContent = p; },
   progress(u) { const b = root.querySelector('.bar i'); if (b) b.style.width = u * 100 + '%'; },
@@ -111,8 +120,8 @@ const until = (f, max = 1e9) => new Promise((r) => { const t0 = performance.now(
 
 async function first(noMic) {
   enter();
-  await s.wake(); const dv = demoVoice().catch(() => {});
-  if (noMic) { finger(); await dv; S.range = S.range || { lo: 61, hi: 80 }; app.voiceKey = 'demo'; return fly(byId.twinkle, { first: true }); }
+  await s.wake(); const dv = s.choir().catch(() => {});
+  if (noMic) { finger(); await dv; S.range = S.range || { lo: 61, hi: 80 }; return fly(byId.twinkle, { first: true }); }
   if (!(await micOn())) return;
   clear(); mark(); flock(1); w.setBars([]); w.base = 57; let lo = 200, hi = 0, best = null;
   const e = show('<div class="low"><div class="note"></div><h2 class="enter">Hum any note</h2><p class="hint"></p></div>'); const N = e.querySelector('.note'), H = e.querySelector('h2'), P = e.querySelector('.hint');
@@ -132,48 +141,73 @@ async function first(noMic) {
   if (hi - lo < 5) { const c = centre || 57; lo = Math.min(lo, c - 5); hi = Math.max(hi, c + 7); } if (hi - lo > 40) lo = hi - 40;
   S.range = { lo: Math.round(lo), hi: Math.round(hi), first: S.range?.first || { lo: Math.round(lo), hi: Math.round(hi), at: today() } }; save();
   const r = await s.learn('me', pcm); const good = r.segs.reduce((a, b) => a + b.len, 0) > 0.7;
-  if (good) { app.voiceKey = 'me'; putVoice('me', pcm, s.ctx.sampleRate); } else { await dv; app.voiceKey = 'demo'; }
-  put('Shh. Listen.', good ? 'That was one of you.' : ''); N.remove(); step = 4;
+  if (good) putVoice('me', pcm, s.ctx.sampleRate); await dv;
+  put('Shh. Listen.', ''); N.remove(); step = 4;
   await s.pause(); await hello(put, good); e.remove(); card();
 }
 // eight birds arrive one after another, each singing with the voice we just learned
 async function hello(put, mine) {
   const p = parseSong(WELCOME), shift = fit(p, S.range), sc = score(p, { shift, size: 8 }); w.base = (p.low + p.high) / 2 + shift; w.setWorld(worldFor('hello')); const parts = []; flock(1);
   const jobs = sc.parts.map((x) => s.sing(app.voiceKey, x, sc.total)); for (const j of jobs) { parts.push(await j); }
-  put('This is a flock of you', ''); flock(8, 1); const c = new Concert(app, { parts, sc, p, shift }); app.drive = (dt) => c.tick(dt); await c.begin();
-  if (mine) { put('Eight birds, one voice', 'You can teach them a whole song.'); await wait(1800); }
+  put('This is your choir', 'It sings behind you.'); flock(8, 1); const c = new Concert(app, { parts, sc, p, shift }); app.drive = (dt) => c.tick(dt); await c.begin();
+  if (mine) { put('They need a lead singer', 'That’s you.'); await wait(1800); }
 }
 const kind = (r) => { const c = r.lo + (r.hi - r.lo) * 0.42; return c < 52 ? ['a low voice', 'Choirs would sit you with the basses or baritones.'] : c < 57.5 ? ['a middle voice', 'Choirs would sit you with the tenors or low altos.'] : c < 63 ? ['a warm, higher voice', 'Choirs would sit you with the altos.'] : ['a high voice', 'Choirs would sit you with the sopranos.']; };
 function keys(r) { const a = 36, b = 88; let h = ''; for (let m = a; m <= b; m++) { const k = [1, 3, 6, 8, 10].includes(m % 12), inn = m >= r.lo && m <= r.hi; h += `<i class="${k ? 'b ' : ''}${inn ? 'in' : ''}" style="--k:${pitchHex((m - r.lo) / Math.max(1, r.hi - r.lo))}"></i>`; } return `<div class="keys" role="img" aria-label="Your range on a piano, from ${plain(r.lo)} to ${plain(r.hi)}">${h}</div>`; }
 function card() {
   clear(); mark(); cover0(); flock(8); wander(); const r = S.range, k = kind(r), oct = ((r.hi - r.lo) / 12).toFixed(1);
-  const e = show(`<section class="panel enter"><div class="scroll"><h2>You have ${k[0]}</h2>${keys(r)}<div class="ends"><span>${name(r.lo)}</span><span>${oct} octaves today</span><span>${name(r.hi)}</span></div><p style="margin-top:16px">${k[1]} It’s a first guess, and it will get better as you sing. From now on every song is moved to fit your voice.</p><div class="row"><button class="go" style="background:var(--ink);color:var(--paper)">Fly my first song</button></div></div></section>`);
-  click(e, '.go', () => fly(byId.twinkle, { first: true }));
+  const e = show(`<section class="panel enter"><div class="scroll"><h2>You have ${k[0]}</h2>${keys(r)}<div class="ends"><span>${name(r.lo)}</span><span>${oct} octaves today</span><span>${name(r.hi)}</span></div><p style="margin-top:16px">${k[1]} It’s a first guess, and it will get better as you sing. Now five short games, about two minutes, to see what your voice can do today.</p><div class="row"><button class="go" style="background:var(--ink);color:var(--paper)">Start the five games</button></div><div class="row" style="margin-top:4px"><button class="soft sk">Skip to a song</button></div></div></section>`);
+  click(e, '.go', () => train(FIVE.map((q) => q.k), { first: true })); click(e, '.sk', () => fly(byId.twinkle, { first: true }));
 }
 
 // ---------- steer with a finger, for people without a microphone ----------
 function finger() { app.finger = { on: false, m: 60, rms: 0.09 }; const set = (y) => { app.finger.m = w.base + (innerHeight * 0.52 - y) / (innerHeight * 0.034); }; const c = document.getElementById('sky'); c.onpointerdown = (e) => { set(e.clientY); app.finger.on = true; c.setPointerCapture(e.pointerId); }; c.onpointermove = (e) => app.finger.on && set(e.clientY); c.onpointerup = c.onpointercancel = () => (app.finger.on = false); }
 
-// ---------- a flight ----------
+// ---------- training: five short games, then what changed ----------
 let cur = null;
+async function train(ks = todays(), o = {}) {
+  if (cur) return; await s.wake(); if (!app.finger && !s.live && !(await micOn())) return; s.choir().catch(() => {});
+  clear(); aim(); if (!port()) w.side = 420; const f = (cur = new Train(app, ks)); app.trainer = f; s.sung = 0;
+  show(`<div class="top"><div class="lab"><div class="dots" aria-hidden="true">${ks.map(() => '<i></i>').join('')}</div><div class="bar" aria-hidden="true"><i></i></div></div><button class="x" aria-label="Leave the training">${X}</button></div>`); show('<div class="count" aria-hidden="true"></div>'); show('<div class="low"><div class="turn"></div><div class="hint"></div></div>'); click(root, '.x', () => f.stop());
+  const was = S.pts, out = await f.go(); w.noRun(); w.setBars([]); cur = null; if (!out) { s.stop(); return home(); }
+  const secs = s.sung, d = day(); d.s += secs; S.sung += secs; const ups = out.reduce((a, q) => a + (q.up || 0), 0), win = earn([['secs', secs]], () => { S.pts += app.finger ? 5 : out.filter((q) => q.v !== undefined).length * 12 + ups * 25; }); win.got = S.pts - was; win.was = was;
+  for (const b of win.found) await meet(b); gains(out, win, o);
+}
+app.trainGo = train;
+function gains(out, win, o = {}) {
+  clear(); mark(); cover0(); flock(6); wander(); const got = out.filter((q) => q.v !== undefined), now = Object.fromEntries(got.map((q) => [q.q.k, q.v])), firstEver = got.length && got.every((q) => q.was === undefined), better = got.filter((q) => moved(q.q, q.v, q.was)).length;
+  const e = show(`<section class="panel enter gains"><div class="scroll"><h2>${app.finger ? 'Nice flying' : firstEver ? 'This is your voice today' : better ? `${better} of ${got.length} better than last time` : 'About the same as last time'}</h2><p style="margin-top:8px">${app.finger ? 'With a microphone, this page shows what your voice did.' : firstEver ? 'Come back tomorrow, and you will see it grow. The bigger the wing, the stronger the skill.' : better ? 'The dashed line is where you began.' : 'That is normal. Voices grow over weeks, not in one day.'}</p>
+  ${app.finger ? '' : wheel(now)}<div class="five">${out.map(({ q, v, was, up }) => { const l = lev(q.k), d = v === undefined || was === undefined ? 0 : q.up ? v - was : was - v; return `<div class="gn" style="--c:${q.c}"><div><b>${q.name}</b><strong>${v === undefined ? 'Not heard' : q.show(v)}</strong></div><p>${v === undefined ? 'Try it again in a quiet moment.' : `${q.what}.${moved(q, v, was) ? ` <em>${q.gain(d)}.</em>` : ''}`}</p><div class="lvl"><span>Level ${Math.max(1, l)}</span><div class="lb"><i style="--a:0;--u:${part(q, best(q)).toFixed(2)}"></i></div>${up && was !== undefined ? '<em>Level up!</em>' : ''}${spark(q)}</div></div>`; }).join('')}</div>
+  ${winnings({ win: { ...win, suns: 0 } })}<div class="row"><button class="go a" style="background:var(--ink);color:var(--paper)">${o.first ? 'Fly my first song' : 'Fly a song'}</button><button class="go alt b">Train again</button></div><div class="row" style="margin-top:4px"><button class="soft c">Done</button></div></div></section>`);
+  if (better || firstEver) confetti(e); cheer(better + 1); click(e, '.a', () => (o.first ? fly(byId.twinkle, { first: true }) : fly(pick().song))); click(e, '.b', () => train(out.map((q) => q.q.k), o)); click(e, '.c', () => home('train'));
+}
+// feathers fall over the page, and a few bells
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function confetti(e, n = 26) { if (still) return; const c = $('<div class="conf" aria-hidden="true"></div>'), col = ['#e6403f', '#f58a2c', '#fbc740', '#1f9c90', '#2b5f9e']; for (let i = 0; i < n; i++) c.append($(`<i style="left:${Math.random() * 100}%;--c:${col[i % 5]};--d:${(Math.random() * 0.9).toFixed(2)}s;--t:${(2 + Math.random() * 1.6).toFixed(2)}s;--x:${Math.round(Math.random() * 120 - 60)}px;--r:${Math.round(Math.random() * 720 - 360)}deg"></i>`)); e.append(c); setTimeout(() => c.remove(), 5000); }
+function cheer(n = 3) { if (!s.ctx) return; const t = s.ctx.currentTime + 0.25; [72, 76, 79, 84, 88].slice(0, Math.min(5, 2 + n)).forEach((m, i) => s.tap(m, 0.07, t + i * 0.09)); }
+// numbers that count up
+function count(e) { if (still) return; e.querySelectorAll('[data-n]').forEach((b) => { const to = +b.dataset.n, t0 = performance.now(), pre = b.dataset.p || '', k = (t) => { const u = Math.min(1, (t - t0) / 900), v = Math.round(to * (1 - (1 - u) ** 3)); b.textContent = pre + nf(v) + (b.dataset.a || ''); if (u < 1 && b.isConnected) requestAnimationFrame(k); }; requestAnimationFrame(k); }); }
+
+// ---------- a flight ----------
 async function fly(song, o = {}) {
-  if (cur) return; await s.wake(); if (!app.finger && !s.live && !(await micOn())) return; if (app.voiceKey === 'demo') await demoVoice().catch(() => {});
+  if (cur) return; await s.wake(); if (!app.finger && !s.live && !(await micOn())) return; s.choir().catch(() => {});
   clear(); w.setWorld(worldFor(song.id)); w.sparksOff = 0; const known = S.songs[song.id]?.n > 0; const straight = o.straight ?? false; flock(Math.max(2, Math.min(5, 2 + S.records.length)));
   const f = (cur = new Flight(app, song, { straight })); app.flight = f; aim(); show(`<div class="top"><div class="lab"><div class="t">${esc(song.title)}</div><div class="bar" aria-hidden="true"><i></i></div></div><div class="pts" aria-hidden="true">${SEED}<b>0</b></div><button class="x" aria-label="Leave this flight">${X}</button></div>`); const low = show('<div class="low"><div class="turn">Ready</div><div class="hint">' + (o.first ? 'First hear the line. Then sing it back.' : esc(song.level ? song.skill : song.skill)) + '</div></div>');
   click(root, '.x', () => { f.stop(); }); app.drive = (dt) => f.tick(dt); w.speed = 6; s.sung = 0;
   const res = await f.start(); app.drive = () => { w.speed += (6 - w.speed) * 0.04; return { y: 0.5, level: 0 }; };
   if (!res) { cur = null; s.stop(); return home(); }
   low.querySelector('.turn').textContent = 'Beautiful'; low.querySelector('.hint').textContent = 'Your flock is learning it…';
-  // the voice you just used becomes the choir
-  let key = app.voiceKey, mine = null; if (!app.finger) { const r = await s.learn('take', res.pcm); if (r.segs.reduce((a, b) => a + b.len, 0) > 1.2) { key = 'take'; mine = res.pcm; } }
-  await f.ready; const mel = []; for (const pt of f.sc.parts.filter((x) => x.part === 'melody')) mel.push(await s.sing(key, pt, f.sc.total));
-  const parts = f.sc.parts.map((pt) => mel.find((x) => x.voice === pt.voice) || f.parts.find((x) => x.voice === pt.voice)); if (parts[0].part !== 'melody') parts.sort((a, b) => (b.part === 'melody') - (a.part === 'melody'));
+  // your own recording sings the tune, and the recorded choir sings the other parts
+  let mine = null; const T = f.sc.total; if (!app.finger) { const r = await s.learn('take', res.pcm); if (r.segs.reduce((a, b) => a + b.len, 0) > 1.2) mine = res.pcm; }
+  await f.ready; const tune = f.sc.parts.filter((x) => x.part === 'melody'), mel = []; if (mine) mel.push(await s.lead('take', tune[0], tune[0].notes.map((_, i) => res.sheet.src[i] || null), T));
+  for (const pt of mine ? tune.slice(1, 2) : tune.slice(0, 2)) { const q = await s.sing('choir', pt, T); if (mine) q.gain *= 0.62; mel.push(q); }
+  const parts = [...mel, ...f.parts];
   const secs = s.sung, win = log(song, res, secs, mine); cur = null; app.last = { parts, sc: f.sc, p: f.p, shift: f.shift, song, acc: res.acc, win };
   await concert(app.last); for (const b of win.found) await meet(b); finish(app.last, o);
 }
 async function concert(k, opt = {}) {
-  clear(); if (port()) w.pad = 0.34; else w.side = innerWidth * 0.2; await s.pause(); w.setWorld(worldFor(k.song.id)); w.base = (k.p.low + k.p.high) / 2 + k.shift; flock(k.parts.length); const c = new Concert(app, k); app.concert = c;
-  const e = show(`<div class="low enter"><h2>${esc(k.song.title)}</h2><p>${app.finger ? 'Sung by our sample voice, in ' + k.parts.length + ' parts' : 'Sung by you, in ' + k.parts.length + ' voices'}</p></div>`); show(`<div class="top"><button class="x" aria-label="Skip the concert">${X}</button></div>`); click(root, '.x', () => c.skip());
+  clear(); if (port()) w.pad = 0.34; else w.side = innerWidth * 0.2; await s.pause(); w.setWorld(worldFor(k.song.id)); w.base = (k.p.low + k.p.high) / 2 + k.shift; flock(k.parts.length); const c = new Concert(app, k); app.concert = c; const own = k.parts.some((x) => x.own);
+  const e = show(`<div class="low enter"><h2>${esc(k.song.title)}</h2><p>${own ? 'You sing the lead. A choir of ' + (k.parts.length - 1) + ' parts is behind you.' : 'Sung by your choir, in ' + k.parts.length + ' parts'}</p></div>`); show(`<div class="top"><button class="x" aria-label="Skip the concert">${X}</button></div>`); click(root, '.x', () => c.skip());
   tell('The choir is singing ' + k.song.title); app.drive = (dt) => c.tick(dt); await c.begin();
 }
 app.playConcert = concert;
@@ -201,14 +235,14 @@ app.meet = meet;
 const levbar = (p) => { const l = levelOf(p), a = at(l), b = at(l + 1); return { l, u: (p - a) / (b - a), left: b - p }; };
 function winnings(k) {
   const v = k.win; if (!v) return ''; const n = levbar(S.pts), a = levbar(v.was), rb = v.up && RIBBONS.filter((r) => r.level > levelOf(v.was) && r.level <= v.up).pop();
-  return `<div class="win">${v.suns ? sunrow(v.suns, 'big') : ''}<div class="gain">${SEED}<b>+${nf(v.got)}</b><span>${v.up ? `Level ${v.up}: ${rank(v.up)}` : `${nf(n.left)} to level ${n.l + 1}`}</span></div><div class="lb"><i style="--a:${a.l === n.l ? a.u : 0};--u:${n.u}"></i></div>${[v.gold && 'A gold record. The sleeve is now printed in gold.', rb && `New ribbon: ${rb.name}. Find it under Flock.`, v.opened && `${WORLDS[v.opened.w].name} is open: ${v.opened.songs.length} new songs.`, ...v.done.map((g) => `Goal done: ${g.t}. 60 seeds.`)].filter(Boolean).map((t) => `<p class="ok">${t}</p>`).join('')}</div>`;
+  return `<div class="win">${v.suns ? sunrow(v.suns, 'big') : ''}<div class="gain">${SEED}<b data-n="${v.got}" data-p="+">+${nf(v.got)}</b><span>${v.up ? `Level ${v.up}: ${rank(v.up)}` : `${nf(n.left)} to level ${n.l + 1}`}</span></div><div class="lb"><i style="--a:${a.l === n.l ? a.u : 0};--u:${n.u}"></i></div>${[v.gold && 'A gold record. The sleeve is now printed in gold.', rb && `New ribbon: ${rb.name}. Find it under Flock.`, v.opened && `${WORLDS[v.opened.w].name} is open: ${v.opened.songs.length} new songs.`, ...v.done.map((g) => `Goal done: ${g.t}. 60 seeds.`)].filter(Boolean).map((t) => `<p class="ok">${t}</p>`).join('')}</div>`;
 }
 const word = (a) => (a > 0.9 ? 'Nearly every note, right in the middle.' : a > 0.75 ? 'Most notes landed right on the line.' : a > 0.55 ? 'More than half the notes landed. The next flight will be steadier.' : 'You got all the way through. Try it once more, slower inside your head.');
 function finish(k, o) {
   clear(); w.show = 0; flock(5); wander(); const d = new Date(), date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  const cv = sleeve(900, k.song, { birds: 6, gold: S.songs[k.song.id]?.gold, foot: app.finger ? 'Choirbird' : S.name ? `Sung by ${S.name}` : 'Sung by one voice', foot2: date });
-  const e = show(`<section class="end"><div class="disc"></div><div class="txt"><h2>${esc(k.song.title)}</h2><p>${app.finger ? 'You flew the whole song. With a microphone, the choir would sing in your own voice.' : `<b>${Math.round(k.acc * 100)}% in tune.</b> ${word(k.acc)}`}</p>${winnings(k)}<div class="row"><button class="go">${app.finger ? 'Choose another song' : 'Save my video'}</button></div><div class="row" style="margin-top:6px"><button class="soft again">Hear it again</button>${app.finger ? '' : '<button class="soft lb1">See every note</button>'}${app.finger ? '' : '<button class="soft save">Save the sleeve</button>'}<button class="soft next">${o.first ? 'See all the songs' : 'Done'}</button></div></div></section>`);
-  e.querySelector('.disc').append(cv); click(e, '.next', home); click(e, '.lb1', () => lab(app)); click(e, '.again', async () => { s.wake(); try { await concert(k); } catch (x) { console.error(x); } finish(k, o); });
+  const cv = sleeve(900, k.song, { birds: 6, gold: S.songs[k.song.id]?.gold, foot: app.finger ? 'Choirbird' : S.name ? `Sung by ${S.name}` : 'One voice and a choir', foot2: date });
+  const e = show(`<section class="end"><div class="disc"></div><div class="txt"><h2>${esc(k.song.title)}</h2><p>${app.finger ? 'You flew the whole song. With a microphone, you would sing the lead.' : `<b data-n="${Math.round(k.acc * 100)}" data-a="% in tune.">${Math.round(k.acc * 100)}% in tune.</b> ${word(k.acc)}`}</p>${winnings(k)}<div class="row"><button class="go">${app.finger ? 'Choose another song' : 'Save my video'}</button></div><div class="row" style="margin-top:6px"><button class="soft again">Hear it again</button>${app.finger ? '' : '<button class="soft lb1">See every note</button>'}${app.finger ? '' : '<button class="soft save">Save the sleeve</button>'}<button class="soft next">${o.first ? 'See all the songs' : 'Done'}</button></div></div></section>`);
+  e.querySelector('.disc').append(cv); if (!k.seen) { k.seen = 1; confetti(e); cheer(k.win?.suns || 1); count(e); } click(e, '.next', () => home('fly')); click(e, '.lb1', () => lab(app)); click(e, '.again', async () => { s.wake(); try { await concert(k); } catch (x) { console.error(x); } finish(k, o); });
   click(e, '.save', () => cv.toBlob((b) => give(b, `choirbird-${k.song.id}.png`), 'image/png'));
   click(e, '.go', () => (app.finger ? home() : film(k, o)));
 }
@@ -220,24 +254,31 @@ async function film(k, o) { let b; try { b = await clip(app, k); } catch (e) { c
 const pick = () => { const d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5); const ready = SONGS.filter((x) => isOpen(x.id)); const m = new Date(); const season = m.getMonth() === 11 && m.getDate() > 10 && m.getDate() < 27 ? ['silent', 'jingle', 'deck', 'wenceslas'][d % 4] : (m.getMonth() === 11 && m.getDate() > 26) || (m.getMonth() === 0 && m.getDate() < 3) ? 'auld' : null; return { warm: WARM[d % WARM.length], song: season ? byId[season] : ready[d % ready.length] }; };
 app.pick = pick;
 const thumbs = {}; const cover = (x) => { const c = document.createElement('canvas'); const gd = S.songs[x.id]?.gold, src = (thumbs[x.id + (gd ? '*' : '')] ||= sleeve(320, x, { gold: gd })); c.width = c.height = 320; c.getContext('2d').drawImage(src, 0, 0); return c; };
-let tab = 'fly';
+let tab = 'train';
 function home(t) {
   enter();
   if (typeof t === 'string') tab = t; clear(); root.classList.add('home'); mark(); if (tab !== "make" && app.maker) app.maker.halt(); if (tab !== "make") { flock(Math.min(9, Math.max(3, Object.keys(S.birds).length))); wander(); w.setWorld(worldFor(pick().song.id)); }
-  const e = show(`<section class="panel"><div class="scroll"></div><nav class="tabs" aria-label="Main"><button data-t="fly">Fly</button><button data-t="flock">Flock</button><button data-t="make">Make</button><button data-t="you">My voice</button></nav></section>`); const b = e.querySelector('.scroll');
+  const e = show(`<section class="panel"><div class="scroll"></div><nav class="tabs" aria-label="Main"><button data-t="train">Train</button><button data-t="fly">Songs</button><button data-t="flock">Flock</button><button data-t="make">Make</button><button data-t="you">Me</button></nav></section>`); const b = e.querySelector('.scroll');
   e.querySelectorAll('nav button').forEach((x) => { x.setAttribute('aria-current', x.dataset.t === tab); x.onclick = () => home(x.dataset.t); }); cover0();
-  ({ fly: flyTab, flock: flockTab, make: makeTab, you: youTab })[tab](b);
+  ({ train: trainTab, fly: flyTab, flock: flockTab, make: makeTab, you: youTab })[tab](b);
 }
 app.home = home; app.lab = (o) => lab(app, o);
+function trainTab(b) {
+  const l = levbar(S.pts), n = run(), did = trainedToday(), ks = todays(), week = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [S.days[today(d)]?.n > 0, 'SMTWTFS'[d.getDay()], i === 6]; });
+  b.append($(`<div class="lev"><div class="no">${l.l}</div><div><b>${rank(l.l)}</b><span>${SEED} ${nf(S.pts)} seeds, ${nf(l.left)} to level ${l.l + 1}</span><div class="lb"><i style="--a:${l.u};--u:${l.u}"></i></div></div></div>`));
+  const hero = $(`<div class="voice"><h2>${checked() ? (did ? 'Your voice today' : 'Your voice is waiting') : 'What can your voice do?'}</h2>${wheel()}<button class="go">${checked() ? (did ? 'Train three more' : `Today’s training: ${ks.map((k) => five[k].name).join(', ')}`) : 'Start the five games'}</button><p>${checked() ? 'Five wings, five skills. Train one and watch it grow.' : 'Five short games, two minutes. No song. Then you see your five skills.'}</p><div class="week" role="img" aria-label="${n} days in a row">${week.map(([on, c, t]) => `<i class="${on ? 'on' : ''}${t ? ' t' : ''}"><b>${c}</b></i>`).join('')}<span>${n > 1 ? `${n} days in a row` : n ? 'Day one. See you tomorrow.' : 'Sing today to start a run'}</span></div></div>`); click(hero, '.go', () => train(ks)); b.append(hero);
+  const g = $('<div class="games"></div>'); FIVE.forEach((q) => { const v = best(q), c = $(`<button style="--c:${q.c}"><b>${q.name}</b><span>${q.does}</span><em>${v === undefined ? 'New' : `Level ${Math.max(1, lev(q.k))}`}</em>${v === undefined ? '' : `<strong>${q.show(v)}</strong>${spark(q, 110, 30)}`}<div class="lb"><i style="--a:0;--u:${part(q, v).toFixed(2)}"></i></div></button>`); c.onclick = () => train([q.k]); g.append(c); }); b.append(g);
+  const sr = $(`<div class="skyrun"><div><h2>Sky Run</h2><p>${S.far ? `Your best is ${nf(S.far)} m. Today’s sky is ready.` : 'Steer through the rings with your voice. How far can you get?'}</p><button class="go">Fly the run</button></div></div>`); click(sr, '.go', () => skyrun()); b.append(sr);
+  b.append($('<h3>Today’s goals</h3>')); b.append(goalList());
+}
+const goalList = () => $(`<ul class="goals">${goals().map((g) => `<li class="${g.done ? 'done' : ''}"><i style="--p:${Math.min(1, g.v / g.n)}"></i><span>${g.t}</span><em>${g.done ? '+60' : g.n > 1 ? (g.d ? `${Math.floor(g.v / g.d)}/${g.n / g.d}` : `${g.v}${g.u || ''}/${g.n}${g.u || ''}`) : ''}</em></li>`).join('')}</ul>`);
 function flyTab(b) {
   const p = pick(), n = run(), did = S.days[today()]?.n || 0;
-  b.append($(`<div><h2>${did ? 'Fly again?' : 'Today’s flight'}</h2><p style="margin-top:6px">${n > 1 ? `${n} days of singing. Two rest days a week are free: voices need them.` : 'A short warm-up, then a song. About five minutes.'}</p></div>`));
-  const t = $(`<div class="today"><div class="cv"></div><div><h2>${esc(p.song.title)}</h2><p>${esc(p.song.skill)}</p><button class="go">Start</button></div></div>`); t.querySelector('.cv').append(cover(p.song)); click(t, '.go', () => daily(p));
-  const l = levbar(S.pts); b.prepend($(`<div class="lev"><div class="no">${l.l}</div><div><b>${rank(l.l)}</b><span>${SEED} ${nf(S.pts)} seeds, ${nf(l.left)} to level ${l.l + 1}</span><div class="lb"><i style="--a:${l.u};--u:${l.u}"></i></div></div></div>`)); b.append(t);
-  const sr = $(`<div class="skyrun"><div><h2>Sky Run</h2><p>${S.far ? `Your best is ${nf(S.far)} m. Today’s sky is ready.` : 'Steer through the rings with your voice. How far can you get?'}</p><button class="go">Fly the run</button></div></div>`); click(sr, '.go', () => skyrun()); b.append(sr);
-  b.append($('<h3>Today’s goals</h3>')); b.append($(`<ul class="goals">${goals().map((g) => `<li class="${g.done ? 'done' : ''}"><i style="--p:${Math.min(1, g.v / g.n)}"></i><span>${g.t}</span><em>${g.done ? '+60' : g.n > 1 ? (g.d ? `${Math.floor(g.v / g.d)}/${g.n / g.d}` : `${g.v}${g.u || ''}/${g.n}${g.u || ''}`) : ''}</em></li>`).join('')}</ul>`));
+  b.append($(`<div><h2>${did ? 'Fly again?' : 'Today’s song'}</h2><p style="margin-top:6px">${n > 1 ? `${n} days of singing. Two rest days a week are free: voices need them.` : 'You hear a line, then you sing it. The bird waits for you.'}</p></div>`));
+  const t = $(`<div class="today"><div class="cv"></div><div><h2>${esc(p.song.title)}</h2><p>${esc(p.song.skill)}</p><button class="go">Start</button></div></div>`); t.querySelector('.cv').append(cover(p.song)); click(t, '.go', () => fly(p.song));
+  b.append(t);
   b.append(journey());
-  b.append($('<div><h3>Train your voice</h3><p>Short flights that work on one thing at a time. We measure each one, so you can see it change.</p></div>'));
+  b.append($('<div><h3>Longer exercises</h3><p>Runs, leaps and long notes, flown like a song.</p></div>'));
   for (const k of ['Agility', 'Range', 'Breath', 'Pitch']) { b.append($(`<h4>${k}</h4>`)); const wm = $('<div class="warm"></div>'); WARM.filter((x) => x.kind === k).forEach((x) => { const r = S.songs[x.id]; const c = $(`<button><b>${x.title}</b><span>${x.skill}</span>${r ? `<i>${Math.round(r.best * 100)}%</i>` : ''}</button>`); c.onclick = () => warm(x); wm.append(c); }); b.append(wm); }
 }
 // the journey: every song is a stop on one long ribbon through four places
@@ -286,12 +327,11 @@ function songSheet(x) {
   e.querySelector('.disc').append(sleeve(700, x, { birds: 4, gold: r.gold })); click(e, '.a', () => fly(x)); click(e, '.b', () => fly(x, { straight: true })); click(e, '.c', () => home());
 }
 async function warm(x, then) {
-  if (cur) return; await s.wake(); if (!app.finger && !s.live && !(await micOn())) return; if (app.voiceKey === 'demo') await demoVoice().catch(() => {});
+  if (cur) return; await s.wake(); if (!app.finger && !s.live && !(await micOn())) return; s.choir().catch(() => {});
   clear(); w.setWorld(1); flock(2); aim(); const f = (cur = app.flight = new Flight(app, x)); f.prepare = () => { f.ready = Promise.resolve(); f.parts = []; };
   show(`<div class="top"><div class="lab"><div class="t">${x.title}</div><div class="bar" aria-hidden="true"><i></i></div></div><div class="pts" aria-hidden="true">${SEED}<b>0</b></div><button class="x" aria-label="Leave this training flight">${X}</button></div>`); show(`<div class="low"><div class="turn">Warm up</div><div class="hint">${x.skill}</div></div>`); click(root, '.x', () => f.stop()); app.drive = (dt) => f.tick(dt); w.speed = 6; s.sung = 0;
   const r = await f.start(); cur = null; if (!r) return home(); const v = log(x, r, s.sung); if (then) return then(); for (const b of v.found) await meet(b); trained(x, r, v);
 }
-const daily = (p) => warm(p.warm, () => fly(p.song));
 const better = (q, a, b) => (q.up ? a - b : b - a) > (q.k === 'acc' ? 0.01 : q.k === 'ran' ? 0.9 : q.k === 'bre' ? 0.3 : 0.01);
 function skillRows(only) {
   const u = $('<div class="skills"></div>'); SKILLS.filter((q) => !only || only[q.k] !== undefined).forEach((q) => { const v = skill(q.k), now = only ? only[q.k] : v.now, was = only ? v.now : v.first, f = now === undefined ? 0 : Math.max(0.05, Math.min(1, q.fill(now)));
@@ -306,9 +346,9 @@ function trained(x, r, v) {
 }
 function youTab(b) {
   const r = S.range || { lo: 55, hi: 72 }, k = kind(r); const ds = Object.keys(S.days).filter((d) => S.days[d].acc.length).sort().slice(-30); const mins = Math.round(S.sung / 60);
-  b.append($(`<div><h2>${S.range ? 'You have ' + k[0] : 'Your voice'}</h2>${keys(r)}<div class="ends"><span>${name(r.lo)}</span><span>${((r.hi - r.lo) / 12).toFixed(1)} octaves</span><span>${name(r.hi)}</span></div><div class="nums"><div><b>${run()}</b>days in a row</div><div><b>${mins}</b>minutes sung</div><div><b>${S.records.length}</b>songs flown</div><div><b>${allSuns()}</b>suns</div><div><b>${Object.keys(S.birds).length}</b>birds found</div><div><b>${nf(S.far)}</b>m, best run</div></div><div class="row" style="margin-top:0"><button class="go re" style="background:var(--ink);color:var(--paper)">Measure my range again</button></div></div>`)); click(b, '.re', () => { app.finger = null; s.deaf(); first(false); });
+  b.append($(`<div><h2>${S.range ? 'You have ' + k[0] : 'Your voice'}</h2>${keys(r)}<div class="ends"><span>${name(r.lo)}</span><span>${((r.hi - r.lo) / 12).toFixed(1)} octaves</span><span>${name(r.hi)}</span></div><div class="nums"><div><b>${run()}</b>days in a row</div><div><b>${mins}</b>minutes sung</div><div><b>${S.records.length}</b>songs flown</div><div><b>${allSuns()}</b>suns</div><div><b>${Object.keys(S.birds).length}</b>birds found</div><div><b>${nf(S.far)}</b>m, best run</div></div><div class="row" style="margin-top:0"><button class="go re" style="background:var(--ink);color:var(--paper)">Measure my range again</button></div></div>`)); click(b, '.re', () => { app.finger = null; s.deaf(); first(false); }); if (checked()) b.prepend($(`<div class="voice">${wheel()}</div>`));
   { const e = $(`<div class="skyrun labc"><div><h2>Voice lab</h2><p>Your pitch line, your harmonics, every note and every jump, in cents.</p><button class="go">Open the lab</button></div></div>`); click(e, '.go', () => lab(app)); b.append(e); }
-  b.append($('<h3>What you are training</h3>')); b.append(skillRows());
+  b.append($('<h3>In your songs</h3>')); b.append(skillRows());
   b.append($('<h3>How often you were in tune</h3>'));
   if (ds.length < 2) b.append($('<p>Sing on two different days and your line starts here.</p>'));
   else { const v = ds.map((d) => S.days[d].acc.reduce((a, c) => a + c, 0) / S.days[d].acc.length), W = 400, H = 110, X = (i) => 8 + (i / (v.length - 1)) * (W - 16), Y = (a) => H - 14 - a * (H - 26); b.append($(`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="In tune: from ${Math.round(v[0] * 100)} percent to ${Math.round(v[v.length - 1] * 100)} percent"><path d="M8 ${Y(0)}H${W - 8}M8 ${Y(1)}H${W - 8}" stroke="#33163a" stroke-opacity=".3" fill="none"/>${[4, 2, 0, -2, -4].map((o, i) => `<path d="M${v.map((a, j) => X(j).toFixed(1) + ' ' + (Y(a) + o).toFixed(1)).join('L')}" fill="none" stroke="${['#2b5f9e', '#1f9c90', '#fbc740', '#f58a2c', '#e6403f'][i]}" stroke-width="2.6" stroke-linejoin="round"/>`).join('')}</svg>`)); b.append($(`<div class="ends"><span>${Math.round(v[0] * 100)}% at the start</span><span>${Math.round(v[v.length - 1] * 100)}% now</span></div>`)); }
@@ -324,21 +364,21 @@ function site() {
   addEventListener('hashchange', () => { if (location.hash === '#about' && !cur) { s.stop(0.2); landing(); history.replaceState(0, '', location.pathname); } });
   const sh = by('shelf'); const io = new IntersectionObserver((v) => { if (!v[0].isIntersecting) return; io.disconnect(); SONGS.map((x, i) => [MAP.findIndex((m) => m.songs.includes(x.id)), MAP.find((m) => m.songs.includes(x.id)).songs.indexOf(x.id), x]).sort((a, b) => a[1] - b[1] || a[0] - b[0]).map((x) => x[2]).forEach((x) => { const d = $(`<div class="sl"><b>${esc(x.title)}</b><span>${esc(x.from)}</span></div>`); d.prepend(cover(x)); sh.append(d); }); }, { rootMargin: '600px' }); io.observe(sh);
   const lp = document.querySelector('.lp'); let au = null; document.querySelectorAll('[data-play]').forEach((b) => { const t = b.textContent; b.onclick = () => { const same = au && au.b === b && !au.paused; if (au) { au.pause(); au.b.textContent = au.t; lp.classList.remove('on'); } if (same) return; au = new Audio(b.dataset.play); au.b = b; au.t = t; b.textContent = 'Stop'; lp.classList.add('on'); au.onended = () => { b.textContent = t; lp.classList.remove('on'); }; au.play(); }; });
-  const box = by('box'), v = box.querySelector('video'); if (ART) by('film').remove(); else by('film').onclick = () => { v.src = v.src || 'https://douzely.com/m/films/choirbird-4.mp4'; box.showModal(); v.play().catch(() => {}); }; box.addEventListener('close', () => v.pause());
+  const box = by('box'), v = box.querySelector('video'); if (by('film')) by('film').onclick = () => { v.src = v.src || 'https://douzely.com/m/films/choirbird-4.mp4'; box.showModal(); v.play().catch(() => {}); }; box.addEventListener('close', () => v.pause());
   by('mail').onclick = () => { if (ART) return toast(['hello', 'douzely.com'].join('@'), 12000); location.href = 'mailto:' + ['hello', 'douzely.com'].join('@') + '?subject=Choirbird'; };
 }
 
 // ---------- start ----------
 (async () => {
   await document.fonts.load('40px Caprasimo').catch(() => {}); await document.fonts.load('600 20px "Hanken Grotesk Variable"').catch(() => {});
-  Object.assign(app, { log, landing, first, fly, warm, home, card, finish, micOn, demoVoice, fingerOn: finger, byId, SONGS, WARM });
-  site();
+  Object.assign(app, { train, gains, log, landing, first, fly, warm, home, card, finish, micOn, demoVoice, fingerOn: finger, byId, SONGS, WARM });
+  site(); w.warm(); if (q.has('speed')) speed();
   if (ART) try { if (sessionStorage.getItem('cb-mic')) { sessionStorage.removeItem('cb-mic'); toast('Welcome back. Tap “Use my microphone” again.', 9000); } } catch {}
   const back = S.range && S.records.length ? await getVoice('me').catch(() => null) : null;
   if (q.has('test')) { app.manual = q.has('manual'); }
   if (S.range && S.records.length && location.hash !== '#about') {
     home(); if (app.manual) return; requestAnimationFrame(frame);
-    const wakeUp = async () => { removeEventListener('pointerdown', wakeUp); await s.wake(); if (back && app.voiceKey !== 'me') { await s.learn('me', back.pcm, back.sr); app.voiceKey = 'me'; } }; addEventListener('pointerdown', wakeUp);
+    const wakeUp = async () => { removeEventListener('pointerdown', wakeUp); await s.wake(); if (back) await s.learn('me', back.pcm, back.sr); s.choir().catch(() => {}); }; addEventListener('pointerdown', wakeUp);
   } else { landing(); if (!app.manual) requestAnimationFrame(frame); }
   if (!ART && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

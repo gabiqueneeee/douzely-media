@@ -144,6 +144,36 @@ export function sing(mat, notes, voice = {}, total) {
   return out;
 }
 
+// The lead: what the player really sang, note by note. Each note keeps its own attack, vowel, vibrato and breath; it is only moved to the
+// moment the song needs it and drawn most of the way to the right pitch. src[i] = [start, end, pitch sung] in seconds of the recording, or null.
+export function singSelf(mat, notes, src, { pull = 0.85, keep = 0.75 } = {}, total) {
+  const { sr, pcm, segs } = mat, L = Math.ceil((total || Math.max(...notes.map((n) => n.t + n.d)) + 0.6) * sr), out = new Float32Array(L), all = []; if (!segs.length) return out;
+  for (const g of segs) for (let i = 1; i < g.marks.length - 1; i++) all.push({ c: g.marks[i], P: (g.marks[i + 1] - g.marks[i - 1]) / 2 }); all.sort((a, b) => a.c - b.c);
+  const midOf = (P) => midi(sr / P), votes = {}; notes.forEach((n, i) => { const q = src[i]; if (q) { const o = Math.round((q[2] - n.m) / 12) * 12; votes[o] = (votes[o] || 0) + n.d; } });
+  const oct = +(Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0] || 0), level = segs.reduce((a, g) => a + g.rms * g.len, 0) / segs.reduce((a, g) => a + g.len, 0); let lastGood = null;
+  notes.forEach((n, i) => {
+    const prev = notes[i - 1], next = notes[i + 1], joinIn = prev && n.t - (prev.t + prev.d) < 0.06, joinOut = next && next.t - (n.t + n.d) < 0.06, goal = n.m + oct; let own = true;
+    let ms = src[i] ? all.filter((k) => k.c > (src[i][0] - 0.04) * sr && k.c < (src[i][1] + 0.05) * sr) : []; if (ms.length < 12) { own = false; let g = lastGood && Math.abs(lastGood.m - goal) < 4 ? lastGood : segs.reduce((a, b) => (Math.abs(b.m - goal) - Math.min(1, b.len) < Math.abs(a.m - goal) - Math.min(1, a.len) ? b : a)); ms = all.filter((k) => k.c > g.a * sr && k.c < g.b * sr); if (ms.length < 12) return; }
+    const ps = ms.map((k) => midOf(k.P)).sort((a, b) => a - b), med = ps[ps.length >> 1]; if (own) lastGood = { m: med, a: ms[0].c / sr, b: ms.at(-1).c / sr };
+    let en = 0, cnt = 0; for (let j = ms[0].c | 0; j < ms.at(-1).c; j += 3) { en += pcm[j] * pcm[j]; cnt++; } const rms = Math.sqrt(en / Math.max(1, cnt)) || level, g0 = (0.11 / (0.65 * rms + 0.35 * level)) * (n.v ?? 1);
+    const miss = med - goal - Math.round((med - goal) / 12) * 12, off = own ? Math.max(-1, Math.min(1, miss)) : 0; // a little of the real miss stays in, so it still sounds like a person
+    const tail = joinOut ? 0.06 : 0.22, T0 = n.t, T1 = n.t + n.d + tail, span = (ms.at(-1).c - ms[0].c) / sr, inn = own ? 0.02 : 0.06, a0 = 0.35, b0 = 0.82; let at = ms[0].c, dir = 1, k = 0, t = T0;
+    // the breath or consonant just before the note, untouched
+    if (own && !joinIn) { const nn = Math.round(0.07 * sr), s0 = Math.round(ms[0].c) - nn, d0 = Math.round(T0 * sr) - nn; for (let j = 0; j < nn; j++) if (d0 + j >= 0 && s0 + j >= 0) out[d0 + j] += (pcm[s0 + j] || 0) * g0 * Math.sin((j / nn) * 1.5708) * Math.min(1, (nn - j) / 400); }
+    const long = span < n.d + tail * 0.5; let win = 0;
+    while (t < T1) {
+      while (k < ms.length - 1 && Math.abs(ms[k + 1].c - at) <= Math.abs(ms[k].c - at)) k++; while (k > 0 && Math.abs(ms[k - 1].c - at) < Math.abs(ms[k].c - at)) k--;
+      const M = ms[k], here = midOf(M.P), wander = Math.max(-0.9, Math.min(0.9, here - med)), u = t - T0, f = freq(goal + wander * keep + off * (1 - pull)), step = 1 / f;
+      let env = u < inn ? Math.sin((u / inn) * 1.5708) : 1; if (joinIn && u < 0.05) env *= 0.5 + 0.5 * (u / 0.05); const left = T1 - t; if (left < tail) env *= joinOut ? left / tail : Math.pow(left / tail, 1.5);
+      const h = M.P, c = t * sr, i0 = Math.ceil(c - h), i1 = Math.floor(c + h), sc = Math.min(1.25, (step * sr) / M.P); for (let j = Math.max(0, i0); j <= Math.min(L - 1, i1); j++) { const dx = j - c, q = M.c + dx, qi = Math.floor(q), fr = q - qi; out[j] += g0 * env * sc * (0.5 + 0.5 * Math.cos((Math.PI * dx) / h)) * ((pcm[qi] || 0) * (1 - fr) + (pcm[qi + 1] || 0) * fr); }
+      at += dir * step * sr; const A = ms[0].c + (ms.at(-1).c - ms[0].c) * a0, B = ms[0].c + (ms.at(-1).c - ms[0].c) * b0;
+      if (long && T1 - t > 0.18 * span + 0.02) { if (at > B) dir = -1; else if (at < A && dir < 0) dir = 1; } else { dir = 1; if (at > ms.at(-1).c) { at = ms.at(-1).c; } } // hold a long note in its steady middle, then use its real ending
+      t += step;
+    }
+  });
+  return out;
+}
+
 // ---------- arranging: a tune plus chord names becomes a choir score ----------
 const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 export function parseNote(s) {
@@ -266,6 +296,7 @@ export function score(p, { shift = 0, bpm = p.bpm, size = 8, lead = 0.25, build 
     { part: 'high', notes: late(desc), voice: { formant: 1.02, detune: -0.06, seed: 47, late: 0.034, vib: 0.2, attack: 0.18 }, pan: -0.5, gain: 0.32 },
     { part: 'alto', notes: inner('alto', 0.8), voice: { formant: 0.95, detune: 0.1, seed: 53, late: 0.036, vib: 0.15 }, pan: -0.15, gain: 0.35 },
   ].slice(0, size);
+  const sound = { melody: 'aah', alto: 'ooh', tenor: 'ooh', bass: 'aah', high: 'ooh' }; parts.forEach((q, i) => { q.voice.vowel = i > 4 && q.part !== 'high' ? 'aah' : sound[q.part]; q.voice.groups = q.part === 'high' ? 2 : 3; });
   const total = lead + p.beats * s + 0.9;
   return { parts, total, spb: s, lead, bpm };
 }
