@@ -1,0 +1,40 @@
+// the journey: every song is a stop on one long ribbon through four places
+function journey() {
+  const have = allSuns(), today1 = pick().song.id, j = $(`<div class="jour"><h3>Your journey</h3><p>Every song has three suns: one for landing it, one at 65% in tune and one at 85%. You have ${have} of 51.</p></div>`);
+  MAP.forEach((m, z) => {
+    const W0 = WORLDS[m.w], open = have >= m.need, H = 148, n = m.songs.length, hh = n * H + 30, X = (i) => 50 + Math.sin(i * 1.6 + z * 1.9 + 0.6) * 20;
+    let d = `M${X(-1) * 4} ${-H + 78}`; for (let i = 0; i <= n; i++) d += `C${X(i - 1) * 4} ${(i - 1) * H + 78 + H * 0.5} ${X(i) * 4} ${i * H + 78 - H * 0.5} ${X(i) * 4} ${i * H + 78}`;
+    const sec = $(`<section class="place" style="--bg:${W0.strata[0]};--bg2:${W0.shade};--pp:${W0.paper}"><header><h3>${W0.name}</h3><span>${open ? `${m.songs.reduce((a, q) => a + suns(q), 0)} of ${n * 3} suns` : `Opens at ${m.need} suns, ${m.need - have} to go`}</span></header><div class="path" style="height:${hh}px"><svg viewBox="0 0 400 ${hh}" preserveAspectRatio="none" aria-hidden="true">${ribbon().c.map((c, i) => `<path d="${d}" transform="translate(${(i - 2) * 6} 0)" fill="none" stroke="${c}" stroke-width="6.4"/>`).join('')}</svg></div></section>`);
+    const p = sec.querySelector('.path'); m.songs.forEach((id, i) => { const x = byId[id], ok = isOpen(id) || today1 === id, r = suns(id); const c = $(`<button class="stop${ok ? '' : ' shut'}${X(i) < 50 ? ' r' : ' l'}" style="left:${X(i)}%;top:${i * H + 22}px"><span class="tx"><b>${esc(x.title)}</b>${ok ? sunrow(r) : '<em>Closed</em>'}</span></button>`); c.prepend(cover(x)); c.setAttribute('aria-label', `${x.title}, ${ok ? r + ' of 3 suns' : 'closed'}`); c.onclick = () => (ok ? songSheet(x) : toast(`${W0.name} opens at ${m.need} suns. You have ${have}.`)); p.append(c); });
+    j.append(sec);
+  });
+  return j;
+}
+// ---------- the flock ----------
+function flockTab(b) {
+  const got = BIRDS.filter((x) => has(x.id)).length; let sel = lead();
+  b.append($(`<div><h2>${got} of ${BIRDS.length} birds</h2><p style="margin-top:6px">Each bird has its own way of being found. Tap one to see how.</p></div>`)); const st = $('<div class="stage" aria-live="polite"></div>'), gr = $('<div class="birds"></div>'); b.append(st, gr);
+  const draw = () => {
+    const x = sel, h = has(x.id), inn = S.flock.includes(x.id), ld = lead() === x; st.innerHTML = `${face(x, h ? '' : 'no')}<div><h3>${h ? esc(x.name) : 'Not found yet'}</h3><p>${h ? esc(x.note) : `${esc(x.how)}. ${near(x.id)}`}</p>${h ? `<div class="row">${ld ? '<b class="is">Leads your flock</b>' : `<button class="soft ld">Let it lead</button><button class="soft jn">${inn ? 'Leave it at home' : 'Fly with me'}</button>`}</div>` : ''}</div>`;
+    click(st, '.ld', () => { S.lead = x.id; save(); flock(9); draw(); }); click(st, '.jn', () => { if (inn) S.flock = S.flock.filter((q) => q !== x.id); else S.flock = [x.id, ...S.flock].slice(0, 7); save(); flock(9); draw(); });
+    gr.innerHTML = ''; BIRDS.forEach((q) => { const y = has(q.id), c = $(`<button class="${q === sel ? 'sel' : ''}${S.flock.includes(q.id) || lead() === q ? ' in' : ''}" aria-label="${y ? esc(q.name) : 'Not found yet. ' + esc(q.how)}">${face(q, y ? '' : 'no')}</button>`); c.onclick = () => { sel = q; draw(); st.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }; gr.append(c); });
+  }; draw();
+  b.append($('<h3>Your ribbon</h3>')); const rb = $('<div class="ribs" role="radiogroup" aria-label="Ribbon"></div>'), lv = levelOf(S.pts); RIBBONS.forEach((r, i) => { const ok = r.level <= lv; const c = $(`<button role="radio" aria-checked="${ribbon() === r}" ${ok ? '' : 'disabled'}><i style="background:linear-gradient(${r.c.map((q, k) => `${q} 0 ${(k + 1) * 20}%`).join(',')})"></i><b>${r.name}</b><span>${ok ? '' : 'Level ' + r.level}</span></button>`); c.onclick = () => { S.rib = i; save(); flock(9); rb.querySelectorAll('button').forEach((q, k) => q.setAttribute('aria-checked', k === i)); }; rb.append(c); }); b.append(rb);
+}
+// ---------- Sky Run ----------
+const FEATHER = '<i><svg viewBox="0 0 14 26"><path d="M7 25V6M7 1c5 5 6 12 0 19C1 13 2 6 7 1z"/></svg></i>';
+async function skyrun() {
+  if (cur) return; await s.wake(); if (!app.finger && !s.live && !(await micOn())) return;
+  clear(); flock(Math.min(4, Math.max(2, Object.keys(S.birds).length))); w.pad = port() ? 0.12 : 0.02; Object.assign(w.shot, { yaw: 0.42, back: 14, up: 2.4, ahead: 7.5, fov: 50, lift: 1.1, ease: 2.2, sunUp: 90, sun: -0.36 }); const f = (cur = new SkyRun(app)); app.run = f;
+  show(`<div class="top"><div class="lab"><div class="t far">0 m</div><div class="lives" role="img" aria-label="Feathers left">${FEATHER.repeat(3)}</div></div><div class="pts" aria-hidden="true">${SEED}<b>0</b></div><button class="x" aria-label="Stop the run">${X}</button></div>`); show(`<div class="low"><div class="turn">Sky Run</div><div class="hint">${app.finger ? 'Hold and slide your finger to fly through the rings' : 'Sing higher to rise, lower to sink. Fly through the rings.'}</div></div>`); click(root, '.x', () => f.stop()); app.ui.h = null;
+  s.sung = 0; const go = f.start(); app.drive = (dt) => f.tick(dt); setTimeout(() => root.querySelector('.turn')?.classList.add('gone'), 3600);
+  const r = await go; cur = null; app.drive = () => { w.speed += (5 - w.speed) * 0.04; return { y: -1, level: 0 }; }; if (!r) return home();
+  const best = r.far > S.far, old = S.far, d = day(); d.n++; d.s += r.secs; S.sung += r.secs; const win = earn([['run', 1], ['rings', r.rings], ['seeds', r.caught], ['ribbon', r.full], ['perfect', r.perfect], ['secs', r.secs]], () => { S.far = Math.max(S.far, r.far); S.full += r.full; S.pts += r.pts + Math.round(r.far / 20); });
+  for (const b of win.found) await meet(b); ended(r, win, best, old);
+}
+app.skyrun = skyrun;
+function ended(r, win, best, old) {
+  clear(); mark(); cover0(); flock(5); wander(); const long = (S.days[today()]?.s || 0) > 1200;
+  const e = show(`<section class="panel enter"><div class="scroll"><h2>${nf(r.far)} metres</h2><p style="margin-top:8px">${best ? (old ? `Your best yet. The old one was ${nf(old)} m.` : 'Your first mark in the sky.') : `Your best is ${nf(S.far)} m.`} ${r.rings} ${r.rings === 1 ? 'ring' : 'rings'}, ${r.perfect} right through the middle.</p>${winnings({ win: { ...win, suns: 0 } })}<div class="row"><button class="go a" style="background:var(--ink);color:var(--paper)">Fly again</button><button class="go alt sh">Challenge a friend</button></div><div class="row" style="margin-top:4px"><button class="soft c">Done</button></div><p style="margin-top:14px">${long ? 'You have sung for more than 20 minutes today. Give your voice a rest now.' : 'Everyone gets the same sky each day, moved to fit their own voice.'}</p></div></section>`);
+  click(e, '.a', () => skyrun()); click(e, '.c', () => home()); click(e, '.sh', async () => { const t = `I flew ${nf(r.far)} metres in today’s Choirbird sky, steering with my voice. Your turn:`, u = 'https://choirbird.douzely.com/'; try { if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: t, url: u }); else { await navigator.clipboard.writeText(t + ' ' + u); toast('Copied. Paste it to a friend.'); } } catch {} });
+}

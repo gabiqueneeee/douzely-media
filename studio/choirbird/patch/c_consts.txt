@@ -1,0 +1,5 @@
+const SEED = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#33163a"/><circle cx="10" cy="10" r="8" fill="#ffd05c"/><circle cx="10" cy="10" r="5.4" fill="#f98b3c"/><circle cx="10" cy="10" r="3" fill="#fff3d2"/></svg>';
+const SUN = '<svg viewBox="0 0 40 24" aria-hidden="true"><path class="a" d="M1 23a19 19 0 0 1 38 0z"/><path class="b" d="M6 23a14 14 0 0 1 28 0z"/><path class="c" d="M12 23a8 8 0 0 1 16 0z"/></svg>';
+const sunrow = (n, cls = '') => `<span class="suns ${cls}" role="img" aria-label="${n} of 3 suns">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}">${SUN}</i>`).join('')}</span>`;
+const face = (b, cls = '') => { const i = BIRDS.indexOf(b); return `<span class="face ${cls}" style="background-position:${(i % 5) * 25}% ${Math.floor(i / 5) * 25}%"></span>`; };
+const nf = (n) => Math.round(n).toLocaleString('en-GB');

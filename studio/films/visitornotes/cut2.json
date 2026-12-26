@@ -1,0 +1,201 @@
+{
+ "name": "VisitorNotes",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "turn": 2,
+ "font_css": [
+  "/home/claude/biz/films/visitornotes/fonts.css"
+ ],
+ "css": ".side .cap{font-size:62px!important;line-height:1.12!important}",
+ "theme": {
+  "font": "'OutfitF'",
+  "ink": "#0d2b23",
+  "paper": "#c5e6f5",
+  "accent": "#00573f",
+  "veil": 0.82,
+  "weight": 700,
+  "side": 780
+ },
+ "scenes": [
+  {
+   "say": "You run a small café in Hong Kong. Visitors from the mainland walk past, because nothing tells them about you.",
+   "cap": "Visitors from the mainland<br>walk past your café.",
+   "pic": {
+    "k": "shot",
+    "src": "hook",
+    "a": 0,
+    "b": 124,
+    "until": 0.98
+   },
+   "style": "top:52px;left:70px;width:800px;font-size:58px;line-height:1.12;color:#0d2b23",
+   "tag": 0,
+   "note": "Invented café",
+   "in": "cut"
+  },
+  {
+   "say": "They look for a place to go on the app Xiaohongshu. There, they only find the places that post.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "hook",
+     100
+    ],
+    "html": "<div style=\"position:absolute;inset:0;background:#00573f\"></div><div class=\"cap tl\" style=\"top:150px;left:110px;width:760px;font-size:80px;color:#fff\">They look for<br>a café on<br>Xiaohongshu.</div><div data-in=\".62\" class=\"cap tl\" style=\"top:560px;left:110px;width:760px;font-size:80px;color:#f5b63f\">They only find<br>places that<br>post there.</div><div style=\"position:absolute;right:130px;top:110px;width:800px;display:grid;gap:26px\"><div style=\"background:#fff;border-radius:60px;padding:24px 40px;font:600 46px 'OutfitF';color:#0d2b23;display:flex;gap:24px;align-items:center\"><svg width=\"50\" height=\"50\" viewBox=\"0 0 64 64\"><circle cx=\"27\" cy=\"27\" r=\"20\" fill=\"none\" stroke=\"#0d2b23\" stroke-width=\"7\"/><path d=\"M42 42l17 17\" stroke=\"#0d2b23\" stroke-width=\"8\"/></svg>咖啡 深水埗</div><div data-in=\"0.12\" style=\"display:flex;gap:30px;align-items:center;background:#fff;border-radius:16px;padding:24px 30px\"><div style=\"width:120px;height:100px;border-radius:10px;background:#bcd9cf\"></div><div style=\"font:650 46px 'OutfitF';color:#0d2b23\">Another café</div></div><div data-in=\"0.2\" style=\"display:flex;gap:30px;align-items:center;background:#fff;border-radius:16px;padding:24px 30px\"><div style=\"width:120px;height:100px;border-radius:10px;background:#bcd9cf\"></div><div style=\"font:650 46px 'OutfitF';color:#0d2b23\">Another café</div></div><div data-in=\"0.28\" style=\"display:flex;gap:30px;align-items:center;background:#fff;border-radius:16px;padding:24px 30px\"><div style=\"width:120px;height:100px;border-radius:10px;background:#bcd9cf\"></div><div style=\"font:650 46px 'OutfitF';color:#0d2b23\">Another café</div></div><div data-in=\".70\" style=\"border:6px dashed #f5b63f;border-radius:16px;padding:34px 30px;font:700 50px 'OutfitF';color:#f5b63f;text-align:center\">Your café is not here.</div></div>"
+   },
+   "tag": "color:#fff",
+   "note": "Invented search"
+  },
+  {
+   "say": "VisitorNotes writes those posts for you, in Simplified Chinese. They say why to come, and how to find your door.",
+   "cap": "VisitorNotes writes<br>those posts for you,<br>in Chinese.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 0,
+    "b": 62
+   },
+   "style": "top:62px;left:76px;width:820px;font-size:66px;line-height:1.08;color:#fff",
+   "tag": 0,
+   "note": "Invented café",
+   "in": "wipe"
+  },
+  {
+   "say": "First, you answer a few questions in English: your name, your prices, your nearest exit.",
+   "step": 1,
+   "cap": "You answer a few questions in English.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 0,
+    "b": 105,
+    "bg": [
+     "tool",
+     118
+    ],
+    "w": 432,
+    "style": "right:370px;border:12px solid #0d2b23;border-radius:44px",
+    "grow": 0,
+    "until": 0.95
+   },
+   "note": "Invented café, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Next, you get three drafts, with the way from the train to your door. The English stands under every line.",
+   "step": 2,
+   "cap": "You get three drafts. <span data-in='.55' style='display:inline-block'>The English stands under every line.</span>",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 125,
+    "b": 215,
+    "bg": [
+     "tool",
+     118
+    ],
+    "w": 432,
+    "style": "right:370px;border:12px solid #0d2b23;border-radius:44px",
+    "grow": 0,
+    "until": 0.95
+   },
+   "note": "Invented café, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.3,
+     "click",
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Then a native Mandarin reader checks every note in a paid pack, and you post it from your own account.",
+   "step": 3,
+   "cap": "A native reader checks every paid note. <span data-in='.6' style='display:inline-block'>You post it from your own account.</span>",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 215,
+    "b": 262,
+    "bg": [
+     "tool",
+     118
+    ],
+    "w": 432,
+    "style": "right:370px;border:12px solid #0d2b23;border-radius:44px",
+    "grow": 0,
+    "until": 0.8
+   },
+   "note": "Invented café, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Now a visitor with a suitcase can read how to reach you, stop by stop.",
+   "cap": "Now they can read<br>how to reach you,<br>stop by stop.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 62,
+    "b": 137
+   },
+   "style": "top:62px;left:76px;width:820px;font-size:66px;line-height:1.08;color:#fff",
+   "tag": 0,
+   "note": "Invented café",
+   "in": "wipe"
+  },
+  {
+   "say": "Four notes cost seven hundred and fifty Hong Kong dollars. That includes the check by a native reader.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "win",
+     137
+    ],
+    "html": "<div class=\"cap tl\" style=\"top:120px;left:110px;width:860px;font-size:76px;color:#0d2b23\">Four notes,<br>ready to post.</div><div style=\"position:absolute;left:114px;top:430px;display:grid;gap:36px;width:860px;color:#0d2b23\"><div data-in=\"0.1\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'OutfitF'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#00573f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Simplified Chinese</span></div><div data-in=\"0.2\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'OutfitF'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#00573f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>English under every line</span></div><div data-in=\"0.3\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'OutfitF'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#00573f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>A plan of the photos to take</span></div><div data-in=\"0.4\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'OutfitF'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#00573f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Checked by a native reader</span></div></div><div data-in=\".42\" style=\"position:absolute;right:110px;top:240px;width:740px;background:#fff;border:6px solid #0d2b23;border-radius:12px;padding:54px 30px 58px;text-align:center;color:#0d2b23\"><div style=\"font:650 46px 'OutfitF'\">Starter pack</div><div class=\"cap\" style=\"position:static;font-size:128px;line-height:1.2;white-space:nowrap;color:#00573f\">HK$750</div><div style=\"font:650 46px/1.25 'OutfitF'\">once</div><div data-in=\".66\" style=\"font:600 36px/1.35 'OutfitF';margin-top:28px;padding-top:26px;border-top:4px solid #0d2b2322\">The photos and the account are yours</div></div>"
+   },
+   "min": 7.2,
+   "len0": 216,
+   "lead": 0.2,
+   "pad": 0.7016666666666667,
+   "halved": 1
+  },
+  {
+   "say": "Make three drafts about your own place now, for free.",
+   "cap": "Make three drafts about<br>your own place now, for free.<br><span style=\"display:inline-block;margin-top:16px;background:#f5b63f;color:#0d2b23;padding:9px 32px 11px;border-radius:7px;font:700 40px 'OutfitF';letter-spacing:0\">visitornotes.douzely.com</span>",
+   "pos": "bc",
+   "style": "color:#fff;font-size:58px;bottom:22px;line-height:1.1",
+   "pic": {
+    "k": "shot",
+    "src": "name",
+    "a": 0,
+    "b": 137,
+    "until": 0.8,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "tag": 0,
+   "pad": 1.6,
+   "in": "wipe"
+  }
+ ]
+}

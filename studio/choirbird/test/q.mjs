@@ -1,0 +1,3 @@
+import {open} from './run.mjs';const p=await open(1366,768,'/?test&manual',8137);await p.evaluate(()=>{window.go=(sec)=>{for(let i=0;i<sec*30;i++){const o=(choirbird.drive&&choirbird.drive(1/30))||{};choirbird.world.step(1/30,o)}}});
+await p.evaluate(()=>go(5));await p.shot('q0');await p.evaluate(()=>{document.documentElement.className='in';const S=choirbird.S;S.sung=4000;choirbird.finger={on:false,m:60,rms:.1};S.songs.jingle={n:1,best:.7};void choirbird.warm(choirbird.WARM[0])});await p.waitForFunction(()=>choirbird.drive,null);await p.waitForTimeout(1500);await p.evaluate(()=>go(4));await p.shot('q1');
+await p.end();

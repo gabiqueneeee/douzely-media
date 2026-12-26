@@ -1,0 +1,217 @@
+{
+ "name": "Pardon?",
+ "voice": "eleven",
+ "speed": 1.0,
+ "turn": 2,
+ "font_css": [
+  "/home/claude/biz/films/pardon/fonts.css"
+ ],
+ "css": ".cap{color:#06222b;text-wrap:balance}.side .cap{font-size:64px!important;line-height:1.1!important}.side{left:150px}.tag{color:#06222b;left:150px}.app{background:#04161d}",
+ "theme": {
+  "font": "'National Park'",
+  "ink": "#06222b",
+  "paper": "#c9d9d8",
+  "accent": "#0c4351",
+  "veil": 0.35,
+  "weight": 700,
+  "side": 760
+ },
+ "scenes": [
+  {
+   "say": "You explain something to someone. They listen, and they nod.",
+   "cap": "You explain something.<br>They listen, and they nod.",
+   "pic": {
+    "k": "shot",
+    "src": "hook",
+    "a": 0,
+    "b": 104,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "style": "top:64px;left:0;right:0;width:auto;text-align:center;font-size:66px;line-height:1.08;padding:0 300px",
+   "tag": 0,
+   "in": "cut"
+  },
+  {
+   "say": "But halfway through, they lost the thread. And they are too polite to say so.",
+   "cap": "But halfway through, they got lost.<br>And nobody tells you.",
+   "pic": {
+    "k": "shot",
+    "src": "hook",
+    "a": 104,
+    "b": 189,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "style": "top:64px;left:0;right:0;width:auto;text-align:center;font-size:66px;line-height:1.08;padding:0 300px",
+   "tag": 0,
+   "in": "cut"
+  },
+  {
+   "say": "Pardon shows you the exact moment people stop following you.",
+   "cap": "Pardon? shows you the exact moment people stop following.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 0,
+    "b": 88,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "style": "top:64px;left:0;right:0;width:auto;text-align:center;font-size:66px;line-height:1.08;padding:0 300px",
+   "tag": 0,
+   "in": "fade"
+  },
+  {
+   "say": "One. Hand your phone to the person in front of you, and talk for three minutes.",
+   "step": 1,
+   "cap": "Hand your phone to the person in front of you, and talk.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_talk",
+    "a": 0,
+    "b": 150,
+    "bg": [
+     "name",
+     0
+    ],
+    "w": 458,
+    "grow": 0,
+    "style": "right:430px;border:13px solid #04161d;border-radius:62px"
+   },
+   "note": "Invented first name",
+   "fx": [
+    [
+     0.32,
+     "click",
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Two. When it gets foggy for them, they put a finger on the screen.",
+   "step": 2,
+   "cap": "When it gets foggy for them, they touch the screen.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tap",
+    "a": 10,
+    "b": 130,
+    "bg": [
+     "name",
+     0
+    ],
+    "w": 458,
+    "grow": 0,
+    "style": "right:430px;border:13px solid #04161d;border-radius:62px"
+   },
+   "fx": [
+    [
+     0.36,
+     "pop",
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Three. You hear that moment again, in your own voice, and you say it another way.",
+   "step": 3,
+   "cap": "You hear that moment again, and you say it another way.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_again",
+    "a": 4,
+    "b": 297,
+    "bg": [
+     "name",
+     0
+    ],
+    "w": 458,
+    "grow": 0,
+    "style": "right:430px;border:13px solid #04161d;border-radius:62px"
+   },
+   "min": 10.2,
+   "fx": [
+    [
+     0.09,
+     "click",
+     0.7
+    ],
+    [
+     0.44,
+     "click",
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "They tell you if it is clear. And the fog goes away.",
+   "cap": "They tell you if it is clear. And the fog goes away.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 94,
+    "b": 199,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "style": "top:64px;left:0;right:0;width:auto;text-align:center;font-size:66px;line-height:1.08;padding:0 300px",
+   "tag": 0,
+   "min": 5.2,
+   "fx": [
+    [
+     0.1,
+     "swish",
+     0.6
+    ],
+    [
+     0.62,
+     "chime",
+     0.7
+    ]
+   ],
+   "in": "wipe"
+  },
+  {
+   "say": "It is free for now, there is no account, and your voice stays on your phone.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "name",
+     0
+    ],
+    "html": "<div class=\"cap\" style=\"left:130px;top:170px;width:900px;font-size:88px;line-height:1.04;color:#06222b\">Your voice stays<br>on your phone.</div><div style=\"position:absolute;left:134px;top:490px;display:grid;gap:36px;width:900px\"><div data-in=\"0.08\" style=\"display:flex;gap:26px;align-items:center;font:700 46px/1.25 'National Park';color:#06222b\"><svg width=\"54\" height=\"54\" viewBox=\"0 0 46 46\" style=\"flex:none\"><path d=\"M5 25c5 3 8 7 11 12C21 24 29 13 41 7\" fill=\"none\" stroke=\"#0c4351\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Free for now, no account</span></div><div data-in=\"0.2\" style=\"display:flex;gap:26px;align-items:center;font:700 46px/1.25 'National Park';color:#06222b\"><svg width=\"54\" height=\"54\" viewBox=\"0 0 46 46\" style=\"flex:none\"><path d=\"M5 25c5 3 8 7 11 12C21 24 29 13 41 7\" fill=\"none\" stroke=\"#0c4351\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Nothing is sent, nothing is graded</span></div><div data-in=\"0.32\" style=\"display:flex;gap:26px;align-items:center;font:700 46px/1.25 'National Park';color:#06222b\"><svg width=\"54\" height=\"54\" viewBox=\"0 0 46 46\" style=\"flex:none\"><path d=\"M5 25c5 3 8 7 11 12C21 24 29 13 41 7\" fill=\"none\" stroke=\"#0c4351\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Works without a connection</span></div><div data-in=\"0.44\" style=\"display:flex;gap:26px;align-items:center;font:700 46px/1.25 'National Park';color:#06222b\"><svg width=\"54\" height=\"54\" viewBox=\"0 0 46 46\" style=\"flex:none\"><path d=\"M5 25c5 3 8 7 11 12C21 24 29 13 41 7\" fill=\"none\" stroke=\"#0c4351\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Also available in French</span></div></div><div data-in=\".3\" style=\"position:absolute;right:140px;top:236px;width:640px;height:560px;border-radius:56px;background:#062a36;color:#f1f5f0;display:flex;flex-direction:column;justify-content:center;padding:0 76px;box-shadow:0 30px 80px #06222b44\"><div style=\"font:400 40px 'National Park';opacity:.85;margin-bottom:18px\">To prepare</div><div style=\"font:700 56px/1.26 'National Park';letter-spacing:-.015em\">an oral exam,<br>a class talk,<br>a defence,<br>an interview</div></div>"
+   },
+   "tag": 0,
+   "min": 6.6
+  },
+  {
+   "say": "Try it now. Fifteen seconds is enough to get the idea.",
+   "cap": "Try it, 15 seconds.<br><span style=\"display:inline-block;margin-top:20px;background:#062a36;color:#f1f5f0;padding:12px 40px 16px;border-radius:40px;font-size:46px\">pardon.douzely.com</span>",
+   "pos": "bc",
+   "style": "color:#06222b;font-size:60px;bottom:150px;line-height:1.05",
+   "pic": {
+    "k": "shot",
+    "src": "name",
+    "a": 0,
+    "b": 149,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "tag": 0,
+   "pad": 1.8,
+   "in": "wipe"
+  }
+ ]
+}

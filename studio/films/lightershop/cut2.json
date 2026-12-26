@@ -1,0 +1,206 @@
+{
+ "name": "LighterShop",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "turn": 2,
+ "font_css": [
+  "/home/claude/biz/films/lightershop/fonts.css"
+ ],
+ "css": ".side .cap{font-size:62px!important;line-height:1.12!important}",
+ "theme": {
+  "font": "'SoraF'",
+  "ink": "#12304c",
+  "paper": "#dceef9",
+  "accent": "#c23a2c",
+  "veil": 0.82,
+  "weight": 700,
+  "side": 800
+ },
+ "scenes": [
+  {
+   "say": "Your Shopify store has collected apps, pop-ups and old code. You still pay for those apps every month.",
+   "cap": "Your Shopify store has<br>collected apps and<br>old code.<br><span data-in='.55' style='display:inline-block'>You still pay for<br>those apps.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "hook",
+    "a": 0,
+    "b": 124,
+    "until": 0.95
+   },
+   "style": "top:66px;left:76px;width:860px;font-size:62px;line-height:1.1;color:#12304c",
+   "tag": 0,
+   "note": "Invented store",
+   "in": "cut"
+  },
+  {
+   "say": "In our sample store, eight apps cost two hundred and thirteen dollars a month. That is more than two thousand, five hundred a year.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "hook",
+     118
+    ],
+    "html": "<div style=\"position:absolute;inset:0;background:#12304c\"></div><div style=\"position:absolute;left:120px;top:110px;width:860px;display:grid;grid-template-columns:1fr 1fr;gap:26px\"><div data-in=\"0.05\" style=\"background:#fff;color:#12304c;border-radius:10px;padding:26px 32px;font:650 40px/1.25 'SoraF'\">Reviews<div style=\"font-weight:500;font-size:36px\">US$15 a month</div></div><div data-in=\"0.10\" style=\"background:#fff;color:#12304c;border-radius:10px;padding:26px 32px;font:650 40px/1.25 'SoraF'\">Pop-ups<div style=\"font-weight:500;font-size:36px\">US$29 a month</div></div><div data-in=\"0.15\" style=\"background:#fff;color:#12304c;border-radius:10px;padding:26px 32px;font:650 40px/1.25 'SoraF'\">Pop-ups<div style=\"font-weight:500;font-size:36px\">US$19 a month</div></div><div data-in=\"0.20\" style=\"background:#fff;color:#12304c;border-radius:10px;padding:26px 32px;font:650 40px/1.25 'SoraF'\">Page builder<div style=\"font-weight:500;font-size:36px\">US$39 a month</div></div><div data-in=\"0.25\" style=\"background:#fff;color:#12304c;border-radius:10px;padding:26px 32px;font:650 40px/1.25 'SoraF'\">Translation<div style=\"font-weight:500;font-size:36px\">US$24 a month</div></div><div data-in=\"0.30\" style=\"background:#fff;color:#12304c;border-radius:10px;padding:26px 32px;font:650 40px/1.25 'SoraF'\">Email<div style=\"font-weight:500;font-size:36px\">US$45 a month</div></div><div data-in=\"0.35\" style=\"background:#fff;color:#12304c;border-radius:10px;padding:26px 32px;font:650 40px/1.25 'SoraF'\">Upsell<div style=\"font-weight:500;font-size:36px\">US$20 a month</div></div><div data-in=\"0.40\" style=\"background:#fff;color:#12304c;border-radius:10px;padding:26px 32px;font:650 40px/1.25 'SoraF'\">Chat<div style=\"font-weight:500;font-size:36px\">US$22 a month</div></div></div><div data-in=\".46\" style=\"position:absolute;right:120px;top:230px;width:700px;text-align:center;color:#fff;font:600 48px 'SoraF'\">Eight apps cost<div class=\"cap\" style=\"position:static;font-size:150px;line-height:1.25;color:#ff6a5b\">US$213</div>a month</div><div data-in=\".74\" style=\"position:absolute;right:120px;top:640px;width:700px;text-align:center;color:#fff;font:600 48px/1.3 'SoraF'\">That is US$2,556 a year.</div>"
+   },
+   "tag": "display:none",
+   "note": "Sample store, invented prices"
+  },
+  {
+   "say": "LighterShop takes out what your store no longer needs: unused apps, leftover code, and heavy pictures.",
+   "cap": "<i>LighterShop</i> takes out<br>what your store<br>no longer needs.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 0,
+    "b": 70
+   },
+   "style": "top:66px;left:76px;width:860px;font-size:66px;line-height:1.1;color:#12304c",
+   "tag": 0,
+   "note": "Invented store",
+   "in": "wipe"
+  },
+  {
+   "say": "First, weigh your store in our free tool. Add your apps, and you see the whole bill.",
+   "step": 1,
+   "cap": "Add your apps to our free scale. <span data-in='.5' style='display:inline-block'>You see the whole bill.</span>",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 0,
+    "b": 78,
+    "bg": [
+     "tool",
+     118
+    ],
+    "w": 442,
+    "style": "right:370px;border:12px solid #12304c;border-radius:44px",
+    "grow": 0,
+    "until": 0.95
+   },
+   "note": "Sample store, invented prices",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Next, take off the ones you no longer use, and watch the bill go down.",
+   "step": 2,
+   "cap": "Take off what you no longer use. <span data-in='.5' style='display:inline-block'>The bill goes down.</span>",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 84,
+    "b": 160,
+    "bg": [
+     "tool",
+     118
+    ],
+    "w": 442,
+    "style": "right:370px;border:12px solid #12304c;border-radius:44px",
+    "grow": 0,
+    "until": 0.92
+   },
+   "note": "Sample store, invented prices",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.3,
+     "click",
+     0.8
+    ],
+    [
+     0.55,
+     "click",
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Then you get a list: what to merge, what to ask about, and what to keep.",
+   "step": 3,
+   "cap": "You get a list: what to merge, ask about and keep.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 176,
+    "b": 262,
+    "bg": [
+     "tool",
+     118
+    ],
+    "w": 442,
+    "style": "right:370px;border:12px solid #12304c;border-radius:44px",
+    "grow": 0,
+    "until": 0.9
+   },
+   "note": "Sample store, invented prices",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "We do the clean-up on a copy of your theme. You check it, and only then it goes live.",
+   "cap": "We clean up a copy.<br>You check it.<br><span data-in='.6' style='display:inline-block'>Only then<br>it goes live.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 70,
+    "b": 137
+   },
+   "style": "top:66px;left:76px;width:800px;font-size:66px;line-height:1.1;color:#12304c",
+   "tag": 0,
+   "note": "Invented store",
+   "in": "wipe"
+  },
+  {
+   "say": "The clean-up has one fixed price: four hundred and fifty U.S. dollars for the first three shops.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "win",
+     137
+    ],
+    "html": "<div class=\"cap tl\" style=\"top:120px;left:110px;width:860px;font-size:74px;color:#12304c\">One clean-up,<br>one price.</div><div style=\"position:absolute;left:114px;top:430px;display:grid;gap:36px;width:860px;color:#12304c\"><div data-in=\"0.1\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'SoraF'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c23a2c\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Unused apps out</span></div><div data-in=\"0.2\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'SoraF'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c23a2c\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Leftover code out</span></div><div data-in=\"0.3\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'SoraF'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c23a2c\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Lighter pictures</span></div><div data-in=\"0.4\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'SoraF'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c23a2c\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Your old theme stays saved</span></div></div><div data-in=\".42\" style=\"position:absolute;right:110px;top:240px;width:740px;background:#fff;border:6px solid #12304c;border-radius:12px;padding:54px 30px 58px;text-align:center;color:#12304c\"><div style=\"font:650 46px 'SoraF'\">First three shops</div><div class=\"cap\" style=\"position:static;font-size:130px;line-height:1.2;white-space:nowrap;color:#c23a2c\">US$450</div><div style=\"font:650 46px/1.25 'SoraF'\">then US$625</div><div data-in=\".66\" style=\"font:600 36px/1.35 'SoraF';margin-top:28px;padding-top:26px;border-top:4px solid #12304c22\">The scale is free, with or without us</div></div>"
+   },
+   "min": 7.2,
+   "len0": 216,
+   "lead": 0.2,
+   "pad": 0.4643333333333337,
+   "halved": 1
+  },
+  {
+   "say": "Weigh your store now, for free, and see what you can let go.",
+   "cap": "Weigh your store now, for free,<br>and see what you can let go.<br><span style=\"display:inline-block;margin-top:16px;background:#c23a2c;color:#fff;padding:9px 32px 11px;border-radius:7px;font:700 40px 'SoraF';letter-spacing:0\">lightershop.douzely.com</span>",
+   "pos": "bc",
+   "style": "color:#12304c;font-size:54px;bottom:30px;line-height:1.14",
+   "pic": {
+    "k": "shot",
+    "src": "name",
+    "a": 0,
+    "b": 137,
+    "until": 0.8,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "tag": 0,
+   "pad": 1.4,
+   "in": "wipe"
+  }
+ ]
+}

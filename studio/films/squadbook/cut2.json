@@ -1,0 +1,264 @@
+{
+ "name": "SquadBook",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "turn": 2,
+ "font_css": [
+  "/home/claude/biz/sites/squadbook/fonts.css"
+ ],
+ "css": ".src{font-family:Barlow}.tag{font-size:36px}",
+ "theme": {
+  "font": "'Barlow Condensed'",
+  "ink": "#071E63",
+  "paper": "#F4F7FC",
+  "accent": "#0B3FC4",
+  "veil": 0.8,
+  "weight": 700,
+  "side": 820
+ },
+ "scenes": [
+  {
+   "say": "A new term starts at your sports academy. Sign-up forms and bank transfers arrive from everywhere, and you cannot see who has paid.",
+   "cap": "A new term starts at your<br>sports academy, <span data-in='.55' style='display:inline'>and you<br>cannot see who has paid.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "hook",
+    "a": 0,
+    "b": 125
+   },
+   "shade": "linear-gradient(172deg,#ffffffd0 0%,#ffffff90 18%,#ffffff00 32%)",
+   "style": "color:#071E63;left:80px;top:34px;width:900px;font-size:78px;line-height:1",
+   "tag": 0,
+   "in": "cut"
+  },
+  {
+   "say": "Your bank says that Chan has paid. But three children in your club are called Chan. So, you check every payment by hand.",
+   "cap": "",
+   "tag": "color:#fff",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "hook",
+     118
+    ],
+    "html": "<div style=\"position:absolute;inset:0;background:#071E63ea\"></div><div class=\"cap tc\" style=\"top:64px;font-size:116px;color:#fff;line-height:1\">“Chan” has paid. <i style=\"color:#FFD60A\">But which one?</i></div>\n<div style=\"position:absolute;left:110px;top:330px;width:560px;background:#F4F7FC;border-radius:10px;border-top:26px solid #FFD60A;padding:34px 44px 40px;color:#071E63\"><div style=\"font:600 50px Barlow\">Bank transfer from</div><div style=\"font-size:150px;line-height:1.02\">CHAN</div><div style=\"font-size:84px;line-height:1.1;color:#0B3FC4\">HK$1,440</div></div>\n<svg data-in=\".28\" viewBox=\"0 0 160 300\" width=\"160\" height=\"300\" style=\"position:absolute;left:696px;top:346px\"><path d=\"M8 150H130M96 112l40 38-40 38\" fill=\"none\" stroke=\"#fff\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"22 16\"/></svg>\n<div style=\"position:absolute;left:868px;top:338px;display:flex;gap:28px\"><div data-in=\"0.3\" style=\"position:relative;width:300px;text-align:center\"><svg viewBox=\"0 0 200 170\" width=\"300\"><path d=\"M62 10l-52 30 20 42 24-12v92h92V70l24 12 20-42-52-30c-10 18-66 18-76 0z\" fill=\"#FFD60A\" stroke=\"#fff\" stroke-width=\"5\" stroke-linejoin=\"round\"/></svg><div style=\"position:absolute;left:0;right:0;top:112px;font-size:112px;line-height:1;color:#071E63\">?</div><div style=\"font-size:62px;line-height:1.1;color:#fff;margin-top:4px\">Ka Yan Chan</div></div><div data-in=\"0.37\" style=\"position:relative;width:300px;text-align:center\"><svg viewBox=\"0 0 200 170\" width=\"300\"><path d=\"M62 10l-52 30 20 42 24-12v92h92V70l24 12 20-42-52-30c-10 18-66 18-76 0z\" fill=\"#FFD60A\" stroke=\"#fff\" stroke-width=\"5\" stroke-linejoin=\"round\"/></svg><div style=\"position:absolute;left:0;right:0;top:112px;font-size:112px;line-height:1;color:#071E63\">?</div><div style=\"font-size:62px;line-height:1.1;color:#fff;margin-top:4px\">Leo Chan</div></div><div data-in=\"0.44\" style=\"position:relative;width:300px;text-align:center\"><svg viewBox=\"0 0 200 170\" width=\"300\"><path d=\"M62 10l-52 30 20 42 24-12v92h92V70l24 12 20-42-52-30c-10 18-66 18-76 0z\" fill=\"#FFD60A\" stroke=\"#fff\" stroke-width=\"5\" stroke-linejoin=\"round\"/></svg><div style=\"position:absolute;left:0;right:0;top:112px;font-size:112px;line-height:1;color:#071E63\">?</div><div style=\"font-size:62px;line-height:1.1;color:#fff;margin-top:4px\">Mia Chan</div></div></div>\n<div data-in=\".66\" style=\"position:absolute;left:0;right:0;top:826px;text-align:center;font-size:92px;color:#fff\">So you check every payment by hand.</div>"
+   },
+   "note": "Invented names",
+   "fx": [
+    [
+     0.3,
+     "pop",
+     0.6
+    ],
+    [
+     0.37,
+     "pop",
+     0.6
+    ],
+    [
+     0.44,
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "SquadBook puts sign-ups, payments and attendance in one place, for sports academies, clubs and holiday camps.",
+   "cap": "<i>SquadBook</i> puts sign-ups, payments<br>and attendance in one place.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 0,
+    "b": 62
+   },
+   "style": "left:80px;top:30px;width:1180px;font-size:84px;line-height:1",
+   "tag": 0,
+   "in": "wipe"
+  },
+  {
+   "say": "First, parents sign up on their phone, and each family gets its own payment reference.",
+   "step": 1,
+   "cap": "Parents sign up on their phone. <span data-in='.55' style='display:inline-block'>Each family gets its own payment reference.</span>",
+   "style": "font-size:96px;line-height:1.02",
+   "pic": {
+    "k": "app",
+    "frames": "ui_parent",
+    "a": 6,
+    "b": 176,
+    "bg": [
+     "tool",
+     60
+    ],
+    "w": 600,
+    "style": "right:250px;border:12px solid #071E63;border-radius:44px",
+    "grow": 0
+   },
+   "note": "Invented academy, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.62,
+     "ding",
+     0.7
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "say": "Next, you paste the lines of your bank statement, and SquadBook shows who has paid.",
+   "step": 2,
+   "cap": "You paste your bank lines. <span data-in='.5' style='display:inline-block'>SquadBook shows who has paid.</span>",
+   "style": "font-size:96px;line-height:1.02",
+   "pic": {
+    "k": "app",
+    "frames": "ui_bank",
+    "a": 10,
+    "b": 170,
+    "bg": [
+     "tool",
+     60
+    ],
+    "w": 600,
+    "style": "right:250px;border:12px solid #071E63;border-radius:44px",
+    "grow": 0
+   },
+   "note": "Invented academy, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.12,
+     "paper",
+     0.8
+    ],
+    [
+     0.68,
+     "click",
+     0.8
+    ]
+   ],
+   "pad": 0.7
+  },
+  {
+   "say": "Then, the coach ticks who is here, even when the phone has no signal.",
+   "step": 3,
+   "cap": "The coach ticks who is here, <span data-in='.5' style='display:inline-block'>even with no signal.</span>",
+   "style": "font-size:96px;line-height:1.02",
+   "pic": {
+    "k": "app",
+    "frames": "ui_coach",
+    "a": 8,
+    "b": 132,
+    "bg": [
+     "tool",
+     60
+    ],
+    "w": 600,
+    "style": "right:250px;border:12px solid #071E63;border-radius:44px",
+    "grow": 0
+   },
+   "note": "Invented academy, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.12903225806451613,
+     "pen",
+     0.8
+    ],
+    [
+     0.25806451612903225,
+     "pen",
+     0.8
+    ],
+    [
+     0.3870967741935484,
+     "pen",
+     0.8
+    ],
+    [
+     0.5161290322580645,
+     "pen",
+     0.8
+    ],
+    [
+     0.6451612903225806,
+     "pen",
+     0.8
+    ],
+    [
+     0.7741935483870968,
+     "pen",
+     0.8
+    ],
+    [
+     0.9032258064516129,
+     "pen",
+     0.8
+    ]
+   ],
+   "pad": 0.6
+  },
+  {
+   "say": "Now, your coach has the right list at the pitch, and your office sees who still has to pay.",
+   "cap": "Your coach has the right list.<br><span data-in='.5' style='display:inline-block'>Your office sees who still has to pay.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 58,
+    "b": 121
+   },
+   "style": "left:80px;top:50px;width:1220px;font-size:88px;line-height:1.02",
+   "tag": 0,
+   "in": "wipe"
+  },
+  {
+   "say": "We set it up with your classes and your prices. The first two academies pay three thousand Hong Kong dollars, then four hundred and fifty a month.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "win",
+     100
+    ],
+    "html": "<div class=\"cap tl\" style=\"top:110px;left:110px;width:900px;font-size:112px;line-height:1\">We set it up for you.</div>\n<div style=\"position:absolute;left:112px;top:290px;display:grid;gap:44px;width:900px\"><div data-in=\"0.08\" style=\"display:flex;gap:28px;align-items:center;font:600 50px/1.15 Barlow\"><svg width=\"58\" height=\"58\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#0B3FC4\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Your classes, camps and prices</span></div><div data-in=\"0.18\" style=\"display:flex;gap:28px;align-items:center;font:600 50px/1.15 Barlow\"><svg width=\"58\" height=\"58\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#0B3FC4\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Your list of children brought in</span></div><div data-in=\"0.28\" style=\"display:flex;gap:28px;align-items:center;font:600 50px/1.15 Barlow\"><svg width=\"58\" height=\"58\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#0B3FC4\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Your office and coaches shown how</span></div><div data-in=\"0.8\" style=\"display:flex;gap:28px;align-items:center;font:600 50px/1.15 Barlow\"><svg width=\"58\" height=\"58\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#0B3FC4\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>No fee per child, no commission</span></div></div>\n<div data-in=\".38\" style=\"position:absolute;right:110px;top:236px;width:720px;background:#071E63;border-radius:12px;padding:52px 40px 56px;text-align:center;color:#fff\"><div style=\"font:600 50px Barlow\">First two academies</div><div style=\"font-size:176px;line-height:1.12;color:#FFD60A\">HK$3,000</div><div style=\"font:600 50px Barlow\">for the set-up</div><div data-in=\".66\" style=\"font-size:96px;line-height:1.1;margin-top:34px;padding-top:28px;border-top:4px dashed #ffffff66\">then HK$450 a month</div></div>"
+   },
+   "note": "After the first two academies, the set-up costs HK$6,000",
+   "min": 8.366666666666667,
+   "len0": 251,
+   "lead": 0.2,
+   "pad": 0.1048333333333349,
+   "halved": 1
+  },
+  {
+   "say": "Try it now, for free. Open our sample academy, and sign up a child.",
+   "cap": "Try it free: open our sample academy and sign up a child.<br><span style='display:inline-block;margin-top:14px;background:#FFD60A;color:#071E63;padding:4px 34px 9px;border-radius:8px;font:700 54px Barlow'>squadbook.douzely.com</span>",
+   "pos": "bc",
+   "style": "color:#fff;font-size:76px;bottom:28px;left:60px;right:60px;line-height:1",
+   "pic": {
+    "k": "shot",
+    "src": "name",
+    "a": 0,
+    "b": 129,
+    "until": 0.8,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "tag": 0,
+   "pad": 1.6,
+   "in": "wipe"
+  }
+ ]
+}

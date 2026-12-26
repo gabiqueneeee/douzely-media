@@ -1,0 +1,202 @@
+{
+ "name": "TriCard",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "turn": 2,
+ "font_css": [
+  "/home/claude/biz/films/tricard/fonts.css"
+ ],
+ "css": ".src{font-family:'Karla'}.side .cap{font-size:66px!important;line-height:1.04!important}",
+ "theme": {
+  "font": "'Cormorant Garamond'",
+  "ink": "#22334a",
+  "paper": "#dfe6ee",
+  "accent": "#c5301f",
+  "veil": 0.84,
+  "weight": 700,
+  "side": 440
+ },
+ "scenes": [
+  {
+   "say": "You have just moved to Hong Kong for work. Your colleagues' cards have a Chinese side. Yours is empty.",
+   "cap": "You are new in<br>Hong Kong. <span data-in='.60' style='display:inline-block'>The back of<br>your card<br>is empty.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "hook",
+    "a": 0,
+    "b": 124,
+    "until": 0.98
+   },
+   "style": "top:52px;left:70px;width:760px;font-size:82px;line-height:1.02;color:#fff",
+   "tag": 0,
+   "note": "Invented people",
+   "in": "cut"
+  },
+  {
+   "say": "Some of the people you meet read Chinese first. Your card does not tell them your job.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "hook",
+     110
+    ],
+    "html": "<div style=\"position:absolute;inset:0;background:#3f5468\"></div><div style=\"position:absolute;left:130px;top:230px;width:760px;height:456px;background:#fdfcf9;border-radius:10px;box-shadow:0 30px 70px #0006;text-align:center;color:#22334a\"><div class=\"cap\" style=\"position:static;font-size:96px;margin-top:104px;line-height:1.1\">Marianne Holt</div><div style=\"font:600 46px 'Karla';margin-top:18px\">Supply Chain Director</div><div style=\"font:500 38px 'Karla';margin-top:14px;color:#61718a\">Fernhollow Trading</div></div><div style=\"position:absolute;right:110px;top:215px;width:800px;color:#fff\"><div data-in=\".10\" class=\"cap\" style=\"position:static;font-size:86px;line-height:1.06\">Some people<br>read Chinese first.</div><div data-in=\".55\" class=\"cap\" style=\"position:static;font-size:86px;line-height:1.06;margin-top:60px;color:#ffc2b5\">Your card does not<br>tell them your job.</div></div>"
+   },
+   "tag": "color:#fff",
+   "note": "Invented person"
+  },
+  {
+   "say": "TriCard makes your name card in English and in Chinese, both Traditional and Simplified.",
+   "cap": "TriCard makes your<br>card in English<br>and in Chinese.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 0,
+    "b": 84
+   },
+   "style": "top:52px;left:70px;width:760px;font-size:82px;line-height:1.02;color:#fff",
+   "tag": 0,
+   "note": "Invented person",
+   "in": "wipe"
+  },
+  {
+   "say": "First, type your name, your job and your company. The card fills in as you type.",
+   "step": 1,
+   "cap": "Type your name, your job and your company.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 10,
+    "b": 100,
+    "bg": [
+     "win",
+     130
+    ],
+    "w": 1300,
+    "until": 0.95
+   },
+   "note": "Invented person, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Next, turn it over. You see it in Traditional, and in Simplified Chinese.",
+   "step": 2,
+   "cap": "Turn it over: Traditional and Simplified.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 104,
+    "b": 222,
+    "bg": [
+     "win",
+     130
+    ],
+    "w": 1300,
+    "until": 0.95
+   },
+   "note": "Invented person, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.14,
+     "click",
+     0.8
+    ],
+    [
+     0.62,
+     "click",
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Then, in every paid order, a native reader checks every Chinese word before you print.",
+   "step": 3,
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "win",
+     130
+    ],
+    "html": "<div style=\"position:absolute;left:84px;top:330px;width:92px;height:92px;border-radius:50%;background:#c5301f;color:#fff;font:700 54px/92px 'Karla';text-align:center\">3</div><div class=\"cap tl\" style=\"left:84px;top:450px;width:640px;font-size:72px;line-height:1.06;color:#22334a\">A native reader checks every Chinese word.</div><div style=\"position:absolute;right:110px;top:190px;width:960px;background:#fdfcf9;border-radius:12px;box-shadow:0 26px 70px #22334a33;padding:30px 60px 40px;color:#22334a\"><div style=\"display:flex;align-items:center;gap:34px;padding:26px 0;border-bottom:3px solid #22334a22\"><div style=\"flex:1\"><div style=\"font-family:'Noto Serif CJK HK';font-weight:700;font-size:62px;line-height:1.25\">賀曼寧</div><div style=\"font:500 36px 'Karla';color:#61718a\">your Chinese name, if you have one</div></div><svg data-in=\"0.25\" width=\"84\" height=\"84\" viewBox=\"0 0 46 46\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c5301f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg></div><div style=\"display:flex;align-items:center;gap:34px;padding:26px 0;border-bottom:3px solid #22334a22\"><div style=\"flex:1\"><div style=\"font-family:'Noto Serif CJK HK';font-weight:700;font-size:62px;line-height:1.25\">供應鏈總監</div><div style=\"font:500 36px 'Karla';color:#61718a\">Supply Chain Director</div></div><svg data-in=\"0.42\" width=\"84\" height=\"84\" viewBox=\"0 0 46 46\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c5301f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg></div><div style=\"display:flex;align-items:center;gap:34px;padding:26px 0;border-bottom:3px solid #22334a22\"><div style=\"flex:1\"><div style=\"font-family:'Noto Serif CJK HK';font-weight:700;font-size:62px;line-height:1.25\">蕨谷貿易有限公司</div><div style=\"font:500 36px 'Karla';color:#61718a\">Fernhollow Trading</div></div><svg data-in=\"0.58\" width=\"84\" height=\"84\" viewBox=\"0 0 46 46\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c5301f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg></div></div>"
+   },
+   "note": "Invented person, sample data",
+   "fx": [
+    [
+     0.25,
+     "pop",
+     0.6
+    ],
+    [
+     0.42,
+     "pop",
+     0.6
+    ],
+    [
+     0.58,
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Now you have the right card for every meeting, with a contact file and a personal page.",
+   "cap": "Now you have the<br>right card for<br>every meeting.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 84,
+    "b": 137
+   },
+   "style": "top:52px;left:70px;width:760px;font-size:82px;line-height:1.02;color:#fff",
+   "tag": 0,
+   "note": "Invented person",
+   "in": "wipe"
+  },
+  {
+   "say": "The card maker is free. Checked and finished for you, it costs two thousand, four hundred Hong Kong dollars.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "win",
+     136
+    ],
+    "html": "<div class=\"cap tl\" style=\"top:120px;left:110px;width:860px;font-size:96px;color:#22334a\">We check it<br>and finish it.</div><div style=\"position:absolute;left:114px;top:430px;display:grid;gap:36px;width:860px;color:#22334a\"><div data-in=\"0.1\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'Karla'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c5301f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>A print file, both sides</span></div><div data-in=\"0.2\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'Karla'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c5301f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>A page in two languages</span></div><div data-in=\"0.3\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'Karla'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c5301f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Profile text for LinkedIn</span></div><div data-in=\"0.4\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'Karla'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#c5301f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Chinese checked by a native</span></div></div><div data-in=\".42\" style=\"position:absolute;right:110px;top:240px;width:740px;background:#fff;border:6px solid #22334a;border-radius:12px;padding:54px 30px 58px;text-align:center;color:#22334a\"><div style=\"font:650 46px 'Karla'\">One person</div><div class=\"cap\" style=\"position:static;font-size:150px;line-height:1.2;white-space:nowrap;color:#c5301f\">HK$2,400</div><div style=\"font:650 46px/1.25 'Karla'\">once</div><div data-in=\".66\" style=\"font:600 36px/1.35 'Karla';margin-top:28px;padding-top:26px;border-top:4px solid #22334a22\">Five people or more: HK$1,600 each</div></div>"
+   },
+   "min": 7.2
+  },
+  {
+   "say": "Make your card now, for free. It takes about ten minutes.",
+   "cap": "Make your card now, for free.<br>It takes about ten minutes.<br><span style=\"display:inline-block;margin-top:16px;background:#fff;color:#22334a;padding:9px 32px 11px;border-radius:7px;font:700 40px 'Karla';letter-spacing:0\">tricard.douzely.com</span>",
+   "pos": "bc",
+   "style": "color:#fff;font-size:66px;bottom:24px;line-height:1.05",
+   "pic": {
+    "k": "shot",
+    "src": "name",
+    "a": 0,
+    "b": 137,
+    "until": 0.8,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "tag": 0,
+   "pad": 1.6,
+   "in": "wipe"
+  }
+ ]
+}

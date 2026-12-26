@@ -1,0 +1,185 @@
+{
+ "name": "FlatQuote",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "turn": 2,
+ "font_css": [
+  "/home/claude/biz/films/flatquote/fonts.css"
+ ],
+ "css": ".cap{letter-spacing:-.02em;line-height:1.1}.src{font-size:20px}",
+ "theme": {
+  "font": "'FamiljenF'",
+  "ink": "#2a1019",
+  "paper": "#f3ded7",
+  "accent": "#b3264a",
+  "veil": 0.82,
+  "weight": 600,
+  "side": 480
+ },
+ "scenes": [
+  {
+   "say": "You run a small design studio. And one renovation quote can take your whole evening.",
+   "cap": "You run a small design studio.<br><span data-in='.4' style='display:inline-block'>One renovation quote can take<br>your whole evening.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "desk",
+    "a": 0,
+    "b": 138
+   },
+   "style": "color:#fff;width:860px;font-size:58px;left:80px;top:70px",
+   "shade": "radial-gradient(ellipse 1050px 460px at 300px 120px,#1c0712fa 0%,#1c0712e6 55%,#1c071200 100%)",
+   "tag": 0,
+   "in": "cut"
+  },
+  {
+   "say": "Meanwhile the client is waiting, and may be asking other studios too.",
+   "cap": "Meanwhile,<br>the client is waiting,<br><span data-in='.45' style='display:inline-block'>and may be asking<br>other studios too.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "chat",
+    "a": 0,
+    "b": 98,
+    "until": 0.8
+   },
+   "style": "width:640px;font-size:60px",
+   "note": "Invented client"
+  },
+  {
+   "say": "FlatQuote writes that quote for you, item by item, from your own prices.",
+   "cap": "<i style='color:#f4c92f'>FlatQuote</i> writes that quote for you,<br>item by item, from your own prices.",
+   "pic": {
+    "k": "shot",
+    "src": "room",
+    "a": 0,
+    "b": 304,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "pos": "bc",
+   "style": "color:#fff;font-size:56px;bottom:34px;left:640px;right:40px;padding:38px 30px 44px;background:#4b1a30;border-radius:16px",
+   "tag": 0,
+   "min": 7.2,
+   "in": "wipe"
+  },
+  {
+   "say": "First, type in the client, the size of the flat, and the work they want.",
+   "step": 1,
+   "cap": "Type in the client, the size of the flat and the work they want.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_form",
+    "a": 0,
+    "b": 149,
+    "until": 0.92,
+    "bg": [
+     "chat",
+     98
+    ],
+    "w": 1230
+   },
+   "note": "Invented client, sample prices",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "The full quote appears, line by line. You check it, and change any price you like.",
+   "step": 2,
+   "cap": "The full quote appears. <span data-in='.45' style='display:inline-block'>You check it and change any price you like.</span>",
+   "pic": {
+    "k": "app",
+    "frames": "ui_quote",
+    "a": 0,
+    "b": 149,
+    "bg": [
+     "chat",
+     98
+    ],
+    "w": 1230
+   },
+   "note": "Invented client, sample prices",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.5,
+     "click",
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Then send it as a link. Your client reads it in English and Chinese, and says yes from their phone.",
+   "cap": "<div class=\"n\">3</div>Send it as a link. <span data-in='.3' style='display:inline-block'>Your client reads it<br>in English and Chinese,<br>and says yes<br>from their phone.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "accept",
+    "a": 0,
+    "b": 110
+   },
+   "style": "width:700px;font-size:56px",
+   "shade": "radial-gradient(ellipse 900px 640px at 330px 260px,#ecd5cdf6 0%,#ecd5cde0 55%,#ecd5cd00 100%)",
+   "note": "Invented client, sample prices"
+  },
+  {
+   "say": "And every job stays on one board, from the first call to the day you hand over the keys.",
+   "cap": "Every job stays on one board,<br><span data-in='.36' style='display:inline-block'>from the first call to the day<br>you hand over the keys.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "board",
+    "a": 0,
+    "b": 130
+   },
+   "pos": "tr",
+   "style": "width:900px;font-size:56px;text-align:right",
+   "note": "Invented client",
+   "in": "wipe"
+  },
+  {
+   "say": "We set it up for your studio, with your prices and your logo. From four thousand Hong Kong dollars, for the first two studios.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "home",
+     0
+    ],
+    "html": "<div class=\"cap tl\" style=\"top:140px;left:130px;width:820px;font-size:78px\">We set it up<br>for your studio.</div><div style=\"position:absolute;left:134px;top:400px;display:grid;gap:34px;width:900px\"><div data-in=\"0.08\" style=\"display:flex;gap:26px;align-items:center;font-size:44px;font-weight:500\"><svg width=\"46\" height=\"46\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#f4c92f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#2a1019\" stroke-width=\"5\"/></svg>Your own prices, line by line</div><div data-in=\"0.2\" style=\"display:flex;gap:26px;align-items:center;font-size:44px;font-weight:500\"><svg width=\"46\" height=\"46\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#f4c92f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#2a1019\" stroke-width=\"5\"/></svg>Quotes in English and Chinese</div><div data-in=\"0.32\" style=\"display:flex;gap:26px;align-items:center;font-size:44px;font-weight:500\"><svg width=\"46\" height=\"46\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#f4c92f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#2a1019\" stroke-width=\"5\"/></svg>Your name and logo on every quote</div><div data-in=\"0.7\" style=\"display:flex;gap:26px;align-items:center;font-size:44px;font-weight:500\"><svg width=\"46\" height=\"46\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#f4c92f\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#2a1019\" stroke-width=\"5\"/></svg>Works on your phone and computer</div></div><div data-in=\"0.4\" style=\"position:absolute;right:120px;top:210px;width:680px;background:#4b1a30;color:#fff;border-radius:14px;padding:54px 50px;text-align:center\"><div style=\"font-size:40px;font-weight:500\">Set-up from</div><div style=\"font-size:132px;font-weight:700;line-height:1.12;color:#f4c92f;letter-spacing:-.03em\">HK$4,000</div><div style=\"font-size:36px;font-weight:500;line-height:1.35\">for the first two studios,<br>then HK$600 a month</div></div>"
+   },
+   "min": 8.966666666666667,
+   "len0": 269,
+   "lead": 0.2,
+   "pad": 0.0926250000000013,
+   "halved": 1
+  },
+  {
+   "say": "Try it now, for free, and make a quote for one of your own jobs.",
+   "cap": "Try it free: make a quote for one of your own jobs.<br><span style=\"display:inline-block;margin-top:22px;background:#f4c92f;color:#2a1019;padding:10px 32px 13px;border-radius:8px;font-weight:700;font-size:44px\">flatquote.douzely.com</span>",
+   "pos": "bc",
+   "style": "color:#fff;font-size:54px;bottom:64px",
+   "pic": {
+    "k": "shot",
+    "src": "sky",
+    "a": 60,
+    "b": 222,
+    "until": 0.85,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "tag": 0,
+   "pad": 1.8,
+   "in": "wipe"
+  }
+ ]
+}

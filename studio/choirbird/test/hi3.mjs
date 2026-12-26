@@ -1,0 +1,4 @@
+import {rd,wr} from './wav.mjs';import {analyse,sing,parseSong,score} from '../src/choir.js';import {byId} from '../src/songs.js';
+const {x,sr}=rd('hi.wav');const cut=x.slice(2.55*sr,5.45*sr).map(v=>v*2.1);const f=.04*sr|0;for(let i=0;i<f;i++){cut[i]*=i/f;cut[cut.length-1-i]*=i/f}wr('hi_cut.wav',[cut],sr);
+const m=analyse(cut,sr);const p=parseSong(byId.silent);const shift=Math.round(70.5-(p.low+p.high)/2);const sc=score(p,{shift,size:12});const L=new Float32Array((sc.total+3)*sr|0),R=L.slice();
+for(const pt of sc.parts){const y=sing(m,pt.notes,pt.voice,sc.total);const a=(pt.pan+1)*Math.PI/4;for(let i=0;i<y.length;i++){L[i]+=y[i]*pt.gain*Math.cos(a)*.5;R[i]+=y[i]*pt.gain*Math.sin(a)*.5}}wr('hi_choir_dry.wav',[L,R],sr);console.log('shift',shift,'low',p.low+shift,'high',p.high+shift,'s',sc.total);

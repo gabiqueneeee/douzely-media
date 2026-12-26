@@ -1,0 +1,5 @@
+  score(n) { const e = root.querySelector('.pts b'); if (e) e.textContent = n; },
+  // a word that rises from the bird
+  pop(t, big) { const [x, y] = w.at(w.bx, w.y + 1.2, w.z - 1); const e = show(`<div class="pop${big ? ' big' : ''}" aria-hidden="true">${t}</div>`); const m = big ? Math.min(210, innerWidth * 0.44) : 80; e.style.left = Math.max(m, Math.min(innerWidth - m, x)) + 'px'; e.style.top = Math.max(120, y - 30) + 'px'; setTimeout(() => e.remove(), big ? 1500 : 900); },
+  lives(n) { root.querySelectorAll('.lives i').forEach((e, i) => e.classList.toggle('off', i >= n)); },
+  meters(d, p) { const e = root.querySelector('.far'); if (e) e.textContent = Math.round(d) + ' m'; const q = root.querySelector('.pts b'); if (q && q.textContent !== '' + p) q.textContent = p; },

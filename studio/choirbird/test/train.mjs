@@ -1,0 +1,7 @@
+import {open,root} from './run.mjs';import fs from 'fs';
+const p=await open(390,844,'/?test',8139);await p.lite();await p.addScriptTag({content:fs.readFileSync(root+'/test/robot.js','utf8')});await p.evaluate(()=>robot());
+await p.evaluate(async()=>{Object.assign(choirbird.S,{range:{lo:53,hi:76,first:{lo:55,hi:74}},birds:{hum:1},days:{'2026-12-20':{s:100,n:2,acc:[.61],k:{agi:[.52],ste:[.41],bre:4.1}}}});document.documentElement.className='in';});
+for(const [id,t] of [['w-runs',90],['w-long',90]]){await p.evaluate(id=>{void choirbird.warm(choirbird.WARM.find(x=>x.id===id))},id);await p.waitForFunction(()=>!choirbird.flight,null).catch(()=>{});
+ const t0=Date.now();while(Date.now()-t0<t*1000){await p.waitForTimeout(500);if(await p.$('.kick'))await p.evaluate(()=>document.querySelector('.low .go').click());if(await p.$('.here .sk'))break}
+ console.log(id,(Date.now()-t0)/1000,await p.evaluate(()=>[...document.querySelectorAll('.here .sk')].map(e=>e.innerText.replace(/\n/g,' ')).join(' | ')));await p.waitForTimeout(800);await p.shot('t_'+id)}
+await p.evaluate(()=>choirbird.home('you'));await p.waitForTimeout(600);await p.shot('t_you');await p.evaluate(()=>document.querySelector('.scroll').scrollTop=430);await p.shot('t_you2');await p.evaluate(()=>{choirbird.home('fly');const s=document.querySelector('.scroll');s.scrollTop=s.scrollHeight});await p.waitForTimeout(500);await p.shot('t_fly');await p.end();

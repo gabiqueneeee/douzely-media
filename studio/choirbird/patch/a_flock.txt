@@ -1,0 +1,3 @@
+// young birds with no name yet fill the places until you have found enough
+const YOUNG = [5, 0, 2, 6, 1, 4, 3, 2, 0, 5, 3, 1, 4, 6, 2, 5, 0, 3, 1, 4, 6, 2, 5, 0, 3].map((k, i) => ({ ...BIRDS[0], id: 'young' + i, body: PITCH[k], p1: '#fff1d3', p2: PITCH[(k + 1) % 7], p3: PITCH[(k + 3) % 7], crest: 0, tail: [1, 3][i % 2], size: 0.86 + ((i * 37) % 10) / 60 }));
+function flock(n) { w.setRibbon(ribbon().c); w.setBird(0, lead()); const c = company(25, YOUNG); w.flock.forEach((f, i) => { if (i === 0) return; if (i < n) { if (!f.on) { f.on = 1; f.fresh = 1; } w.setBird(i, c[i - 1]); } else f.on = 0; f.want = 0; f.hy = f.dz = f.dx = undefined; }); }

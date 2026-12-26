@@ -1,0 +1,22 @@
+// add up what a flight earned
+function earn(p, f) { const was = S.pts, sunsWas = allSuns(); f(); const done = []; for (const [k, v, big] of p) if (v) done.push(...note(k, v, big)); const found = look(); save(); return { got: S.pts - was, was, done, found, up: levelOf(S.pts) > levelOf(was) ? levelOf(S.pts) : 0, opened: MAP.find((m) => m.need > sunsWas && m.need <= allSuns()) }; }
+function log(song, res, secs, pcm) {
+  const acc = res.acc, d = day(); d.n++; d.s += secs; if (!app.finger) d.acc.push(+acc.toFixed(3)); S.sung += secs; const r = (S.songs[song.id] ||= { n: 0, best: 0 }), sunsWas = suns(song.id), goldWas = r.gold;
+  const win = earn([['song', song.level ? 1 : 0], ['warm', song.level ? 0 : 1], ['perfect', res.tally[2]], ['ribbon', res.full], ['acc', song.level ? Math.round(acc * 100) : 0, true], ['secs', secs]], () => { r.n++; r.last = today(); r.best = Math.max(r.best, acc); if (song.level && res.straight && acc >= 0.85) r.gold = 1; S.full += res.full; S.pts += res.pts + (song.level ? 15 * (suns(song.id) - sunsWas) : 0); });
+  if (song.level) { const id = Date.now().toString(36); S.records.unshift({ id, song: song.id, at: today(), acc: +acc.toFixed(3) }); S.records = S.records.slice(0, 200); if (pcm) { putVoice('r' + id, pcm.slice(0, s.ctx.sampleRate * 14), s.ctx.sampleRate); if (!S.firstVoice) S.firstVoice = 'r' + id; } }
+  save(); return { ...win, suns: suns(song.id), gold: r.gold && !goldWas };
+}
+// a new bird flies in and says hello
+function meet(b) {
+  return new Promise((r) => {
+    clear(); mark(); w.setBars([]); w.show = 0; flock(1); w.setBird(0, b); w.pad = port() ? 0.36 : 0.05; Object.assign(w.shot, { yaw: 1.15, back: 7.6, up: 1.5, ahead: 0.2, lift: 0.4, fov: 42, sunUp: 60, sun: -0.8, ease: 3 }); const t0 = w.time; app.drive = () => { w.speed += (8 - w.speed) * 0.05; const t = w.time - t0; return { y: Math.max(0, 5 - t * 5) + Math.sin(t * 1.4) * 0.5, level: 0.25, eye: 0, rays: 1, stiff: 5, ribbon: 1 }; };
+    const e = show(`<div class="low enter"><p class="kick">A new bird for your flock</p><h2>${esc(b.name)}</h2><p>${esc(b.note)}</p><div class="row"><button class="go">Welcome in</button><button class="soft">Let it lead the flock</button></div></div>`); tell(b.name + ' has joined your flock'); const out = () => { flock(3); r(); }; click(e, '.go', out); click(e, '.soft', () => { S.lead = b.id; save(); out(); });
+  });
+}
+app.meet = meet;
+// the bar that shows how far you are from the next level
+const levbar = (p) => { const l = levelOf(p), a = at(l), b = at(l + 1); return { l, u: (p - a) / (b - a), left: b - p }; };
+function winnings(k) {
+  const v = k.win; if (!v) return ''; const n = levbar(S.pts), a = levbar(v.was), rb = v.up && RIBBONS.filter((r) => r.level > levelOf(v.was) && r.level <= v.up).pop();
+  return `<div class="win">${v.suns ? sunrow(v.suns, 'big') : ''}<div class="gain">${SEED}<b>+${nf(v.got)}</b><span>${v.up ? `Level ${v.up}: ${rank(v.up)}` : `${nf(n.left)} to level ${n.l + 1}`}</span></div><div class="lb"><i style="--a:${a.l === n.l ? a.u : 0};--u:${n.u}"></i></div>${[v.gold && 'A gold record. The sleeve is now printed in gold.', rb && `New ribbon: ${rb.name}. Find it under Flock.`, v.opened && `${WORLDS[v.opened.w].name} is open: ${v.opened.songs.length} new songs.`, ...v.done.map((g) => `Goal done: ${g.t}. 60 seeds.`)].filter(Boolean).map((t) => `<p class="ok">${t}</p>`).join('')}</div>`;
+}

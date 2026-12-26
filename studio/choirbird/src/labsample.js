@@ -1,0 +1,16 @@
+// A labelled sample for people who have not sung yet: a library voice sings a real line through our own engine, and we measure it like any other.
+import { parseSong } from './choir.js';
+import { byId } from './songs.js';
+import { PitchTracker, midi } from './pitch.js';
+const rnd = (s) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9e3779b9) >>> 0) / 4294967296;
+let kept;
+export async function make(app) {
+  if (kept) return kept; await app.sound.wake(); await app.demoVoice(); const r = rnd(7), g = () => (r() + r() + r() - 1.5) / 1.5; const p = parseSong(byId.grace), ns = p.phrases.slice(0, 3).flat(), sp = 60 / 92, shift = 8; let gap = 0, last = -1; const off = { 0: 4, 2: -9, 4: 12, 7: -4, 9: 23, 11: 8 };
+  const notes = ns.map((n, i) => { const ph = p.phrases.findIndex((q) => q.includes(n)); if (ph !== last) { gap += last < 0 ? 0.1 : 0.45; last = ph; } return { t: n.b * sp + gap, d: n.l * sp * 0.97, m: n.m + shift + ((off[((n.m % 12) + 12) % 12] || 0) + g() * 16) / 100, v: 1, want: n.m + shift }; });
+  const end = notes.at(-1).t + notes.at(-1).d + 0.4, q = await app.sound.sing('demo', { notes, voice: { seed: 9, vib: 0.42, vibRate: 5.7, scoop: 0.9 } }, end), sr = app.sound.ctx.sampleRate, trace = [], tr = new PitchTracker(sr); tr.push(q.pcm, (f) => trace.push([+Math.max(0, f.t).toFixed(3), f.f0 && f.clear > 0.72 ? +midi(f.f0).toFixed(2) : 0]));
+  const days = {}, flights = [], now = new Date(); const ids = ['w-runs', 'ode', 'grace', 'w-arp', 'silent', 'w-long', 'greensleeves', 'twinkle']; const iso = (d) => d.toLocaleDateString('en-CA');
+  for (let i = 46; i >= 0; i--) { const u = 1 - i / 46, d = new Date(now); d.setDate(d.getDate() - i); if (i && r() < 0.42) continue; const k = iso(d), n = 1 + Math.floor(r() * 3); days[k] = { s: 0, n, acc: [] }; for (let j = 0; j < n; j++) { const s = 60 + r() * 260; days[k].s += s; flights.unshift({ id: 's' + i + j, song: i || j < n - 1 ? ids[Math.floor(r() * ids.length)] : 'grace', at: k, acc: 0.56 + 0.32 * u + g() * 0.05, miss: Math.round(33 - 17 * u + g() * 4), bias: Math.round(-9 + 12 * u + g() * 4), land: +(0.52 - 0.29 * u + g() * 0.05).toFixed(2), ste: 0.31 - 0.17 * u + g() * 0.03, bre: +(4.6 + 5.2 * u + g() * 0.9).toFixed(1), vr: +(5.2 + 0.5 * u + g() * 0.25).toFixed(1), ve: Math.round(24 + 22 * u + g() * 6), dyn: Math.round(14 + 7 * u + g() * 2), lo: 57 - Math.round(2.4 * u + r()), hi: 74 + Math.round(4.4 * u + r()), sec: s }); } }
+  const bell = (w, c) => { const o = {}; for (let k = -100; k <= 100; k += 5) o[k] = Math.exp(-0.5 * ((k - c) / w) ** 2) * (0.9 + r() * 0.2) + 0.012; return o; }; const N = {}; for (let m = 55; m <= 79; m++) { const c = m > 74 ? (m - 74) * 7 : m < 59 ? (59 - m) * -6 : 0, b = c + g() * 13, s = 8 + 30 * Math.exp(-(((m - 67) / 7) ** 2)); N[m] = [s, (Math.abs(b) + 9) * s, b * s]; }
+  const J = {}; for (const [k, a, b, t] of [[1, 6, 13, 0.2], [-1, -8, 15, 0.21], [2, 3, 11, 0.18], [-2, -4, 12, 0.19], [3, 5, 16, 0.23], [-3, -7, 17, 0.24], [4, 9, 19, 0.24], [5, -6, 21, 0.27], [-5, 12, 26, 0.3], [7, -14, 28, 0.33], [9, -22, 34, 0.38], [12, -26, 37, 0.41]]) J[k] = [20, a * 20, b * 20, t * 20];
+  return (kept = { flights, days, notes: N, jumps: J, hist: bell(17, 2), hist0: bell(34, -10), sheet: { trace, notes: notes.map((n) => [n.t, n.t + n.d, n.want]) }, pcm: q.pcm, sr, pick: flights[0], now: iso(now) });
+}

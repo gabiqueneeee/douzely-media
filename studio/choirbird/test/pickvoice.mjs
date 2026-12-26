@@ -1,0 +1,4 @@
+import {rd} from './wav.mjs';import {PitchTracker,midi} from '../src/pitch.js';import fs from 'fs';
+for(const f of process.argv.slice(2)){const {x,sr}=rd(f);const t=new PitchTracker(sr),fr=[];t.push(x,q=>fr.push({t:q.t,m:q.f0&&q.clear>.8?midi(q.f0):0,c:q.clear,r:q.rms}));
+ const runs=[];let c=null;for(const q of fr){if(q.m&&c&&Math.abs(q.m-c.av)<1.0){c.f.push(q);c.av+=(q.m-c.av)*.06}else{if(c&&c.f.length>40)runs.push(c);c=q.m?{av:q.m,f:[q]}:null}}if(c&&c.f.length>40)runs.push(c);
+ console.log(f.split('/').pop(),(x.length/sr).toFixed(1)+'s');for(const r of runs.sort((a,b)=>b.f.length-a.f.length).slice(0,4)){const n=r.f.length,a=r.f.reduce((s,q)=>s+q.m,0)/n,sd=Math.sqrt(r.f.reduce((s,q)=>s+(q.m-a)**2,0)/n),cl=r.f.reduce((s,q)=>s+q.c,0)/n,rm=r.f.reduce((s,q)=>s+q.r,0)/n;console.log('   ',r.f[0].t.toFixed(2),'-',r.f.at(-1).t.toFixed(2),'midi',a.toFixed(1),'wobble',sd.toFixed(2),'clear',cl.toFixed(3),'rms',rm.toFixed(3))}}

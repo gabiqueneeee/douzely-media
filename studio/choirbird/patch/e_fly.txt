@@ -1,0 +1,4 @@
+  const l = levbar(S.pts); b.prepend($(`<div class="lev"><div class="no">${l.l}</div><div><b>${rank(l.l)}</b><span>${SEED} ${nf(S.pts)} seeds, ${nf(l.left)} to level ${l.l + 1}</span><div class="lb"><i style="--a:${l.u};--u:${l.u}"></i></div></div></div>`)); b.append(t);
+  const sr = $(`<div class="skyrun"><div><h2>Sky Run</h2><p>${S.far ? `Your best is ${nf(S.far)} m. Today’s sky is ready.` : 'Steer through the rings with your voice. How far can you get?'}</p><button class="go">Fly the run</button></div></div>`); click(sr, '.go', () => skyrun()); b.append(sr);
+  b.append($('<h3>Today’s goals</h3>')); b.append($(`<ul class="goals">${goals().map((g) => `<li class="${g.done ? 'done' : ''}"><i style="--p:${Math.min(1, g.v / g.n)}"></i><span>${g.t}</span><em>${g.done ? '+60' : g.n > 1 ? (g.d ? `${Math.floor(g.v / g.d)}/${g.n / g.d}` : `${g.v}${g.u || ''}/${g.n}${g.u || ''}`) : ''}</em></li>`).join('')}</ul>`));
+  b.append(journey());

@@ -1,0 +1,5 @@
+import {chromium} from 'playwright-core';import fs from 'fs';
+const f=n=>'data:font/woff2;base64,'+fs.readFileSync('../dist/fonts/'+n).toString('base64');
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage({viewport:{width:1920,height:170}});
+await p.setContent(`<style>@font-face{font-family:C;src:url(${f('caprasimo.woff2')})}@font-face{font-family:H;src:url(${f('hanken.woff2')});font-weight:100 900}*{margin:0}body{background:#21102f;height:170px;color:#fff1d6;border-top:0;position:relative}i{display:block;height:10px;background:linear-gradient(90deg,#e8443a 20%,#f68b3c 0 40%,#fcc740 0 60%,#23a08c 0 80%,#3360a8 0)}h1{font:400 84px/1 C;position:absolute;left:140px;top:44px}p{font:600 27px/1.35 H;position:absolute;right:140px;top:52px;text-align:right}</style><i></i><h1>See yourself improve.</h1><p>Made in the app. Sample numbers.<br>The singer is a library voice.</p>`);
+await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:'cap.png'});await b.close();

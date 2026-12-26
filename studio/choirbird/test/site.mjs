@@ -1,0 +1,2 @@
+import {open,root} from './run.mjs';
+for(const [t,W,H] of [['sd',1366,768],['sm',390,844]]){const p=await open(W,H,'/?test',8131);await p.waitForTimeout(1500);await p.shot(t+'0');const h=await p.evaluate(()=>document.documentElement.scrollHeight);console.log(t,'height',h,'sideways',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));let i=1;for(let y=H*.95;y<h-10;y+=H*.96){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(350);await p.screenshot({path:`${root}/shots/${t}${i++}.jpg`,type:'jpeg',quality:80})}await p.end()}

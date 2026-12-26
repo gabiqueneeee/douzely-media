@@ -1,3 +1,32 @@
 # douzely-media
 
-The front page, pictures and films of douzely.com.
+Everything behind douzely.com: the sites, the films, and the sources that make them.
+
+| Folder | What it is |
+|---|---|
+| `home.html` | The front page of douzely.com (served as is) |
+| `sites/NAME/` | The live site NAME.douzely.com. Edit here, push, live within 5 minutes |
+| `m/` | Pictures and films. Cached for a day: give every changed file a new name |
+| `studio/choirbird/` | Source of the singing game |
+| `studio/films/`, `studio/film/`, `studio/tools/` | Scripts, voices and 3D sources of the films |
+| `studio/hero/` | Source of the front page |
+| `studio/worker.mjs` | The Cloudflare Worker that serves all sites (a copy: the live one is on Cloudflare) |
+| `.github/workflows/films.yml` | Draws films on up to 18 GitHub machines at once |
+
+This repository is public. Never put client names, email addresses, keys or personal details here.
+
+## Get a light copy
+
+    git clone --depth 1 --filter=blob:none --sparse https://github.com/gabiqueneeee/douzely-media
+    cd douzely-media && git sparse-checkout set sites studio/choirbird studio/tools .github
+
+## Choirbird
+
+    cd studio/choirbird && npm ci
+    node build.mjs        # the website, in dist/   -> copy into sites/choirbird/
+    node build.mjs art    # the claude.ai artifact, in dist-art/
+    node test/forgive.mjs # a pretend singer tests the note rules
+
+## Draw a film
+
+Write the film's name in `studio/DRAW` and push, or start "Draw films" by hand in Actions.

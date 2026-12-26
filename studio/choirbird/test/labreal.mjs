@@ -1,0 +1,5 @@
+import {open,root} from './run.mjs';import fs from 'fs';
+const p=await open(1360,860,'/?test',8143);await p.lite();await p.addScriptTag({content:fs.readFileSync(root+'/test/robot.js','utf8')});await p.evaluate(()=>robot({err:.25}));
+await p.evaluate(()=>{Object.assign(choirbird.S,{range:{lo:53,hi:76,first:{lo:55,hi:74}},birds:{hum:1}});document.documentElement.className='in';void choirbird.warm(choirbird.WARM.find(x=>x.id==='w-arp'))});
+const t0=Date.now();while(Date.now()-t0<90000){await p.waitForTimeout(500);if(await p.$('.kick'))await p.evaluate(()=>document.querySelector('.low .go').click());if(await p.$('.here .sk'))break}
+console.log(await p.evaluate(()=>JSON.stringify(choirbird.S.flights[0])));await p.evaluate(()=>choirbird.lab());await p.waitForTimeout(900);await p.screenshot({path:root+'/shots/lr0.jpg',type:'jpeg',quality:85});await p.evaluate(()=>document.querySelector('.vlab').scrollTop=800);await p.waitForTimeout(300);await p.screenshot({path:root+'/shots/lr1.jpg',type:'jpeg',quality:85});await p.end();

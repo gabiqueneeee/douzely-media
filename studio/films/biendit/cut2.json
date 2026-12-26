@@ -1,0 +1,224 @@
+{
+ "name": "BienDit",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "turn": 2,
+ "font_css": [
+  "/home/claude/biz/films/biendit/fonts.css",
+  "/home/claude/biz/sites/biendit/font-ui.css"
+ ],
+ "css": ".src{font-family:'Atkinson Hyperlegible Next Variable'}.side .cap{font-size:66px!important;line-height:1.08!important}",
+ "theme": {
+  "font": "'SpectralF'",
+  "ink": "#35277f",
+  "paper": "#f4f2fb",
+  "accent": "#cb1433",
+  "veil": 0.84,
+  "weight": 700,
+  "side": 760
+ },
+ "scenes": [
+  {
+   "say": "You sell to French shoppers, but a machine translated your product page. They can see it in the first line.",
+   "cap": "You sell to<br>French shoppers.<br>But a machine<br>translated<br>your page.",
+   "pic": {
+    "k": "shot",
+    "src": "hook",
+    "a": 0,
+    "b": 124,
+    "until": 0.95
+   },
+   "style": "top:70px;left:76px;width:760px;font-size:74px;line-height:1.04;color:#fdfdff",
+   "tag": 0,
+   "note": "Invented product",
+   "in": "cut"
+  },
+  {
+   "say": "On this page, a power bank became a food bank. A shopper who reads that may not trust the shop.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "hook",
+     119
+    ],
+    "html": "<div style=\"position:absolute;inset:0;background:#2b2170\"></div><div class=\"cap tc\" style=\"top:90px;font-size:80px;color:#fff\">“Banque d’alimentation”</div><div data-in=\".22\" style=\"position:absolute;left:150px;top:330px;width:740px;background:#fff;border-radius:12px;padding:46px;text-align:center;color:#35277f;font:650 46px/1.3 'Atkinson Hyperlegible Next Variable'\">You sell<div class=\"cap\" style=\"position:static;font-size:92px;color:#35277f;margin-top:14px\">a power bank</div></div><div data-in=\".40\" style=\"position:absolute;right:150px;top:330px;width:740px;background:#fbd5dc;border-radius:12px;padding:46px;text-align:center;color:#cb1433;font:650 46px/1.3 'Atkinson Hyperlegible Next Variable'\">They read<div class=\"cap\" style=\"position:static;font-size:92px;color:#cb1433;margin-top:14px\">a food bank</div></div><div data-in=\".62\" class=\"cap tc\" style=\"top:760px;font-size:62px;color:#fff\">They may not trust the shop.</div>"
+   },
+   "tag": "color:#fff",
+   "note": "Invented product"
+  },
+  {
+   "say": "BienDit corrects your French product pages. A native speaker rewrites them, so they read like a real shop.",
+   "cap": "<i>BienDit</i> corrects<br>your French<br>product pages.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 0,
+    "b": 76
+   },
+   "style": "top:66px;left:76px;width:760px;font-size:76px;line-height:1.04;color:#35277f",
+   "tag": 0,
+   "in": "wipe"
+  },
+  {
+   "say": "First, paste your page into our free test. The red pen marks what is wrong.",
+   "step": 1,
+   "cap": "Paste your page into our free test. <span data-in='.5' style='display:inline-block'>The red pen marks what is wrong.</span>",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 8,
+    "b": 160,
+    "bg": [
+     "tool",
+     118
+    ],
+    "w": 442,
+    "style": "right:370px;border:12px solid #35277f;border-radius:44px",
+    "grow": 0,
+    "until": 0.95
+   },
+   "note": "Invented product, sample text",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.3,
+     "pen",
+     0.7
+    ],
+    [
+     0.5,
+     "pen",
+     0.7
+    ],
+    [
+     0.7,
+     "pen",
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Next, tap a mark. You see why it is wrong, in English or in Chinese.",
+   "step": 2,
+   "cap": "Tap a mark to see why it is wrong, <span data-in='.5' style='display:inline-block'>in English or in Chinese.</span>",
+   "pic": {
+    "k": "app",
+    "frames": "ui_tool",
+    "a": 168,
+    "b": 262,
+    "bg": [
+     "tool",
+     118
+    ],
+    "w": 442,
+    "style": "right:370px;border:12px solid #35277f;border-radius:44px",
+    "grow": 0,
+    "until": 0.9
+   },
+   "note": "Invented product, sample text",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.12,
+     "click",
+     0.8
+    ],
+    [
+     0.62,
+     "click",
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Then send us the page. A native speaker rewrites the title, the text and the details.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "win",
+     119
+    ],
+    "html": "<div style=\"position:absolute;left:84px;top:330px;width:92px;height:92px;border-radius:50%;background:#cb1433;color:#fff;font:700 54px/92px 'Atkinson Hyperlegible Next Variable';text-align:center\">3</div><div class=\"cap tl\" style=\"left:84px;top:450px;width:500px;font-size:56px;line-height:1.1;color:#35277f\">A native speaker rewrites the title, the text and the details.</div><div style=\"position:absolute;right:90px;top:150px;width:1190px;background:#fff;border-radius:14px;box-shadow:0 20px 60px #35277f33;padding:54px 60px 60px;font:500 45px/1.3 'Atkinson Hyperlegible Next Variable'\"><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:46px 50px;align-items:center\"><div class=\"cap\" style=\"position:static;font-size:52px;color:#cb1433\">Before</div><div class=\"cap\" style=\"position:static;font-size:52px;color:#35277f\">After</div><div style=\"color:#5b5478;text-decoration:line-through #cb1433 5px\">Lumière De Camping</div><div data-in=\"0.2\" style=\"color:#35277f;font-weight:700\">Lanterne de camping</div><div style=\"color:#5b5478;text-decoration:line-through #cb1433 5px\">Peut travailler 60 heures!</div><div data-in=\"0.34\" style=\"color:#35277f;font-weight:700\">Jusqu’à 60 heures d’autonomie</div><div style=\"color:#5b5478;text-decoration:line-through #cb1433 5px\">Preuve de l’eau</div><div data-in=\"0.48\" style=\"color:#35277f;font-weight:700\">Résiste à la pluie</div></div></div>"
+   },
+   "note": "Invented product, sample text",
+   "fx": [
+    [
+     0.2,
+     "pen",
+     0.7
+    ],
+    [
+     0.34,
+     "pen",
+     0.7
+    ],
+    [
+     0.48,
+     "pen",
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Now your page reads like one that a French shop wrote itself.",
+   "cap": "Now your page<br>reads like one<br>that a French shop<br>wrote itself.",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 76,
+    "b": 125
+   },
+   "style": "top:66px;left:76px;width:900px;font-size:70px;line-height:1.04;color:#35277f",
+   "tag": 0,
+   "note": "Invented product",
+   "in": "wipe"
+  },
+  {
+   "say": "The test is free. We check and rewrite your ten most important product pages for three hundred U.S. dollars.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "win",
+     119
+    ],
+    "html": "<div class=\"cap tl\" style=\"top:120px;left:110px;width:860px;font-size:80px;color:#35277f\">We rewrite<br>your French.</div><div style=\"position:absolute;left:114px;top:430px;display:grid;gap:36px;width:860px;color:#35277f\"><div data-in=\"0.1\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'Atkinson Hyperlegible Next Variable'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#cb1433\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Title, text and details</span></div><div data-in=\"0.2\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'Atkinson Hyperlegible Next Variable'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#cb1433\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>By a native speaker</span></div><div data-in=\"0.3\" style=\"display:flex;gap:26px;align-items:center;font:650 46px/1.25 'Atkinson Hyperlegible Next Variable'\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#cb1433\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>The texts are yours</span></div></div><div data-in=\".42\" style=\"position:absolute;right:110px;top:240px;width:740px;background:#fff;border:6px solid #35277f;border-radius:12px;padding:54px 30px 58px;text-align:center;color:#35277f\"><div style=\"font:650 46px 'Atkinson Hyperlegible Next Variable'\">Ten product pages</div><div class=\"cap\" style=\"position:static;font-size:130px;line-height:1.2;white-space:nowrap;color:#cb1433\">US$300</div><div style=\"font:650 46px/1.25 'Atkinson Hyperlegible Next Variable'\">once</div><div data-in=\".66\" style=\"font:600 36px/1.35 'Atkinson Hyperlegible Next Variable';margin-top:28px;padding-top:26px;border-top:4px solid #35277f22\">The test on the site is free</div></div>"
+   },
+   "min": 7.533333333333333,
+   "len0": 226,
+   "lead": 0.2,
+   "pad": 0.0956666666666668,
+   "halved": 1
+  },
+  {
+   "say": "Paste your page today, for free, and see what a French shopper sees.",
+   "cap": "Paste your page, for free, and see<br>what a French shopper sees.<br><span style=\"display:inline-block;margin-top:16px;background:#fff;color:#35277f;padding:9px 32px 11px;border-radius:7px;font:700 40px 'Atkinson Hyperlegible Next Variable';letter-spacing:0\">biendit.douzely.com</span>",
+   "pos": "bc",
+   "style": "color:#fff;font-size:58px;bottom:26px;line-height:1.08",
+   "pic": {
+    "k": "shot",
+    "src": "name",
+    "a": 0,
+    "b": 131,
+    "until": 0.8,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "tag": 0,
+   "pad": 1.3,
+   "in": "wipe"
+  }
+ ]
+}

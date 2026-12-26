@@ -1,0 +1,226 @@
+{
+ "name": "HamperDesk",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "turn": 2,
+ "font_css": [
+  "/home/claude/biz/sites/hamperdesk/font-head.css",
+  "/home/claude/biz/sites/hamperdesk/font-text.css"
+ ],
+ "css": ".src{font-family:Figtree}.n{font-family:Figtree}",
+ "theme": {
+  "font": "'Young Serif'",
+  "ink": "#123a2b",
+  "paper": "#dfeae1",
+  "accent": "#c8102e",
+  "veil": 0.82,
+  "weight": 400,
+  "side": 470
+ },
+ "scenes": [
+  {
+   "say": "A company orders forty gift hampers from your shop. Then the names and addresses arrive on WhatsApp, and they keep changing.",
+   "cap": "A company orders<br>forty gift hampers.<br><span data-in='.42' style='display:inline-block;color:#f2cf78'>Then the list keeps<br>changing on WhatsApp.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "hook",
+    "a": 0,
+    "b": 125
+   },
+   "shade": "linear-gradient(115deg,#08251bcc 0%,#08251b88 26%,#08251b00 42%)",
+   "style": "color:#fff6e2;left:70px;top:52px;width:700px;font-size:60px;line-height:1.08",
+   "tag": 0,
+   "in": "cut"
+  },
+  {
+   "say": "You retype every name by hand. And if one floor number is missing, that hamper can come back to you.",
+   "cap": "",
+   "tag": "color:#fff6e2",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "hook",
+     118
+    ],
+    "html": "<div style=\"position:absolute;inset:0;background:#0d2c20e6\"></div><div class=\"cap tl\" style=\"left:100px;top:250px;width:760px;font-size:80px;color:#fff6e2\">You retype every name by hand.</div><div data-in=\".34\" style=\"position:absolute;left:100px;top:510px;width:760px;font-size:80px;line-height:1.1;letter-spacing:-.01em;color:#f2cf78\">If one floor is missing, the hamper can come back.</div><div style=\"position:absolute;right:110px;top:236px;width:860px;height:640px\"><svg viewBox=\"0 0 860 640\" width=\"860\" height=\"640\" style=\"position:absolute;inset:0\"><path d=\"M70 4H790L856 70V636H4V70Z\" fill=\"#fffdf6\" stroke=\"#f2cf78\" stroke-width=\"7\"/><circle cx=\"430\" cy=\"50\" r=\"19\" fill=\"#123a2b\"/></svg><svg viewBox=\"0 0 60 120\" width=\"66\" style=\"position:absolute;left:50%;margin-left:-33px;top:-84px\"><path d=\"M30 112C6 80 8 8 30 8s24 72 0 104\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\"/><path d=\"M30 112C6 80 8 8 30 8s24 72 0 104\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"9\" stroke-dasharray=\"9 9\"/></svg>\n<div style=\"position:absolute;left:70px;top:104px;font-size:76px;color:#123a2b;line-height:1.1\">Hélène Dubreuil</div>\n<div data-in=\".34\" style=\"position:absolute;left:70px;top:226px;width:720px;height:112px;border:7px dashed #c8102e;border-radius:10px;background:#c8102e14;display:grid;place-items:center;font:700 60px Figtree;color:#c8102e\">Which floor?</div>\n<div style=\"position:absolute;left:70px;top:372px;font:600 58px/1.25 Figtree;color:#123a2b\">Magpie Court<br>Kennedy Town</div></div>\n<div style=\"position:absolute;right:70px;top:716px;transform:rotate(-9deg)\"><div data-in=\".66\" style=\"border:10px solid #c8102e;border-radius:14px;padding:10px 40px 14px;font:800 104px Figtree;letter-spacing:.02em;color:#c8102e;background:#fffdf6\">RETURNED</div></div>"
+   },
+   "note": "Invented address",
+   "fx": [
+    [
+     0.34,
+     "pop",
+     0.6
+    ],
+    [
+     0.66,
+     "stamp",
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "HamperDesk is an online order page for food and wine shops. It turns your client's list into address labels and gift cards.",
+   "cap": "<i>HamperDesk</i> turns<br>your client’s list into<br>labels and gift cards.<br><span data-in='.2' style='display:inline-block;font:600 50px Figtree;letter-spacing:0;margin-top:20px'>For food and wine shops</span>",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 0,
+    "b": 62
+   },
+   "style": "left:80px;top:62px;width:700px;font-size:64px;line-height:1.1",
+   "tag": 0,
+   "in": "wipe"
+  },
+  {
+   "say": "First, your client pastes the list of names, straight from Excel.",
+   "step": 1,
+   "cap": "Your client pastes the list, straight from Excel.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_list",
+    "a": 8,
+    "b": 150,
+    "bg": [
+     "tool",
+     60
+    ],
+    "w": 1270
+   },
+   "note": "Invented shop, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.14,
+     "paper",
+     0.8
+    ],
+    [
+     0.6,
+     "click",
+     0.8
+    ]
+   ],
+   "min": 5
+  },
+  {
+   "say": "Next, HamperDesk shows what is missing, like a floor number, and your client adds it.",
+   "step": 2,
+   "cap": "HamperDesk shows what is missing. <span data-in='.55' style='display:inline-block'>Your client adds it.</span>",
+   "pic": {
+    "k": "app",
+    "frames": "ui_fix",
+    "a": 4,
+    "b": 176,
+    "bg": [
+     "tool",
+     60
+    ],
+    "w": 1270
+   },
+   "note": "Invented shop, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.22,
+     "click",
+     0.7
+    ],
+    [
+     0.7,
+     "ding",
+     0.7
+    ]
+   ],
+   "pad": 0.8
+  },
+  {
+   "say": "Then, you print an address label and a gift card for every hamper.",
+   "step": 3,
+   "cap": "You print an address label and a gift card for every hamper.",
+   "pic": {
+    "k": "app",
+    "frames": "ui_print",
+    "a": 14,
+    "b": 130,
+    "bg": [
+     "tool",
+     60
+    ],
+    "w": 1270
+   },
+   "note": "Invented shop, sample data",
+   "fx": [
+    [
+     0.05,
+     "pop",
+     0.6
+    ],
+    [
+     0.52,
+     "paper",
+     0.9
+    ]
+   ],
+   "pad": 0.8
+  },
+  {
+   "say": "Now, every hamper leaves with a name on it, and nobody had to retype the list.",
+   "cap": "Every hamper leaves<br>with a name on it.<br><span data-in='.5' style='display:inline-block'>Nobody had to<br>retype the list.</span>",
+   "pic": {
+    "k": "shot",
+    "src": "win",
+    "a": 58,
+    "b": 119
+   },
+   "style": "left:80px;top:62px;width:700px;font-size:64px;line-height:1.1",
+   "tag": 0,
+   "in": "wipe"
+  },
+  {
+   "say": "We set it up with your own gifts and prices. For our first two shops, the set-up and one full season cost four thousand, nine hundred Hong Kong dollars.",
+   "cap": "",
+   "pic": {
+    "k": "html",
+    "bg": [
+     "win",
+     100
+    ],
+    "html": "<div class=\"cap tl\" style=\"top:110px;left:110px;width:900px;font-size:84px\">We set it up for you.</div>\n<div style=\"position:absolute;left:112px;top:290px;display:grid;gap:44px;width:890px\"><div data-in=\"0.08\" style=\"display:flex;gap:28px;align-items:center;font:600 50px/1.15 Figtree\"><svg width=\"58\" height=\"58\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#123a2b\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Your gifts, prices and delivery days</span></div><div data-in=\"0.16\" style=\"display:flex;gap:28px;align-items:center;font:600 50px/1.15 Figtree\"><svg width=\"58\" height=\"58\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#123a2b\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>Your shop’s name and colours</span></div><div data-in=\"0.24\" style=\"display:flex;gap:28px;align-items:center;font:600 50px/1.15 Figtree\"><svg width=\"58\" height=\"58\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#123a2b\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>A test with two of your past orders</span></div><div data-in=\"0.32\" style=\"display:flex;gap:28px;align-items:center;font:600 50px/1.15 Figtree\"><svg width=\"58\" height=\"58\" viewBox=\"0 0 46 46\" style=\"flex:none\"><circle cx=\"23\" cy=\"23\" r=\"23\" fill=\"#123a2b\"/><path d=\"M12 24l8 8 15-17\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\"/></svg><span>All accounts in your own name</span></div></div>\n<div data-in=\".36\" style=\"position:absolute;right:100px;top:250px;width:740px;height:600px\"><svg viewBox=\"0 0 740 600\" width=\"740\" height=\"600\" style=\"position:absolute;inset:0\"><path d=\"M62 4H678L736 62V596H4V62Z\" fill=\"#fffdf6\" stroke=\"#123a2b\" stroke-width=\"6\"/><circle cx=\"370\" cy=\"48\" r=\"17\" fill=\"#123a2b\"/></svg><svg viewBox=\"0 0 60 120\" width=\"66\" style=\"position:absolute;left:50%;margin-left:-33px;top:-84px\"><path d=\"M30 112C6 80 8 8 30 8s24 72 0 104\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\"/><path d=\"M30 112C6 80 8 8 30 8s24 72 0 104\" fill=\"none\" stroke=\"#c8102e\" stroke-width=\"9\" stroke-dasharray=\"9 9\"/></svg>\n<div style=\"position:absolute;inset:92px 0 0;text-align:center\"><div style=\"font:600 50px Figtree\">First two shops</div><div style=\"font-size:132px;line-height:1.2;color:#c8102e\">HK$4,900</div><div style=\"font:600 50px/1.2 Figtree\">for set-up and<br>one full season</div><div style=\"font:600 40px Figtree;margin-top:30px;color:#3f5a4d\">Then HK$9,000 a season</div></div></div>"
+   },
+   "note": "A season is Chinese New Year, Mid-Autumn or Christmas",
+   "min": 9.466666666666667,
+   "len0": 284,
+   "lead": 0.2,
+   "pad": 0.09133333333333439,
+   "halved": 1
+  },
+  {
+   "say": "Try it now, for free. Paste a list of names, and watch it turn into gift tags.",
+   "cap": "Try it free: paste a list of names, and watch it turn into gift tags.<br><span style='display:inline-block;margin-top:16px;background:#f2cf78;color:#123a2b;padding:6px 34px 10px;border-radius:8px;font:700 52px Figtree;letter-spacing:0'>hamperdesk.douzely.com</span>",
+   "pos": "bc",
+   "style": "color:#fff6e2;font-size:52px;bottom:26px;left:60px;right:60px;line-height:1.1",
+   "pic": {
+    "k": "shot",
+    "src": "name",
+    "a": 0,
+    "b": 125,
+    "until": 0.8,
+    "zoom": [
+     1,
+     1
+    ]
+   },
+   "tag": 0,
+   "pad": 1.6,
+   "in": "wipe"
+  }
+ ]
+}

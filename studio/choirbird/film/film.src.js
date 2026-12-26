@@ -1,0 +1,50 @@
+import {World,pathX} from '../src/world.js';import {BIRDS,birdById} from '../src/flock.js';const LB=['twinkle','birthday','ribbon','lullaby','saints','run','greensleeves','clair'].map(k=>birdById[k]);import {sleeve} from '../src/sleeve.js';import {byId} from '../src/songs.js';import {T,CAP} from './plan.js';import D from './data.json';
+const c=document.getElementById('c');const w=new World(c,{preserve:true});w.resize(1920,1080,1);window.w=w;const cap=document.getElementById('cap'),card=document.getElementById('card');
+const col=(p,m)=>(m-p.low+2)/Math.max(8,p.high-p.low+4);
+const noteAt=(ns,t)=>ns.find(n=>t>=n.t-.03&&t<n.t+n.d+.02);
+const birds=(n)=>{w.flock.forEach((f,i)=>{f.on=i<n?1:0;f.want=0;f.hy=f.dx=f.dz=undefined;if(i&&i<n)w.setBird(i,LB[(i-1)%8])})};
+const place=(o)=>{w.setWorld(o.w,true);w.noRun();w.bl.fill(-99);w.z=o.z;w.y=o.y||0;w.ty=w.y;w.vy=0;w.cy=undefined;w.pad=w.pb=o.pad||0;w.side=w.sd=o.side||0;Object.assign(w.shot,{yaw:.62,back:13.5,up:3.2,ahead:4.6,lift:1.9,fov:46,sunUp:104,sun:-.52,ease:.7},o.shot);Object.assign(w.cur,w.shot);w.sx=w.shot.sun;w.sy=w.shot.sunUp;w.show=o.show||0;w.speed=o.speed||6.5;w.tail=o.tail??.3;birds(o.n||1);w.base=o.base??D.med;w.setBars([]);w.rw=0;w.step(1/60,{y:w.y,level:0,ribbon:0});w.rp.forEach(q=>Object.assign(q,{x:w.bx,y:w.y,z:w.z+.85,w:0}));w.level=0};
+// bars whose notes meet the bird exactly at the time they are sung
+const line=(ns,p,at,Z)=>ns.map(n=>({z:w.z-(at+n.t)*Z,len:n.d*Z-.55,y:w.yOf(n.m),c:col(p,n.m-p.shift),n}));
+const drift=(t,k=1)=>Math.sin(t*1.1)*.35*k;
+const S=[
+ {a:T.s1,b:T.s2,init(){place({w:2,z:-60,side:640,speed:7,shot:{yaw:.6,back:14}});},go(t){const n=t<T.stop?noteAt(D.row.notes,t-T.row):0;const st=t>=T.stop;if(st){w.speed+=(2.2-w.speed)*.05;w.shot.sunUp=60}else w.speed=7;return n?{y:w.yOf(n.m+3.5)*.8,level:.75,ribbon:1,stiff:7}:{y:st?-2.6:w.y,level:0,ribbon:0,stiff:st?2.6:4}}},
+ {a:T.s2,b:T.s3,init(){place({w:3,z:-900,y:-3,side:560,speed:3,shot:{yaw:.72,back:15,sunUp:50}})},go(t){return{y:-3+Math.sin(t*2.1)*.3,level:0,ribbon:0,stiff:3}}},
+ {a:T.s3,b:T.s4,init(){place({w:0,z:-300,y:-2,side:700,shot:{yaw:.62,back:16,sunUp:112},speed:8});w.shot.back=12.5},go(t){const u=t-T.s3;return{y:-2+Math.min(1,u/1.6)*3.4+drift(t,.6),level:u>.4?.55:0,ribbon:u>.4?1:0,stiff:4}}},
+ {a:T.s4,b:T.s5,init(){place({w:0,z:-720,y:-1,side:740,speed:7,shot:{yaw:.7,back:12.5}});this.m=D.med},go(t){const u=t-T.laa;const f=u>=0&&D.laa.find(q=>q[0]>=u);if(f&&f[1]){this.m=f[1];return{y:Math.max(-3.6,Math.min(4.4,(f[1]-D.med+2.5)*.62)),level:.4+Math.min(.6,f[2]*6),ribbon:1,stiff:12}}
+   const v=t-T.v4;const y=v<0?-1:v<1.9?-1+Math.min(1,Math.max(0,v-.5)/1)*2.2:v<4?1.2+Math.sin((v-1.9)*3)*1.5:0;return{y,level:v>.4&&v<4&&u<0?.45:0,ribbon:v>.4&&v<4&&u<0?1:0,stiff:5}}},
+ {a:T.s5,b:T.ta,init(){place({w:1,z:-1400,y:-1.5,side:760,n:2,base:D.med-2.2,speed:6.6,tail:.14,shot:{yaw:.6,back:15.5,ahead:4.4}});const Z=6.6;this.g=line(D.guide.notes,D.guide,T.guide-T.s5,Z);this.l=line(D.line.notes,D.line,T.line-T.s5,Z);this.x=[{z:w.z-(T.v6-T.s5+.9)*Z,len:2.6*Z*.55,y:w.yOf(D.line.notes[1].m),c:.55,n:{t:0,d:9}}];w.setBars([...this.g,...this.l,...this.x])},
+   go(t){const g=w.flock[1];const gt=t-T.guide,lt=t-T.line;const gn=noteAt(D.guide.notes,gt),ln=noteAt(D.line.notes,lt);const all=[[D.guide.notes,gt,0],[D.line.notes,lt,this.g.length]];all.forEach(([ns,u,o])=>ns.forEach((n,i)=>{const f=(u-n.t)/n.d;if(f>0)w.bar(o+i,Math.min(1,f),f<1?1:0);if(u>n.t+n.d+.12)w.hideBar(o+i)}));
+    g.want=gn?1:0;if(gn||gt<0){g.hy=w.yOf((gn||D.guide.notes[0]).m);g.dz=-1.2;g.dx=-1}else{g.hy=undefined;g.dz=-9;g.dx=-7;g.on=Math.max(0,g.on-.03)}
+    const k=this.g.length+this.l.length;const v=t-T.v6;if(v>.2){ // lost for a moment: the world slows down and waits, then the voice finds the note
+      const lost=v<1.9;w.speed+=((lost?1.1:6.6)-w.speed)*.12;const u=Math.min(1,Math.max(0,(v-1.5)/.5));const yb=w.yOf(D.line.notes[1].m);if(!lost)w.bar(k,Math.min(1,(v-1.9)/1.1),1);return{y:yb-2.1+2.1*u*u*(3-2*u),level:.5,ribbon:1,stiff:9}}
+    if(ln)return{y:w.yOf(ln.m),level:.7,ribbon:1,stiff:8.5};return{y:gn?w.yOf(gn.m)-2.3:-1.5,level:gn?.2:0,ribbon:0,stiff:4}}},
+ ...[['ta','tb','arun',0,-1650,15,{yaw:.58,back:15,ahead:5.4}],['tb','tc','aleap',2,-1500,8.5,{yaw:.6,back:16.5,ahead:4.8}],['tc','td','along',3,-1300,7.5,{yaw:.62,back:15,ahead:5}]].map(([a,b,k,wd,z,Z,shot])=>({a:T[a],b:T[b],init(){const q=D[k];place({w:wd,z,y:-2,side:620,speed:Z,base:(q.low+q.high)/2-.9,tail:.5,shot:{sunUp:108,...shot}});this.l=q.notes.map(n=>({z:w.z-(T[k]+n.t-T[a])*Z,len:Math.max(.5,n.d*Z-(k==='arun'?.28:.5)),y:w.yOf(n.m),c:col(q,n.m)}));w.setBars(this.l);this.n=0},
+   go(t){const q=D[k],u=t-T[k];q.notes.forEach((n,i)=>{const f=(u-n.t)/n.d;if(f>0)w.bar(i,Math.min(1,f),f<1?1:0);if(f>=1&&i===this.n){this.n++;w.burst(k==='arun'?3:12,w.yOf(n.m))}});const nn=noteAt(q.notes,u),y=nn?w.yOf(nn.m):u<0?w.yOf(q.notes[0].m)-.4:w.y;return{y,level:nn?.8:0,ribbon:nn?1:0,stiff:k==='arun'?22:9,eye:y*.58,stripes:k==='arun'?Math.min(5,1+Math.floor(this.n/6)):5,rays:k!=='arun'||this.n>24?.9:0}}})),
+ {a:T.td,b:T.s55,init(){place({w:1,z:-2100,y:.4,side:-760,speed:6.5,n:5,show:1,base:D.med,shot:{yaw:.6,back:20,up:3.6,lift:2.2,ahead:-1,sunUp:120,sun:-.3},tail:.6})},go(t){return{y:.4+drift(t),level:.35,ribbon:1,stiff:4,eye:.6}}},
+ {a:T.s55,b:T.s6,init(){place({w:0,z:-1900,y:-2,side:620,speed:12.5,base:D.med+1.5,shot:{yaw:.46,back:15.5,up:2.6,lift:1.5,ahead:6.5,fov:48,sunUp:104,sun:-.4},tail:.5});const V=12.5;this.r=D.run.notes.map(n=>({t:T.run+n.t+.34,m:n.m}));this.r.forEach(q=>q.z=w.z-(q.t-T.s55)*V);this.k=1;w.flock.forEach(f=>f.on=f.on===1&&f===w.flock[0]?1:0)},
+   go(t){const V=12.5;w.speed=V;this.r.forEach((q,i)=>{const p=t-q.t;w.setGate(i,pathX(q.z),w.yOf(q.m),q.z,1.62,(q.m-D.med+5)/16,p>0?Math.min(1,p*3):0);if(p>0&&!q.b){q.b=1;w.burst(18,w.yOf(q.m))}});
+    let k=0;for(let i=0;i<this.r.length-1;i++){const a=this.r[i],b=this.r[i+1];for(let j=1;j<4;j++){const u=j/4,e=u*u*(3-2*u),z=a.z+(b.z-a.z)*u;w.setSeed(k++,pathX(z),w.yOf(a.m+(b.m-a.m)*e),z,z<w.z-.3?.3:0)}}
+    const want=1+Math.max(0,Math.min(7,Math.floor((t-T.v65-2.6)/.3)));w.show=1;while(this.k<want){const f=w.flock[this.k];f.on=1;f.fresh=1;w.setBird(this.k,LB[(this.k+2)%8]);this.k++}
+    const n=this.r.find(q=>q.t>t-.05)||this.r.at(-1);const done=this.r.filter(q=>q.t<t).length;return{y:w.yOf(n.m),level:.75,ribbon:1,stiff:6.5,eye:w.yOf(n.m)*.5,stripes:Math.min(5,1+done),rays:done>=4?1:0}}},
+ {a:T.s6,b:T.s8,init(){place({w:2,z:-2300,y:0,side:560,speed:8,base:D.med+.5,shot:{yaw:.5,back:17,up:3.3,lift:2.5,ahead:-3.4,sunUp:138,sun:-.36,ease:.35},tail:.8});w.show=1;this.k=1},
+   go(t){const u=t-T.s6;const n=Math.min(8,1+Math.max(0,Math.floor((t-T.arrive)/.34)));while(this.k<n){const f=w.flock[this.k];f.on=1;f.fresh=1;w.setBird(this.k,LB[(this.k-1)%8]);this.k++}
+    const ct=t-T.choir;let y=w.y,lv=0;if(ct>-.1)D.choir.parts.forEach((q,i)=>{const nn=noteAt(q.notes,ct);const f=w.flock[i];f.want=nn?1:0;if(nn)lv+=q.part==='melody'?.3:.07;if(!i&&nn)y=w.yOf(nn.m)*.5});else{y=drift(t)}
+    if(t>T.v8-.5)Object.assign(w.shot,{yaw:-.4,back:16.5,up:3.2,lift:2.4,ahead:-2,sun:.3});if(t>=T.s7){w.side=-760;Object.assign(w.shot,{yaw:.55,back:19,sun:-.36,ahead:-3})}
+    return{y,level:Math.min(1,lv),ribbon:lv>.05?1:0,stiff:3,eye:y*.6+.8}}},
+ {a:T.s8,b:T.s9,init(){place({w:3,z:-4000,y:0,speed:5})},go(){return{y:0,level:0}}},
+ {a:T.s9,b:T.end,init(){place({w:0,z:-5200,y:0,side:640,speed:7.5,n:8,show:1,base:D.med+.5,shot:{yaw:.5,back:17.5,up:3.3,lift:2.5,ahead:-3.4,sunUp:138,sun:-.36},tail:.8});for(let i=0;i<120;i++)w.step(1/60,{y:0,level:.4,ribbon:1})},go(t){const ct=t-T.choir;let y=w.y,lv=0;D.choir.parts.forEach((q,i)=>{const nn=noteAt(q.notes,ct);w.flock[i].want=nn?1:0;if(nn)lv+=q.part==='melody'?.3:.07;if(!i&&nn)y=w.yOf(nn.m)*.5});return{y,level:Math.min(1,lv),ribbon:1,stiff:3,eye:y*.6+.8}}},
+];
+const ease=(x)=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+let cur=null;
+window.frame=(i)=>{const t=i/30;const s=S.find(q=>t>=q.a&&t<q.b)||S.at(-1);if(s!==cur){cur=s;s.init();}const o=s.go(t);if(o.ribbon)w.bloom(24,8);if(t>=T.choir+3&&(s.a===T.s6||s.a===T.s9))o.rays=.8;w.step(1/60,o);w.step(1/60,o);if(!(s.a===T.s8))w.render();
+ // words
+ const C=CAP.filter(k=>t>=k.a&&t<k.b);cap.className=C[0]?.cls||'';cap.innerHTML=C.map(k=>{const e=ease((t-k.a)/.35),x=ease((k.b-t)/.18);const L=k.lines.map((l,j)=>{const a=l[1]??k.a;const v=ease((t-a)/.35);return `<p style="opacity:${Math.min(v,x)};transform:translateY(${(1-v)*16}px)">${l[0]}</p>`}).join('');return `<div class="${k.cls||''}">${k.n?`<b class="n" style="opacity:${Math.min(e,x)}">${k.n}</b>`:''}${L}</div>`}).join('');
+ document.getElementById('tag').style.opacity=t>=T.s4&&t<T.s8?1:0;
+ const tn=t>=T.guide-.3&&t<T.line-.35?'Listen':t>=T.line-.35&&t<T.ta?'You sing':t>=T.v6-.1&&t<T.s55?(t<T.v6+1.7?'A little higher ↑':'That’s it'):t>=T.s55+.3&&t<T.s6?Math.round(180+(t-T.s55)*31)+' m':'';const tu=document.getElementById('turn');tu.textContent=tn;tu.style.opacity=tn?1:0;
+ const sk=document.getElementById('sk');const ku=t>=T.td&&t<T.s55?ease((t-T.td)/.5):0;sk.style.transform=`translateX(${(1-ku)*1100}px)`;sk.querySelectorAll('div').forEach((d,i)=>{const e=ease((t-T.td-1.1-i*.35)/1.3);d.querySelector('i').style.transform=`scaleX(${+d.dataset.w+(d.dataset.u-d.dataset.w)*e})`});
+ // the record sleeve panel
+ const pn=document.getElementById('panel');const pu=t>=T.s7&&t<T.s8?ease((t-T.s7)/.5):0;pn.style.transform=`translateX(${(1-pu)*1100}px)`;
+ card.style.display=t>=T.s8&&t<T.s9?'grid':'none';if(t>=T.s8){[...card.querySelectorAll('[data-a]')].forEach(e=>{const v=ease((t-(T.s8+ +e.dataset.a))/.35);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*18}px)`})}
+ const z=document.getElementById('end');const zu=t>=T.s9?ease((t-T.s9-.2)/.5):0;z.style.opacity=zu;z.style.display=t>=T.s9?'block':'none';};
+(async()=>{await document.fonts.load('40px Caprasimo');await document.fonts.load('600 20px "Hanken Grotesk Variable"');const cv=sleeve(1000,byId.grace,{birds:6,foot:'Sung by one voice',foot2:'Sample',world:2});document.getElementById('sl').append(cv);window.frames=Math.round(T.end*30);document.title='ready'})();
