@@ -12,6 +12,6 @@ export async function clip(app, k) {
     g.drawImage(cv, 0, 0, W, H); g.fillStyle = pal.paper; g.font = '76px Caprasimo'; g.textBaseline = 'alphabetic'; const L = lines(g, k.song.title, W - 110); const y0 = H - 210 - (L.length - 1) * 76; L.forEach((t, i) => g.fillText(t, 54, y0 + i * 76)); g.font = '600 32px "Hanken Grotesk Variable"'; g.fillText(`${k.parts.length} voices. All of them me.`, 54, H - 150);
     g.font = '34px Caprasimo'; g.fillText('choirbird.douzely.com', 54, H - 84);
   };
-  r.start(500); try { await app.playConcert(k); } finally { r.stop(); await done; app.onframe = null; try { s.lim.disconnect(dest); } catch {} w.resize(innerWidth, innerHeight, old[2]); }
+  r.start(500); try { await app.playConcert(k); } finally { if (r.state !== 'inactive') r.stop(); await Promise.race([done, new Promise((a) => setTimeout(a, 4000))]); app.onframe = null; try { s.lim.disconnect(dest); } catch {} w.resize(innerWidth, innerHeight, old[2]); }
   return out.length ? new Blob(out, { type: type.split(';')[0] }) : null;
 }

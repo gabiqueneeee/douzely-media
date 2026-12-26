@@ -130,7 +130,8 @@ export class Concert {
     this.on = true; this.cam = 0; return new Promise((r) => (this.finish = r));
   }
   tick(dt) {
-    if (!this.on) return null; const { world: w, sound: s } = this.app; const t = s.ctx.currentTime - this.t0; this.t = t; let level = 0, y = this.y ?? 0;
+    if (!this.on) return null; const { world: w, sound: s } = this.app; const t = s.ctx.currentTime - this.t0; // the sound clock has stopped: say so and wait for a tap, never sit there in silence
+    this.still = t === this.t ? (this.still || 0) + dt : 0; if (this.still > 0.5 && !this.nap) { this.nap = 1; s.run(400); this.app.ui.asleep(1); } else if (this.nap && !this.still) { this.nap = 0; this.app.ui.asleep(0); } this.t = t; let level = 0, y = this.y ?? 0;
     this.parts.forEach((q, i) => { const f = w.flock[i]; const n = q.notes.find((n) => t >= n.t - 0.02 && t < n.t + n.d); f.want = n ? 1 : 0; if (n) level += q.part === 'melody' ? 0.3 : 0.07; if (i === 0 && n) y = w.yOf(n.m) * 0.55; else if (n && i) f.hy = this.y * 0.8 + w.yOf(n.m) * 0.1; });
     this.y = y; const u = t / this.sc.total;
     const shots = [[0, { yaw: 0.52, back: 17.5, up: 3.4, lift: 2.4, ahead: -3, sunUp: 140, sun: -0.36 }], [0.28, { yaw: -0.42, back: 16.5, up: 3.2, lift: 2.4, ahead: -2, sunUp: 140, sun: 0.3 }], [0.55, { yaw: 0.1, back: 19, up: 6.4, lift: 2.0, ahead: 0, sunUp: 150, sun: -0.1 }], [0.8, { yaw: 0.66, back: 14, up: 2.6, lift: 2.4, ahead: -3, sunUp: 130, sun: -0.46 }]];

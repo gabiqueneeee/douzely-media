@@ -134,7 +134,7 @@ async function first(noMic) {
   const r = await s.learn('me', pcm); const good = r.segs.reduce((a, b) => a + b.len, 0) > 0.7;
   if (good) { app.voiceKey = 'me'; putVoice('me', pcm, s.ctx.sampleRate); } else { await dv; app.voiceKey = 'demo'; }
   put('Shh. Listen.', good ? 'That was one of you.' : ''); N.remove(); step = 4;
-  await s.pause(); await hello(put, good); await s.back(); e.remove(); card();
+  await s.pause(); await hello(put, good); e.remove(); card();
 }
 // eight birds arrive one after another, each singing with the voice we just learned
 async function hello(put, mine) {
@@ -174,9 +174,11 @@ async function fly(song, o = {}) {
 async function concert(k, opt = {}) {
   clear(); if (port()) w.pad = 0.34; else w.side = innerWidth * 0.2; await s.pause(); w.setWorld(worldFor(k.song.id)); w.base = (k.p.low + k.p.high) / 2 + k.shift; flock(k.parts.length); const c = new Concert(app, k); app.concert = c;
   const e = show(`<div class="low enter"><h2>${esc(k.song.title)}</h2><p>${app.finger ? 'Sung by our sample voice, in ' + k.parts.length + ' parts' : 'Sung by you, in ' + k.parts.length + ' voices'}</p></div>`); show(`<div class="top"><button class="x" aria-label="Skip the concert">${X}</button></div>`); click(root, '.x', () => c.skip());
-  tell('The choir is singing ' + k.song.title); app.drive = (dt) => c.tick(dt); await c.begin(); await s.back();
+  tell('The choir is singing ' + k.song.title); app.drive = (dt) => c.tick(dt); await c.begin();
 }
 app.playConcert = concert;
+// the phone is holding the sound back: only a tap can free it
+app.ui.asleep = (on) => { const old = root.querySelector('.hearme'); if (!on) return old && old.remove(); if (old) return; const b = show('<button class="go hearme enter">Tap to hear it</button>'); b.onclick = () => { s.ctx.resume().catch(() => {}); s.run(1500).then((ok) => ok && b.remove()); }; tell('Tap to hear the choir'); };
 // add up what a flight earned
 function earn(p, f) { const was = S.pts, sunsWas = allSuns(); f(); const done = []; for (const [k, v, big] of p) if (v) done.push(...note(k, v, big)); const found = look(); save(); return { got: S.pts - was, was, done, found, up: levelOf(S.pts) > levelOf(was) ? levelOf(S.pts) : 0, opened: MAP.find((m) => m.need > sunsWas && m.need <= allSuns()) }; }
 function log(song, res, secs, pcm) {
@@ -206,12 +208,12 @@ function finish(k, o) {
   clear(); w.show = 0; flock(5); wander(); const d = new Date(), date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   const cv = sleeve(900, k.song, { birds: 6, gold: S.songs[k.song.id]?.gold, foot: app.finger ? 'Choirbird' : S.name ? `Sung by ${S.name}` : 'Sung by one voice', foot2: date });
   const e = show(`<section class="end"><div class="disc"></div><div class="txt"><h2>${esc(k.song.title)}</h2><p>${app.finger ? 'You flew the whole song. With a microphone, the choir would sing in your own voice.' : `<b>${Math.round(k.acc * 100)}% in tune.</b> ${word(k.acc)}`}</p>${winnings(k)}<div class="row"><button class="go">${app.finger ? 'Choose another song' : 'Save my video'}</button></div><div class="row" style="margin-top:6px"><button class="soft again">Hear it again</button>${app.finger ? '' : '<button class="soft lb1">See every note</button>'}${app.finger ? '' : '<button class="soft save">Save the sleeve</button>'}<button class="soft next">${o.first ? 'See all the songs' : 'Done'}</button></div></div></section>`);
-  e.querySelector('.disc').append(cv); click(e, '.next', home); click(e, '.lb1', () => lab(app)); click(e, '.again', async () => { await concert(k); finish(k, o); });
+  e.querySelector('.disc').append(cv); click(e, '.next', home); click(e, '.lb1', () => lab(app)); click(e, '.again', async () => { s.wake(); try { await concert(k); } catch (x) { console.error(x); } finish(k, o); });
   click(e, '.save', () => cv.toBlob((b) => give(b, `choirbird-${k.song.id}.png`), 'image/png'));
   click(e, '.go', () => (app.finger ? home() : film(k, o)));
 }
 async function give(blob, file) { if (ART) { const d = window.claude?.use && (await claude.use('downloads')); if (!d) return toast('Saving isn’t possible in this view. Open the page in a browser on claude.ai.'); try { await d.save({ filename: file, data: blob }); } catch (e) { if (e.code !== 'declined') toast(e.code === 'rate_limited' ? 'One moment, then try again.' : 'This view can’t save files. Open the page in a browser on claude.ai.'); } return; } const f = new File([blob], file, { type: blob.type }); try { if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer:coarse)').matches) { await navigator.share({ files: [f] }); return; } } catch (e) { if (e.name === 'AbortError') return; } const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
-app.give = give; if (q.has('test')) window.__clip = (k) => clip(app, k);
+app.give = give; if (q.has('test')) { window.__clip = (k) => clip(app, k); window.__parts = async (song, size = 8) => { const p = parseSong(song), shift = fit(p, S.range), sc = score(p, { shift, size, bpm: song.bpm }); const parts = []; for (const x of sc.parts) parts.push(await s.sing(app.voiceKey, x, sc.total)); return { parts, sc, p, shift, song, acc: 0.8, win: null }; }; }
 async function film(k, o) { let b; try { b = await clip(app, k); } catch (e) { console.error(e); } if (b) { finish(k, o); const e = show('<div class="toast enter">Your video is ready. <button class="soft" style="padding:4px 0 4px 10px;min-height:0">Save or share it</button></div>'); click(e, 'button', () => { give(b, `choirbird-${k.song.id}.${b.type.includes('mp4') ? 'mp4' : 'webm'}`); e.remove(); }); } else { finish(k, o); toast('This browser can’t make videos. You can save the sleeve instead.'); } }
 
 // ---------- home ----------

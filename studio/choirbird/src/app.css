@@ -141,3 +141,4 @@ nav.tabs button[aria-current=true]{background:var(--ink);color:var(--paper)}
 .tb{margin-top:44px}.ox{overflow-x:auto;margin-top:12px}.tb table{border-collapse:collapse;width:100%;font-size:15.5px;font-variant-numeric:tabular-nums}.tb th,.tb td{text-align:left;padding:9px 16px 9px 0;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 25%,var(--paper));white-space:nowrap}.tb th{border-bottom:3px solid var(--ink)}
 .labc{background:linear-gradient(90deg,#21102f 30%,#21102f00 78%),url(pic/lab.webp) right center/cover;margin:24px 0 0}
 @media (min-width:860px){.vlab .in{padding:36px 48px 70px}.kp{grid-template-columns:repeat(6,auto)}.kp div{padding-right:18px}.dark{margin:0;padding:28px 30px 30px;border-radius:6px}.gr{grid-template-columns:repeat(6,1fr);gap:48px 40px}.gr section{grid-column:span 3}.gr .th{grid-column:span 2}}
+.hearme{position:absolute!important;left:50%;top:44%;translate:-50% -50%;z-index:5}

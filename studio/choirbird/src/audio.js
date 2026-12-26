@@ -13,8 +13,14 @@ export class Sound {
       this.dry.connect(this.out); this.dry.connect(this.wet); this.wet.connect(this.rev); this.rev.connect(this.out); this.out.connect(this.lim); this.lim.connect(c.destination);
       const wu = this.base + 'choir.worker.js'; try { this.w = new Worker(wu); } catch (e) { if (!ART) throw e; this.w = new Worker(await blobOf(wu)); } this.w.onmessage = (e) => { const j = this.jobs[e.data.id]; delete this.jobs[e.data.id]; if (j) e.data.err ? j[1](new Error(e.data.err)) : j[0](e.data); };
     }
-    if (this.ctx.state !== 'running') await this.ctx.resume();
+    await this.run();
     return this.ctx;
+  }
+  // Phones put the sound to sleep when the microphone closes, a call comes in or the page was away. Asking for it back can also never answer, so never wait long.
+  async run(ms = 700) {
+    const c = this.ctx; if (!c) return false; const t0 = performance.now();
+    while (c.state !== 'running' && performance.now() - t0 < ms) { try { c.resume().catch(() => {}); } catch {} await new Promise((r) => setTimeout(r, 60)); }
+    return c.state === 'running';
   }
   hall(sec) {
     const c = this.ctx, n = Math.floor(sec * c.sampleRate), b = c.createBuffer(2, n, c.sampleRate);
@@ -47,8 +53,8 @@ export class Sound {
   }
   deaf() { if (this.stream) this.stream.getTracks().forEach((t) => t.stop()); if (this.ear) { this.ear.port.postMessage('stop'); this.ear.disconnect(); } this.ear = this.stream = null; this.live = false; this.now = { m: 0, rms: 0, on: false }; }
   // iPhones turn the speaker down while the microphone is open, so close it for the concert
-  async pause() { if (isApple && this.stream) { this.deaf(); this.resting = true; if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch {} } }
-  async back() { if (this.resting) { this.resting = false; await this.listen(); } }
+  // It opens again at the next tap that needs it (fly, warm, skyrun): opening it here could hang the screen after a concert.
+  async pause() { if (isApple && this.stream) { this.deaf(); if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch {} await new Promise((r) => setTimeout(r, 120)); } return this.run(); }
   record() { this.rec = []; this.rn = 0; }
   // how far into the recording we are, in samples
   get mark() { return this.rn || 0; }
