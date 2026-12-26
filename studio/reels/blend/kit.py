@@ -4,7 +4,7 @@ from mathutils import Vector, Euler
 FPS = 30
 def reset(bg=(.86,.93,.98), seed=4):
     random.seed(seed); bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.fps = FPS
-    s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = 20; c.use_denoising = True; c.use_adaptive_sampling = True; c.max_bounces = 5; c.diffuse_bounces = 3; c.glossy_bounces = 2; c.transmission_bounces = 2; c.seed = 7
+    s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = 14; c.use_denoising = True; c.use_adaptive_sampling = True; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.seed = 7; c.use_light_tree = False; c.caustics_reflective = c.caustics_refractive = False; c.adaptive_threshold = .06; c.denoising_quality = 'FAST'; c.denoising_prefilter = 'FAST'
     s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = 1080, 1920, 60
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 95; s.render.use_persistent_data = True
     w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (*bg, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .75; return s

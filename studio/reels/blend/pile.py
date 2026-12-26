@@ -1,5 +1,6 @@
 # A little shop. Every app you add lands on its roof.
 from kit import *
+FIRST = 3
 NAMES = ['REVIEWS','POP-UPS','CHAT','POP-UPS 2','UPSELL','COUNTDOWN','REVIEWS 2','WHEEL','SEARCH','OLD APP','???','POP-UPS 3']
 COL = ['#ffc21a','#ff5e4d','#2f7bf6','#17915a','#ff8a2a','#8d5bd0','#e0447c','#14304a']
 def build(frames, a={}):
@@ -14,7 +15,7 @@ def build(frames, a={}):
     e = [ball(.1,(x,-.83,.9),mat('#ffffff',.2)) for x in (.33,.67)]; p = [ball(.05,(x,-.92,.9),mat('#111111',.2)) for x in (.33,.67)]
     for q in p: key(q,'location',1,q.location.copy()); key(q,'location',round(frames*.12),q.location.copy()); q.location.z += .045; q.keyframe_insert('location',frame=round(frames*.2))
     # the apps
-    n = len(NAMES); first = 12; gap = (frames*.8-first)/n
+    n = len(NAMES); first = FIRST; gap = (frames*.8-first)/n
     for i,t in enumerate(a.get('names', NAMES)):
         wd = .55+.105*len(t); h = random.choice([.44,.5,.56]); o = box((wd,.62,h), (random.uniform(-.5,.5), random.uniform(-.12,.12), 6.0+random.random()*.4), mat(COL[i%8],.38), .07, (random.uniform(-.12,.12), random.uniform(-.25,.25), random.uniform(-.25,.25)))
         words(t, .205, (0,-.316,0), mat('#ffffff',.4), parent=o); words(t, .205, (0,0,h/2+.004), mat('#ffffff',.4), rot=(0,0,0), parent=o); solid(o, mass=1.2, bounce=.05, friction=.95); release(o, round(first+i*gap))
@@ -23,5 +24,5 @@ def build(frames, a={}):
 
 PRICES = [15,29,25,19,20,12,15,14,19,19,24,29]
 def events(frames, a={}): # when each box lands: [second, sound, how], and the bill that grows
-    n = len(a.get('names', NAMES)); gap = (frames*.8-12)/n; t = [(12+i*gap)/FPS+.88 for i in range(n)]; P = a.get('prices', PRICES)
+    n = len(a.get('names', NAMES)); gap = (frames*.8-FIRST)/n; t = [(FIRST+i*gap)/FPS+.88 for i in range(n)]; P = a.get('prices', PRICES)
     return [[round(x,2),'thud',{'gain':.55+.03*i,'pitch':1.35-.05*i}] for i,x in enumerate(t)], [[round(x,2),sum(P[:i+1])] for i,x in enumerate(t)]
