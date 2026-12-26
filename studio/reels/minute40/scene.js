@@ -4,7 +4,7 @@ export const SECONDS = 18; const F = 'Unb', Y = '#ffd60a', K = '#111', X = '#ff5
 const WHO = [['short', '#f2c49b', '#3a2417', '#2f6fed'], ['long', '#c98d5e', '#1c1210', '#e0447c'], ['bald', '#f4cfae', '#7a5a3a', '#1f9c70'], ['bun', '#f4cfae', '#bdbbb6', '#8d5bd0'], ['short', '#8f5b3a', '#120c0a', '#f08a24'], ['long', '#f6d8bd', '#c06a2a', '#2f6fed']];
 const POS = [[190, 1290], [400, 1270], [612, 1290], [820, 1275], [300, 1520], [712, 1520]];
 export function make(canvas, cap, st) {
-  canvas.style.display = 'none'; const say = captions(cap, 'font:800 76px/1.12 Unb;color:#111;letter-spacing:-3px');
+  canvas.style.display = 'none'; const say = captions(cap, 'font:800 60px/1.15 Unb;color:#111;letter-spacing:-2.4px');
   const clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(Math.floor(s) % 60).padStart(2, '0')}`; const gone = [3.0, 2.2, 3.5, 99, 2.7, 3.9];
   return (i) => { const t = i / 30; let h = bg(Y); const talk = Math.abs(Math.sin(t * 9)) * (0.4 + 0.6 * rnd(Math.floor(t * 7)));
     const sec = t < 4 ? 2400 * ease(t / 4) : t < 7.5 ? 2400 + (t - 4) * 2 : t < 8.75 ? lerp(2407, 4320, ease(at(t, 7.5, 8.6))) : 4320 + (t - 8.75) * 1.2, hot = t > 8.6;
