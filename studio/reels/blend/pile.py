@@ -15,7 +15,7 @@ def build(frames, a={}):
     e = [ball(.1,(x,-.83,.9),mat('#ffffff',.2)) for x in (.33,.67)]; p = [ball(.05,(x,-.92,.9),mat('#111111',.2)) for x in (.33,.67)]
     for q in p: key(q,'location',1,q.location.copy()); key(q,'location',round(frames*.12),q.location.copy()); q.location.z += .045; q.keyframe_insert('location',frame=round(frames*.2))
     # the apps
-    n = len(NAMES); first = FIRST; gap = (frames*.8-first)/n
+    n = len(a.get('names', NAMES)); first = FIRST; gap = (frames*.8-first)/n
     for i,t in enumerate(a.get('names', NAMES)):
         wd = .55+.105*len(t); h = random.choice([.44,.5,.56]); o = box((wd,.62,h), (random.uniform(-.5,.5), random.uniform(-.12,.12), 6.0+random.random()*.4), mat(COL[i%8],.38), .07, (random.uniform(-.12,.12), random.uniform(-.25,.25), random.uniform(-.25,.25)))
         words(t, .205, (0,-.316,0), mat('#ffffff',.4), parent=o); words(t, .205, (0,0,h/2+.004), mat('#ffffff',.4), rot=(0,0,0), parent=o); solid(o, mass=1.2, bounce=.05, friction=.95); release(o, round(first+i*gap))

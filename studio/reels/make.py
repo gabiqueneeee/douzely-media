@@ -47,7 +47,10 @@ def build(name):
     if S['format']=='game': # the pitch of the voice, 30 times a second
         T['pitch']=[None]*round((t+endlen+.5)*FPS)
         for q,b in zip(S['beats'],T['beats']):
-            if 'voice' in q and not q.get('talking'):
+            if q.get('tune'):
+                for j in range(b['f'],min(len(T['pitch']),round(b['b']*FPS))):
+                    u=j/FPS-b['a']-q.get('before',.08); T['pitch'][j]=next((m for a,m in reversed(q['tune']) if u>=a),q['tune'][0][1])
+            elif 'voice' in q and not q.get('talking'):
                 y=voice(q['voice'])[int(q['from']*22050):int(q['to']*22050)]; f,v,_=librosa.pyin(y,fmin=80,fmax=1000,sr=22050,frame_length=2048,hop_length=735); m=librosa.hz_to_midi(f); ok=~np.isnan(m)
                 if ok.sum()>3:
                     x=np.arange(len(m)); m=np.interp(x,x[ok],m[ok]); m=np.convolve(np.pad(m,3,'edge'),np.ones(7)/7,'valid')

@@ -1,0 +1,206 @@
+{
+ "business": "choirbird",
+ "format": "game",
+ "trailer": true,
+ "hook": "A game with no buttons.|You sing.",
+ "end": "A free game you play|by singing. No buttons.",
+ "endSeconds": 3.2,
+ "game": {
+  "shot": "side",
+  "first": 1.6,
+  "every": 0.95,
+  "do": [
+   {
+    "at": 3.2,
+    "shot": "behind"
+   },
+   {
+    "at": 12.9,
+    "cut": "side"
+   },
+   {
+    "at": 12.95,
+    "choir": 1
+   },
+   {
+    "at": 14.2,
+    "spin": 1
+   },
+   {
+    "at": 16.8,
+    "shot": "behind"
+   },
+   {
+    "at": 19.4,
+    "spin": 1
+   }
+  ]
+ },
+ "beats": [
+  {
+   "voice": "badsing",
+   "from": 0.7,
+   "to": 7.4,
+   "before": 0.1,
+   "after": 0.1,
+   "gain": 0.8,
+   "notes": [
+    {
+     "at": 0.5,
+     "to": 3,
+     "text": "your voice steers the bird",
+     "y": 520
+    },
+    {
+     "at": 3.3,
+     "to": 6.4,
+     "text": "sing higher, fly higher",
+     "y": 520
+    }
+   ]
+  },
+  {
+   "pic": "g-rings",
+   "sec": 1.9,
+   "zoom": [
+    1.02,
+    1.1
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "notes": [
+    {
+     "at": 0.1,
+     "to": 1.9,
+     "text": "five short games",
+     "y": 520
+    }
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     {
+      "gain": 0.45
+     }
+    ]
+   ]
+  },
+  {
+   "pic": "g-ear",
+   "sec": 1.7,
+   "zoom": [
+    1.02,
+    1.1
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "notes": [
+    {
+     "at": 0.1,
+     "to": 1.7,
+     "text": "they train your ear",
+     "y": 520
+    }
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     {
+      "gain": 0.45
+     }
+    ]
+   ]
+  },
+  {
+   "pic": "g-grow",
+   "sec": 2.4,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focus": [
+    0.5,
+    0.7
+   ],
+   "notes": [
+    {
+     "at": 0.1,
+     "to": 2.4,
+     "text": "see your voice grow",
+     "y": 520
+    }
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     {
+      "gain": 0.45
+     }
+    ]
+   ]
+  },
+  {
+   "voice": "choir_you",
+   "from": 0.35,
+   "to": 9.7,
+   "before": 0,
+   "after": 0.1,
+   "gain": 1,
+   "tune": [
+    [
+     0,
+     54
+    ],
+    [
+     1.42,
+     61
+    ],
+    [
+     2.85,
+     63
+    ],
+    [
+     4.0,
+     61
+    ],
+    [
+     5.25,
+     59
+    ],
+    [
+     6.55,
+     58
+    ],
+    [
+     7.85,
+     56
+    ],
+    [
+     9.15,
+     54
+    ]
+   ],
+   "notes": [
+    {
+     "at": 0.4,
+     "to": 4.2,
+     "text": "then a choir joins in",
+     "y": 520
+    },
+    {
+     "at": 4.8,
+     "to": 8.8,
+     "text": "25 famous tunes, free",
+     "y": 520
+    }
+   ]
+  }
+ ]
+}
