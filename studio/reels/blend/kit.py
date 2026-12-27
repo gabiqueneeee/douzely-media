@@ -27,7 +27,14 @@ def box(size, at=(0,0,0), m=None, r=.06, rot=(0,0,0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=at, rotation=rot); o = bpy.context.object; o.scale = size; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if r: b = o.modifiers.new('b', 'BEVEL'); b.width = min(r, min(size)*.45); b.segments = 5; bpy.ops.object.modifier_apply(modifier='b')
     return _fin(o, m)
-def ball(r, at=(0,0,0), m=None): bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=at, segments=48, ring_count=24); return _fin(bpy.context.object, m)
+_unit = []
+def ball(r, at=(0,0,0), m=None):  # one sphere is built, all the others are copies of it
+    try: me = _unit[0]; me.name
+    except (IndexError, ReferenceError):
+        import bmesh; b = bmesh.new(); bmesh.ops.create_uvsphere(b, u_segments=48, v_segments=24, radius=1); me = bpy.data.meshes.new('ball'); b.to_mesh(me); b.free(); me.use_fake_user = True; me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); _unit[:] = [me]
+    import numpy as np; q = me.copy(); v = np.empty(len(q.vertices)*3, np.float32); q.vertices.foreach_get('co', v); q.vertices.foreach_set('co', v*r); q.update(); o = bpy.data.objects.new('ball', q); bpy.context.collection.objects.link(o); o.location = at; bpy.context.view_layer.objects.active = o
+    if m: q.materials.append(m)
+    return o
 def tube(r, h, at=(0,0,0), m=None, rot=(0,0,0), bevel=.03):
     bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=at, rotation=rot, vertices=64); o = bpy.context.object
     if bevel: b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 4; b.limit_method = 'ANGLE'; bpy.ops.object.modifier_apply(modifier='b')

@@ -59,13 +59,15 @@ class Puff:  # a cloud of dust that opens and is gone
     def set(s, u, at, way=(0, 0, 0), size=.3, wide=.7):  # u: seconds since the start
         for i, o in enumerate(s.o):
             a = i / len(s.o) * 2 * math.pi + rnd(i); v = cl(u / (.45 + .3 * rnd(i + 2))); g = math.sin(math.pi * v ** .55) if 0 < v < 1 else 0; o.hide_render = g <= .01; e = 1 - (1 - v) ** 3; o.location = V(at) + V(math.cos(a) * wide * e, -.2 * rnd(i + 5) * e, math.sin(a) * wide * .7 * e) + V(way) * e; o.scale = (size * g * (.6 + .6 * rnd(i + 8)),) * 3
+def twin(o): q = o.copy(); bpy.context.collection.objects.link(q); return q  # a second one with the same mesh: much faster than building it again
 class Letters:  # envelopes that fall in from above and make a heap. each: (seconds when it lands, place, tilt, turn, words)
     def __init__(s, each, w=.74, h=.5, seal='#e2402f'):
         s.each = each; s.o = []; P = mat('#fff4dd', .6); Q = mat('#e9d3a8', .6); W = mat('#2a2f3d', .5)
         for i, (t, p, tilt, turn, say) in enumerate(each):
-            e = empty('letter'); hang(box((w, .05, h), (0, 0, 0), P, .02), e)
-            for d in (-1, 1): hang(box((w * .56, .012, .014), (d * w * .235, -.026, h * .235), Q, 0, (0, d * .82 * h / w * 1.15, 0)), e)
-            hang(tube(.045, .03, (0, -.03, h * .06), mat(seal, .35), (math.pi / 2, 0, 0), .01), e); words(say, .15 if len(say) < 6 else .125, (0, -.03, -h * .22), W, parent=e, depth=.004); s.o.append(e)
+            e = empty('letter')
+            if not i: tpl = [box((w, .05, h), (0, 0, 0), P, .02)] + [box((w * .56, .012, .014), (d * w * .235, -.026, h * .235), Q, 0, (0, d * .82 * h / w * 1.15, 0)) for d in (-1, 1)] + [tube(.045, .03, (0, -.03, h * .06), mat(seal, .35), (math.pi / 2, 0, 0), .01)]; new = tpl
+            else: new = [twin(q) for q in tpl]
+            [hang(q, e) for q in new]; words(say, .15 if len(say) < 6 else .125, (0, -.03, -h * .22), W, parent=e, depth=.004); s.o.append(e)
     def set(s, t):
         for i, (e, (at, p, tilt, turn, _)) in enumerate(zip(s.o, s.each)):
             u = t - at; hide = u < -.5; [setattr(c, 'hide_render', hide) for c in e.children]

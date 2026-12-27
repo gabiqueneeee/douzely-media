@@ -1,5 +1,7 @@
 # The reel factory
 
+> **Since 27 December, evening: `skill/SKILL.md` is the method.** Read FEEDBACK.md, then the skill, then this page for the commands. `scripts/sloth-lunch.json` with `blend/lunch.py` is the film to copy, not sloth-key.
+
 > **Since 26 December, evening: read ANIMATION.md first.** Every reel is animated 3D (or real gameplay). The picture, chat and receipt styles below are kept for their code only and are no longer made.
 
 ## How a film is made (since 27 December)
@@ -13,6 +15,7 @@ node check.mjs NAME              # strict editor + motion.py (something always m
 ./sheet.sh NAME                  # ten pictures with the words on them (uses the preview until the film is drawn)
 echo NAME > ../REELS             # push: 18 machines draw it
 ```
+- **Wild reels** (`skill/SKILL.md`): in the script `"loop": true, "endSeconds": 0, "problem", "seen", "marks", "hush", "hookFrom", "hookTo"`; on a beat `"cut": true` (a new shot starts), `big`, `bigSub`, `yell`, `impact`, `lines`, `linesTo`, `notes` with `size`, `card` on the last one. Cameras: `Cam` in `blend/wow.py`. Sounds: `sfx.py`; `python3 soundcheck.py NAME` listens with numbers.
 - **Script** `scripts/NAME.json`: `"format":"beats", "film":true, "blend":"SCENE"`. Every beat has an `id` and either `voice`+`from`+`to`+`say`, or `sec`. No `pic`. Copy `sloth-key.json`. `music`, `musicGain`, `musicTo` (the second when it stops). Words at `"sayAt":1246` or higher up.
 - **Scene** `blend/SCENE.py`: `build(frames, a)` returns `(scene, pose)`. `a['film']` knows the beats: `F['winter']` is (start, stop), `F.a('oh', .1)`, `F.b('oh')`, `F.loud(t)` for the mouth. `pose(t)` puts everything in place for one moment and may not remember the picture before: that is what lets 18 machines share a film. Put the moments of the story in `plan(F)`, used by the pictures and by `sounds(F)`. Copy `publish.py`.
 - **Movement** `blend/move.py`: `track((0,1),(.5,2,'over'))` with `io in out over antic snap lin cut`, `follow` (late and swinging: bobbles, stalks), `wander`, `blink`, `nod`, `shake`, `shiver`, `hop`.

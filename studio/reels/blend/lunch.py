@@ -73,7 +73,7 @@ def build(frames, a={}):
         eye = t < P['near']; [setattr(o, 'hide_render', not eye) for o in veins]; ref.hide_render = not eye
         for i, o in enumerate(sweat):
             u = (t - P['mm'] + .1 - .22 * i) / .75; o.hide_render = not (P['mm'] <= t < P['tick'] and 0 < u); x = (.6, -.5, .47)[i]
-            if u > 0: o.matrix_world = S.H @ Matrix.Translation((x + .03 * u * (1 if x > 0 else -1), (-.40, -.42, -.44)[i] - .03, .22 - .42 * u ** 1.6))
+            if not o.hide_render: o.matrix_world = S.H @ Matrix.Translation((x + .03 * u * (1 if x > 0 else -1), (-.40, -.42, -.44)[i] - .03, .22 - .42 * u ** 1.6))
         # light: a grey winter day, then a red alarm, then sun through the hole
         r = red_(t); pul = .5 + .5 * math.sin((t - sc) * 2 * math.pi * 1.45); sp = not room(t); u = sun(t); key_l.data.color = mix(mix(hexc('#dfe8ff'), hexc('#ff3a22'), r), hexc('#fff0cc'), u); key_l.data.energy = 430 * (1 - .4 * r) + 330 * u; fill.data.energy = 110 * (1 - .75 * r); back.data.energy = 360 + 120 * r; spot.data.energy = (150 if t < P['earth'] else 60) * (1 - r) * (1 - u); low.data.energy = 14 + r * (60 + 80 * pul); low.data.color = hexc('#ff4a2a') if r else hexc('#ffb070')
         sky(mix(hexc('#b9cbe0'), hexc('#7fd0ff'), u), 1.05 * (1 - .6 * r)); bgw[0].default_value = (0, 0, .004, 1) if sp else (*mix(mix(hexc('#cddcf5'), hexc('#ff8a6a'), r), hexc('#ffe9c8'), u), 1); bgw[1].default_value = .42 * (1 - .55 * r); hill.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*mix(hexc('#eef3fa'), hexc('#79c552'), u), 1)

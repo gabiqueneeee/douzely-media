@@ -10,6 +10,8 @@ if arg.get('_px'): s.render.resolution_x, s.render.resolution_y, s.render.resolu
 if arg.get('_smp'): s.cycles.samples = arg['_smp']; s.cycles.adaptive_threshold = .2
 if arg.get('_threads'): s.render.threads_mode = 'FIXED'; s.render.threads = arg['_threads']
 s.frame_start, s.frame_end = 1, frames; want = sorted(set(arg['_only']) if arg.get('_only') else set(range(a, b, arg.get('_step', 1)))); last = max(want); t = time.time()
+if pose:
+    for i in (frames - 1, 0): pose(i / 30)  # every machine starts the film somewhere else: the last picture must be possible without the ones before it
 def draw(i): s.render.filepath = f'{out}/{i:04d}.jpg'; bpy.ops.render.render(write_still=True)
 if pose:
     for i in want: pose(i/30); bpy.context.view_layer.update(); draw(i)
