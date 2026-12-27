@@ -14,4 +14,8 @@
 - White puffs in front of a body look like a body. Many small ones.
 - Clouds or letters in front of a face hide the joke. Keep faces free.
 - A film must build in about a minute and draw in under 12 s a picture.
+- Words that jump in at 1.5 times their size are cut off on the first picture, and that picture is the cover: start at 1.03.
+- Captions over a word in the picture (the key says PUBLISH): move one of them.
+- Run `node draw.mjs NAME check` before you push: a drawing on GitHub takes 12 to 15 minutes.
+- A scene must be able to start with its last picture: GitHub gives every machine another piece.
 - Look at the strips. The numbers never saw a joke.
