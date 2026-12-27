@@ -1,0 +1,23 @@
+{
+ "business": "fivedaysite",
+ "format": "beats",
+ "film": true,
+ "blend": "publish",
+ "hook": "My web designer only has|to press “publish”",
+ "end": "Your company’s website in five|working days. You pay when it’s live.",
+ "music": "m_sneaky",
+ "musicGain": 0.55,
+ "musicTo": 12.71,
+ "beats": [
+  {"id": "spring", "voice": "v_sloth2", "gain": 1.4, "from": 1.36, "to": 3.88, "before": 0.06, "after": 0.12, "say": "I just press... “publish”.", "sayAt": 1246},
+  {"id": "lapse1", "sec": 0.6},
+  {"id": "summer", "voice": "v_sloth2", "from": 4.95, "to": 6.0, "before": 0.45, "after": 0.55, "say": "Almost.", "sayAt": 1246},
+  {"id": "lapse2", "sec": 0.6},
+  {"id": "autumn", "voice": "v_sloth2", "from": 7.17, "to": 8.75, "before": 0.45, "after": 0.6, "say": "Any day now.", "sayAt": 1246},
+  {"id": "lapse3", "sec": 0.6},
+  {"id": "winter", "voice": "v_sloth2", "from": 9.72, "to": 12.3, "before": 0.3, "after": 0.55, "say": "Here... it... comes.", "sayAt": 1246},
+  {"id": "oh", "voice": "v_sloth2", "from": 13.08, "to": 13.56, "before": 0.15, "after": 0.55, "say": "Oh!", "sayAt": 1246},
+  {"id": "lunch", "voice": "v_sloth2", "from": 14.3, "to": 14.92, "before": 0.05, "after": 0.1, "say": "Lunch!", "sayAt": 1246},
+  {"id": "gone", "sec": 2.4}
+ ]
+}

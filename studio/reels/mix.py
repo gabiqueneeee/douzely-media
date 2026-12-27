@@ -25,6 +25,20 @@ def fx(n,p):
     if n=='buzz': t=T(.5); return np.sign(np.sin(2*np.pi*165*t))*np.where((t<.18)|((t>.27)&(t<.45)),.16,0)
     if n=='jingle': t=T(1.0); return sum(np.where(t>=a,np.sin(2*np.pi*f*(t-a))*np.exp(-np.maximum(0,t-a)*6),0) for a,f in [(0,784),(.11,988),(.22,1175),(.33,1568)])*.3
     if n=='keys': t=T(p.get('dur',.9)); y=np.zeros(len(t)); [y.__setitem__(slice(i,i+900),y[i:i+900]+rg.normal(size=len(y[i:i+900]))*np.exp(-np.arange(len(y[i:i+900]))/170)*rg.uniform(.3,.7)) for i in np.cumsum(rg.integers(3000,6500,200)) if i<len(t)-900]; return bp(y,900,6000)
+    if n=='wind': d=p.get('dur',2); t=T(d); w=.55+.45*np.sin(2*np.pi*.37*t+1)*np.sin(2*np.pi*.83*t); return (bp(rg.normal(size=len(t)),260*k,620*k)*w+bp(rg.normal(size=len(t)),700*k,1100*k)*w**3*.5)*np.minimum(1,np.minimum(t/.3,(d-t)/.3))*.8
+    if n=='birds':
+        d=p.get('dur',2); t=T(d); y=np.zeros(len(t))
+        for a in np.arange(.1,d-.35,.31):
+            if rg.uniform()<.75: u=T(.13); f=rg.uniform(2600,4200); c=np.sin(2*np.pi*np.cumsum(f*(1+.18*np.sin(2*np.pi*rg.uniform(9,16)*u)))/sr)*np.sin(np.pi*u/.13)**2; i=int(a*sr); y[i:i+len(c)]+=c*rg.uniform(.15,.4)
+        return y
+    if n=='crickets': d=p.get('dur',2); t=T(d); return np.sin(2*np.pi*4300*k*t)*(np.sin(2*np.pi*31*t)>0)*(np.sin(2*np.pi*2.1*t)>-.2)*np.minimum(1,np.minimum(t/.2,(d-t)/.2))*.11
+    if n=='flutter': d=p.get('dur',.5); t=T(d); return bp(rg.normal(size=len(t)),900,5200)*(np.sin(2*np.pi*22*k*t)>.1)*np.sin(np.pi*t/d)**.6*.55
+    if n=='zip': d=p.get('dur',.38); return sweep(260*k,2100*k,d,.7)*np.sin(np.pi*T(d)/d)**.5*.32+bp(rg.normal(size=len(T(d))),500,5200)*np.sin(np.pi*T(d)/d)**2*.7
+    if n=='plop': t=T(.22); return sweep(620*k,170*k,.22,.4)*np.exp(-t*16)*.6+lp(rg.normal(size=len(t)),900)*np.exp(-t*34)*.5
+    if n=='paper': t=T(.09); return bp(rg.normal(size=len(t)),700*k,3600*k)*np.exp(-t*55)*.7
+    if n=='blip': t=T(.16); return np.sin(2*np.pi*880*k*t)*np.minimum(1,t/.004)*np.exp(-t*20)*.4
+    if n=='tension': d=p.get('dur',2); t=T(d); return sum(np.sin(2*np.pi*f*k*t+.6*np.sin(2*np.pi*5.5*t)) for f in (220,233.1,311.1))*(t/d)**1.4*np.minimum(1,(d-t)/.02)*.16
+    if n=='spin': d=p.get('dur',1.4); t=T(d); f=11*(1-t/d)**1.3+.6; return bp(np.sign(np.sin(2*np.pi*np.cumsum(f)/sr))*.5,700,2600)*np.exp(-t*1.1)*.5
     raise SystemExit('no sound called '+n)
 def main(name):
     J=json.load(open(f'{here}/{name}/sound.json')); render(J['seconds'],J['items'],f'{here}/{name}/sound.flac')

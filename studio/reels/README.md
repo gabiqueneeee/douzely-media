@@ -2,6 +2,25 @@
 
 > **Since 26 December, evening: read ANIMATION.md first.** Every reel is animated 3D (or real gameplay). The picture, chat and receipt styles below are kept for their code only and are no longer made.
 
+## How a film is made (since 27 December)
+```
+cd studio/reels && npm ci && (cd ../choirbird && npm ci) && pip install librosa soundfile scipy pillow bpy==5.3.1
+python3 cast.py sloth            # model sheet of a character: front, side, walk, five faces. /tmp/sloth.cast.jpg
+python3 make.py NAME             # when everything happens, the voice curve for the mouth, all the sound
+./still.sh NAME 540 12 0 4.5 13  # single pictures of a scene, at these seconds. /tmp/NAME.stills.jpg
+python3 preview.py NAME          # small film with sound, and strips of pictures every 0.2 s: /tmp/NAME.strip1.jpg ... About 5 minutes, start it in the background
+node check.mjs NAME              # strict editor + motion.py (something always moves, no jumps, no flashing) + layout of the words
+./sheet.sh NAME                  # ten pictures with the words on them (uses the preview until the film is drawn)
+echo NAME > ../REELS             # push: 18 machines draw it
+```
+- **Script** `scripts/NAME.json`: `"format":"beats", "film":true, "blend":"SCENE"`. Every beat has an `id` and either `voice`+`from`+`to`+`say`, or `sec`. No `pic`. Copy `sloth-key.json`. `music`, `musicGain`, `musicTo` (the second when it stops). Words at `"sayAt":1246` or higher up.
+- **Scene** `blend/SCENE.py`: `build(frames, a)` returns `(scene, pose)`. `a['film']` knows the beats: `F['winter']` is (start, stop), `F.a('oh', .1)`, `F.b('oh')`, `F.loud(t)` for the mouth. `pose(t)` puts everything in place for one moment and may not remember the picture before: that is what lets 18 machines share a film. Put the moments of the story in `plan(F)`, used by the pictures and by `sounds(F)`. Copy `publish.py`.
+- **Movement** `blend/move.py`: `track((0,1),(.5,2,'over'))` with `io in out over antic snap lin cut`, `follow` (late and swinging: bobbles, stalks), `wander`, `blink`, `nod`, `shake`, `shiver`, `hop`.
+- **Bodies** `blend/cast/toy.py`: `Biped` has eyes with real lids, brows that lie on the skin, a painted face, a mouth that opens inwards, hose arms and legs, a walk (`step`). `pose(t, at, turn, lean, roll, drop, stretch, head=(yaw,pitch,roll), look=a point, lids, tilt, low, smile, wide, mouth, brow, frown, pupil, hands=(left,right), awake)`. A hand is `dict(at, way, up, bend, long)` or a function of the toy; `reach(tip, way)` puts the finger exactly somewhere. A new animal is one file: see `sloth.py`, 60 lines.
+- **Sets** `blend/room.py`: wall with a window, sky, petals, leaves, snow, cobwebs, a calendar that tears off its days, letters that pile up, dust, heaps of snow.
+- Traps found: Cycles keeps an old picture unless the face gets a new image each time (done in `mouth`). An eye that looks at something behind the character shows only its lid: let it look a little towards the camera instead. Material colours come out paler than written, so choose them darker. Never let day and night change more than once in a lapse: it flashes.
+
+## The older way (one Blender beat, gameplay)
 One reel = one short script in `scripts/NAME.json`. Everything else is worked out from it: timing, mouth, captions, sound, pictures, last card. GitHub draws it.
 
 ```

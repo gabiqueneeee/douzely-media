@@ -20,7 +20,7 @@ jobs:
           import json, subprocess, sys
           n, bl, a, b = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); T = json.load(open(f'scripts/{n}.time.json'))['blend']; S = json.load(open(f'scripts/{n}.json')); L = T[1] - T[0]
           x, y = max(0, min(L - 1, a - T[0])), max(1, min(L, b - T[0]))
-          subprocess.run(['python3', 'blend.py', bl, str(L), str(x), str(max(x + 1, y)), f'bl/{n}', json.dumps(S.get('blendArgs', {}))], check=True)
+          subprocess.run(['python3', 'blend.py', bl, str(L), str(x), str(max(x + 1, y)), f'bl/{n}', json.dumps({**S.get('blendArgs', {}), **({'_film': n} if S.get('film') else {})})], check=True)
           P
           cd ../..; fi
           node studio/reels/draw.mjs "$n" film "$a" "$b" "out/$n-$i.mp4"; echo "tag=$n-$i" >> "$GITHUB_ENV"

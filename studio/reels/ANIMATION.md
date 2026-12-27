@@ -19,7 +19,7 @@ Each character can: blink and look around, open its mouth with the voice (use th
 Get ready before a big move, overshoot, settle. Arcs, not straight lines. Squash on landing, stretch in the air. One thing moves at a time when the viewer must look at it. The camera has a reason to move. Hold the funny face for a beat before the cut.
 
 ## Order of work
-1. [ ] Engine: one Blender timeline behind all the beats of a script (today "@blend" only covers one beat), the voice curve passed to the scene, a quick small preview film, and a motion check in check.mjs: a reel where nothing but the captions moves for one second is refused (the last card is the exception).
+1. [x] 2026-12-27. Engine: one Blender timeline behind all the beats of a script (today "@blend" only covers one beat), the voice curve passed to the scene, a quick small preview film, and a motion check in check.mjs: a reel where nothing but the captions moves for one second is refused (the last card is the exception).
 2. [ ] The sloth, and one finished reel. Send it to him.
 3. [ ] Raccoon and goose, one reel each.
 4. [ ] Mug, label tester, a better little shop, one reel each.

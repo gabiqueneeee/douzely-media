@@ -1,0 +1,4 @@
+#!/bin/bash
+# ./still.sh NAME WIDTH SAMPLES t1 t2 ... : single pictures of a Blender reel (no words on it), side by side in /tmp/NAME.stills.jpg
+cd "$(dirname "$0")"; n=$1; w=$2; m=$3; shift 3; rm -rf /tmp/_still; F=$(python3 -c "import sys;print(','.join(str(round(float(x)*30)) for x in sys.argv[1:]))" "$@"); B=$(python3 -c "import json;print(json.load(open('scripts/$n.json'))['blend'],json.load(open('scripts/$n.time.json'))['blend'][1])")
+python3 blend.py $B 0 1 /tmp/_still "{\"_film\":\"$n\",\"_only\":[$F],\"_px\":$w,\"_smp\":$m}" 2>&1 | grep -v -E "^(Saved|Time| Time|$)" | tail -15; ls /tmp/_still/*.jpg | sed "s/^/file '/;s/$/'/" > /tmp/_still.txt; k=$(ls /tmp/_still | wc -l); ffmpeg -v error -y -f concat -safe 0 -i /tmp/_still.txt -vf "tile=${k}x1" -frames:v 1 /tmp/$n.stills.jpg && echo /tmp/$n.stills.jpg

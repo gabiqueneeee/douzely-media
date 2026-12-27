@@ -22,11 +22,15 @@ Each business has one running character, so people recognise the next one. Use a
 
 ## FiveDaySite: the sloth web designer (voice Alex `RF3HDoxDr6x5xY9QUrX9`, very slow)
 - I hired someone to build my website. Day 365. (made 2026-12-26)
+- My web designer only has to press "publish". Spring, summer, autumn, winter, a snail overtakes him, the client's letters pile up. One centimetre from the key: "Oh! Lunch!", and he is the fastest thing you ever saw. (3D, made 2026-12-27)
 - He presents three designs. All three are the same grey rectangle. "This one... is bolder."
 - Chat: "Is it live?" "Almost" for eleven months; month twelve: "I'm a DJ now". (made 2026-12-26)
 - He asks for your logo a ninth time. You sent it eight times. Counter on screen.
 - Receipt for one website: 1 homepage, 14 meetings, 1 "quick call" (2 h 40), 1 photo of a handshake.
 - Blender: a "coming soon" sign in a field; seasons pass; a bird nests on it.
+- The snail opens a web agency next door. By the time the sloth has sat down, it has a queue.
+- The website is live. He celebrates in slow motion: the confetti lands before his arms are up.
+- He yawns in a meeting. It goes round the whole table, the plant, the lamp, and comes back to him.
 - Real screen: our free draft tool, eight questions, one take, clock running. "He is still typing his password."
 
 ## SecondOrder: the mug that was left behind (chat, no voice)
@@ -68,4 +72,6 @@ Each business has one running character, so people recognise the next one. Use a
 ## Pictures that exist (img/)
 goose, goose-talk · raccoon, raccoon-talk, raccoon-sip · sloth, sloth-talk, sloth-year · jar, case, bank (labels) · mug-night (background for a chat)
 ## Blender scenes that exist (blend/)
-pile (a toy shop, boxes with words fall on it; blendArgs: names, prices)
+pile (a toy shop, boxes with words fall on it; blendArgs: names, prices) · publish (the sloth at his desk, one giant key, four seasons, the snail)
+## Characters that exist (blend/cast/)
+sloth (voice Alex) · snail (no voice, the bored witness: may turn up in any FiveDaySite reel)
