@@ -9,10 +9,10 @@
  "end": "Your company’s website in five|working days. You pay when it’s live.",
  "beats": [
   {"id": "eye", "cut": true, "voice": "v_sloth3b", "gain": 2.6, "from": 0.24, "to": 1.10, "before": 0.12, "after": 0.02, "big": "DAY 364", "bigSub": "of waiting for my website"},
-  {"id": "near", "cut": true, "voice": "v_sloth3b", "gain": 2.1, "from": 1.42, "to": 2.30, "before": 0.0, "after": 0.02, "say": "One... more...", "sayAt": 1246},
+  {"id": "near", "cut": true, "voice": "v_sloth3b", "gain": 2.1, "from": 1.42, "to": 2.30, "before": 0.0, "after": 0.02, "say": "One... more...", "sayAt": 1030},
   {"id": "mm", "cut": true, "voice": "v_sloth3b", "gain": 2.2, "from": 2.62, "to": 3.58, "before": 0.0, "after": 0.04, "say": "millimetre.", "sayAt": 1246},
   {"id": "tick", "cut": true, "sec": 0.5, "notes": [{"text": "+1 mm", "at": 0.12, "y": 330, "size": 130, "tilt": -4}]},
-  {"id": "wave", "cut": true, "sec": 0.9, "impact": 3},
+  {"id": "wave", "cut": true, "sec": 0.75, "impact": 3},
   {"id": "earth", "cut": true, "sec": 1.35},
   {"id": "snail", "cut": true, "sec": 1.2, "lines": true, "linesTo": 0.13},
   {"id": "scream", "cut": true, "voice": "v_sloth3b", "gain": 1.6, "from": 4.80, "to": 6.93, "before": 0.0, "after": 0.0, "yell": "AAAAAAAH", "lines": true},

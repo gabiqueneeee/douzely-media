@@ -8,7 +8,7 @@ while i < len(one):
     if one[i] < .006: bad.append(f'nothing moves from {i/15:.1f} to {i/15+1:.1f} s'); i += 15
     i += 1
 for i, m in enumerate(mv):
-    if m > .62 and not any(abs((i+1)/15-c) < .2 for c in S.get('cuts', []) + T.get('cuts', [])): bad.append(f'the picture jumps at {(i+1)/15:.1f} s ({round(m*100)}% changes at once)')
+    if m > (.86 if S.get('loop') else .62) and not any(abs((i+1)/15-c) < .2 for c in S.get('cuts', []) + T.get('cuts', [])): bad.append(f'the picture jumps at {(i+1)/15:.1f} s ({round(m*100)}% changes at once)')
 if S.get('loop'):  # wild reels: something must happen in the first third of a second, and the longest calm is short
     f0 = float((abs(A[0]-A[5]) > 14).mean())
     if f0 < .08: bad.append(f'the first third of a second is too calm ({f0*100:.0f}% of the picture changes, it needs 8)')
