@@ -2,6 +2,19 @@
  "about": "The posting line, best first. posted: {channel: date}. Each reel goes once to each channel. hold: true means never post it (the still-picture style he rejected).",
  "line": [
   {
+   "reel": "sloth-key",
+   "file": "m/reels/sloth-key-1.mp4",
+   "made": "2026-12-27",
+   "business": "fivedaysite",
+   "hook": "My web designer only has|to press “publish”",
+   "title": "My web designer only has to press “publish”",
+   "text": "Day 1: almost. Day 364: almost. The snail is faster.\n\nWe do yours in five working days. You pay when it’s live.",
+   "link": "https://fivedaysite.douzely.com",
+   "tags": "#smallbusiness #webdesign #3danimation",
+   "ai_pictures": false,
+   "posted": {}
+  },
+  {
    "reel": "sloth-site",
    "file": "m/reels/sloth-site-1.mp4",
    "made": "2026-12-26",

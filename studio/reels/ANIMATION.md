@@ -20,9 +20,15 @@ Get ready before a big move, overshoot, settle. Arcs, not straight lines. Squash
 
 ## Order of work
 1. [x] 2026-12-27. Engine: one Blender timeline behind all the beats of a script (today "@blend" only covers one beat), the voice curve passed to the scene, a quick small preview film, and a motion check in check.mjs: a reel where nothing but the captions moves for one second is refused (the last card is the exception).
-2. [ ] The sloth, and one finished reel. Send it to him.
+2. [x] 2026-12-27. The sloth (and a snail), and one finished reel, sloth-key. Send it to him.
 3. [ ] Raccoon and goose, one reel each.
 4. [ ] Mug, label tester, a better little shop, one reel each.
 5. [ ] All six exist: 1 reel a day for each business.
 6. [ ] Three days in a row with nothing dropped and drawing under two hours: 2 reels a day for each business, which is what he asked for.
 Tick a line with its date when it is really done.
+
+
+## Notes for the next day
+- 27 December: sloth-key took 9 minutes of drawing, 11 to 14 seconds a picture at 70%. Use `resolution_percentage = 62` for the next films, it looks the same on a phone.
+- Marks given to sloth-key: hook 8, clear 9, funny 8, looks 9, movement 8. Better next time: nothing may fly in front of the face while it speaks; fewer small things moving at once; the snow on his hat should keep the shape of the hat when it hangs in the air.
+- Next: raccoon and goose, each as a small file on top of `Biped`, model sheet first (`cast.py`).
