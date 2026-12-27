@@ -21,6 +21,7 @@ def build(name):
                 e=[0]*round(pre*FPS); k=0
                 for j,v in enumerate(r): e.append(1 if v>top*.38 and (j//2)%3!=2 else 0) # the mouth: open on loud sounds, closing now and then
                 b['env']=e+[0]*4; it.append([round(t+pre,3),q['voice'],{'from':round(max(0,fr-.02),2),'to':round(to+(.0 if q.get('chop') else .1),2),'gain':q.get('gain',1),'out':.004 if q.get('chop') else .06}])
+                b['said']=[round(t+pre,3),round(t+pre+to-fr,3)]
                 if q.get('say'): b['words']=words(q['say'],t+pre,t+pre+(to-fr)); b['sayAt']=q.get('sayAt',1090)
             else: d=q['sec']
             if q.get('pic')=='@blend':
@@ -64,12 +65,16 @@ def build(name):
             r=librosa.feature.rms(y=y,frame_length=1024,hop_length=int(22050/FPS))[0]; r=np.clip((r/(np.percentile(r,93)+1e-6)-.08)/.92,0,1)**.8; k=round(a*FPS); n=min(len(r),len(v)-k); v[k:k+n]=np.maximum(v[k:k+n],r[:n])
         T['loud']=[round(float(x),2) for x in np.convolve(np.pad(v,1,'edge'),[.25,.5,.25],'valid')]
     T['end']=round(t,3); T['seconds']=round((round((t+endlen)*FPS))/FPS,4)
-    for s in S.get('sfx',[]): it.append([s[0],s[1],s[2] if len(s)>2 else {}])
+    for s in S.get('sfx',[]): # [second, sound, {}] or ["beat", seconds after its start, sound, {}]
+        if isinstance(s[0],str): s=[next(b['a'] for q,b in zip(S['beats'],T['beats']) if q.get('id')==s[0])+s[1],*s[2:]]
+        it.append([round(s[0],3),s[1],s[2] if len(s)>2 else {}])
     if S.get('music'): it.append([S.get('musicAt',0),S['music'],{'from':S.get('musicFrom',0),'to':S.get('musicFrom',0)+S.get('musicTo',t)-S.get('musicAt',0),'gain':S.get('musicGain',.35),'out':.05}])
-    it+=[[round(t,3),'whoosh',{'gain':.45}],[round(t+.27,3),'pop',{'gain':.6}]]
+    if endlen: it+=[[round(t,3),'whoosh',{'gain':.45}],[round(t+.27,3),'pop',{'gain':.6}]]
+    if S.get('film'): T['cuts']=[b['a'] for q,b in zip(S['beats'],T['beats']) if q.get('cut')]
     if S.get('film'):
         json.dump(T,open(f'{here}/scripts/{name}.time.json','w'),ensure_ascii=False,separators=(',',':')); sys.path.insert(0,here+'/blend'); import importlib; from film import Film; ev=importlib.import_module(S['blend'])
         if hasattr(ev,'sounds'): it+=[[round(x[0],3),*x[1:]] for x in ev.sounds(Film(name))]
-    json.dump(T,open(f'{here}/scripts/{name}.time.json','w'),ensure_ascii=False,separators=(',',':')); mix.render(T['seconds'],it,f'{here}/scripts/{name}.flac'); print(name,T['seconds'],'s')
+    json.dump(T,open(f'{here}/scripts/{name}.time.json','w'),ensure_ascii=False,separators=(',',':')); at={q.get('id'):b['a'] for q,b in zip(S.get('beats',[]),T.get('beats',[]))}; S['hush']=[[at[h[0]]+h[1],at[h[0]]+h[2]] if isinstance(h[0],str) else h for h in S.get('hush',[])]; S['said']=[[q['id'],*b['said']] for q,b in zip(S.get('beats',[]),T.get('beats',[])) if b.get('said')]
+    mix.render(T['seconds'],it,f'{here}/scripts/{name}.flac',S); print(name,T['seconds'],'s')
 if __name__=='__main__':
     for n in sys.argv[1:]: build(n)

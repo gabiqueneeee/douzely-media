@@ -56,10 +56,13 @@ class Eye:  # a ball in the head, a pupil that turns, an upper and a lower lid
     def __init__(s, head, at, r, lid, white='#fffaf2', pupil='#1b1512', size=.62, iris=None, turn=0):
         s.r = r; s.side = 1 if at[0] > 0 else -1; s.o = empty('eye', head, at); s.o.rotation_euler = (0, 0, turn); s.ball = hang(ball(r, (0, 0, 0), mat(white, .12)), s.o); s.p = empty('gaze', s.o)
         if iris: hang(cap('iris', r * 1.012, size * 1.35, mat(iris, .1)), s.p)
-        s.pup = hang(cap('pupil', r * 1.024, size, mat(pupil, .06)), s.p); g = cap('glint', r * 1.04, .17, mat('#ffffff', .2, 0, 1.6)); s.g = hang(g, s.o); g2 = cap('glint2', r * 1.04, .08, mat('#ffffff', .2, 0, 1.2)); s.g2 = hang(g2, s.o)
+        s.half = size; s.pup = hang(cap('pupil', r * 1.024, size, mat(pupil, .06)), s.p); g = cap('glint', r * 1.04, .17, mat('#ffffff', .2, 0, 1.6)); s.g = hang(g, s.o); g2 = cap('glint2', r * 1.04, .08, mat('#ffffff', .2, 0, 1.2)); s.g2 = hang(g2, s.o)
         s.up = hang(cap('lid', r * 1.075, math.pi / 2, mat(lid, .42), .022 * r / .16), s.o); s.lo = hang(cap('lid2', r * 1.06, math.pi / 2, mat(lid, .42), .02 * r / .16), s.o)
+    def wide(s, k, rings=14, seg=48):  # the pupil opens and closes on the ball of the eye, from .3 (a dot) to 1.6
+        if abs(getattr(s, 'last', 1.) - k) < .002: return
+        s.last = k; m = s.pup.data; r = s.r * 1.024; a = s.half * k * np.arange(1, rings + 1) / rings; b = 2 * math.pi * np.arange(seg) / seg; A, B = np.meshgrid(a, b, indexing='ij'); P = np.stack([r * np.sin(A) * np.cos(B), -r * np.cos(A), r * np.sin(A) * np.sin(B)], -1).reshape(-1, 3); m.vertices.foreach_set('co', np.concatenate([[[0, -r, 0]], P]).astype(np.float32).ravel()); m.update()
     def set(s, yaw, pitch, open_, tilt=0, low=0, size=1.):  # open_: 0 shut, 1 wide. tilt over 0: sad, under 0: cross. low: lower lid pushed up by a smile
-        yaw, pitch = cl(yaw, -.6, .6), cl(pitch, -.5, .5); s.p.rotation_euler = (-pitch, 0, yaw); q = Euler((-pitch, 0, yaw)).to_matrix(); s.pup.scale = (size, 1, size)
+        yaw, pitch = cl(yaw, -.6, .6), cl(pitch, -.5, .5); s.p.rotation_euler = (-pitch, 0, yaw); q = Euler((-pitch, 0, yaw)).to_matrix(); s.wide(size)
         for g, dx, dz in ((s.g, -.23, .27), (s.g2, .2, -.2)): v = q @ V(0, -1, 0); g.rotation_euler = (-pitch * .75 - dz, 0, yaw * .75 + dx)
         top, bot = RAD(-24 + 88 * cl(open_, 0, 1.15)), RAD(-26 - 34 * cl(open_ * 1.4) + 26 * low)
         s.up.rotation_euler = (-(top + math.pi / 2), tilt * s.side, 0); s.lo.rotation_euler = (-(bot - math.pi / 2), 0, 0)

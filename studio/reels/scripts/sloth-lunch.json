@@ -1,0 +1,24 @@
+{
+ "business": "fivedaysite", "format": "beats", "film": true, "blend": "lunch", "loop": true, "endSeconds": 0,
+ "hook": "My web designer is about|to press one button",
+ "problem": "I have been waiting for my company's website for a year and my designer says it is almost done.",
+ "seen": "A sloth has been about to press one button for 364 days; he moves one millimetre, the Earth is shaken, he screams with all his power, then goes to lunch through the wall and a snail presses the button.",
+ "marks": {"hook": 9, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "hush": [["tick", 0.2, 0.5], ["snail", 0.13, 0.3], ["stop", 0.0, 0.28]],
+ "hookFrom": "near", "hookTo": "tick",
+ "end": "Your company’s website in five|working days. You pay when it’s live.",
+ "beats": [
+  {"id": "eye", "cut": true, "voice": "v_sloth3b", "gain": 2.6, "from": 0.24, "to": 1.10, "before": 0.12, "after": 0.02, "big": "DAY 364", "bigSub": "of waiting for my website"},
+  {"id": "near", "cut": true, "voice": "v_sloth3b", "gain": 2.1, "from": 1.42, "to": 2.30, "before": 0.0, "after": 0.02, "say": "One... more...", "sayAt": 1246},
+  {"id": "mm", "cut": true, "voice": "v_sloth3b", "gain": 2.2, "from": 2.62, "to": 3.58, "before": 0.0, "after": 0.04, "say": "millimetre.", "sayAt": 1246},
+  {"id": "tick", "cut": true, "sec": 0.5, "notes": [{"text": "+1 mm", "at": 0.12, "y": 330, "size": 130, "tilt": -4}]},
+  {"id": "wave", "cut": true, "sec": 0.9, "impact": 3},
+  {"id": "earth", "cut": true, "sec": 1.35},
+  {"id": "snail", "cut": true, "sec": 1.2, "lines": true, "linesTo": 0.13},
+  {"id": "scream", "cut": true, "voice": "v_sloth3b", "gain": 1.6, "from": 4.80, "to": 6.93, "before": 0.0, "after": 0.0, "yell": "AAAAAAAH", "lines": true},
+  {"id": "stop", "cut": true, "sec": 0.5},
+  {"id": "lunch", "voice": "v_sloth3b", "gain": 1.9, "from": 8.40, "to": 9.03, "before": 0.0, "after": 0.42, "big": "Lunch.", "quiet": true, "say": "Lunch."},
+  {"id": "blast", "cut": true, "sec": 1.45, "impact": 0},
+  {"id": "end", "cut": true, "sec": 2.75, "card": true}
+ ]
+}
