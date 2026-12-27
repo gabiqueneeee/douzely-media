@@ -4,6 +4,7 @@
  "problem": "I have been waiting for my company's website for a year and my designer says it is almost done.",
  "seen": "A sloth has been about to press one button for 364 days; he moves one millimetre, the Earth is shaken, he screams with all his power, then goes to lunch through the wall and a snail presses the button.",
  "marks": {"hook": 9, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "sfx": [["earth", 0.12, "bomba", {"to": 1.2, "gain": 2.1, "out": 0.02}]],
  "hush": [["tick", 0.22, 0.6], ["snail", 0.13, 0.3], ["stop", 0.0, 0.28]],
  "hookFrom": "near", "hookTo": "tick",
  "end": "Your company’s website in five|working days. You pay when it’s live.",

@@ -19,7 +19,7 @@ Everything is ours. `python3 sfx.py` writes all of them to /tmp/sfx and measures
 7. It works without sound. Every spoken word is written.
 
 ## The shout
-`bomba` is our own recording ("Bombaclat! Wallahi!", a library voice, torn and with a boom under each word), 2.2 s. The owner wants it in about 10 percent of the reels. Use it on the biggest disaster of the reel, in the place of the choir or the crowd, never as a joke about a people, an accent or a faith. The first word is a heavy swear word in Jamaica and the second an oath to God for Muslims, so some customers will not laugh: never in a paid advert, and always keep the version without it next to it. The checker refuses it when one of the last nine reels had it.
+`bomba` is our own recording ("Bombaclat!", one word, a library voice, torn and with a boom under it), 1 s and a tail. The owner wants it in about 10 percent of the reels, and he had the second word, "wallahi", taken out on 27 December: never put it back. Use it on the biggest disaster of the reel, on a face with its mouth open, straight into a silence. In sloth-lunch the Earth shouts it: `"sfx": [["earth", 0.12, "bomba", {"to": 1.2, "gain": 2.1, "out": 0.02}]]`. Never as a joke about a people or an accent. It is a strong swear word in Jamaica, so some customers will not laugh: never in a paid advert, and always keep the version without it next to it. The checker refuses it when one of the last nine reels had it.
 
 ## Never
 A sound, song or voice that belongs to someone else, however old the meme: no original "vine boom", no metal pipe file, no phonk song, no trending song on a business account. In December 2026 Universal Music sued a coffee brand for exactly that.

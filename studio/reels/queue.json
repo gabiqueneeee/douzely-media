@@ -3,7 +3,7 @@
  "line": [
   {
    "reel": "sloth-lunch",
-   "file": "m/reels/sloth-lunch-2.mp4",
+   "file": "m/reels/sloth-lunch-3.mp4",
    "made": "2026-12-27",
    "business": "fivedaysite",
    "hook": "My web designer is about|to press one button",
@@ -12,7 +12,8 @@
    "link": "https://fivedaysite.douzely.com",
    "tags": "#smallbusiness #webdesign #3danimation",
    "ai_pictures": false,
-   "posted": {}
+   "posted": {},
+   "clean": "m/reels/sloth-lunch-2.mp4"
   },
   {
    "reel": "sloth-key",
