@@ -1,0 +1,24 @@
+{
+ "business": "biendit", "format": "beats", "film": true, "blend": "drip", "loop": true, "endSeconds": 0,
+ "hook": "What my phone case page|says in French",
+ "problem": "My phone case page says something strange in French and nobody tells me.",
+ "seen": "A cat scientist tests if a phone case drips, under a tap, a fire hose, the sea and finally the whole Earth wrung out like a cloth; it never drips, then she slowly pushes it off a stand three centimetres high, like any cat, and it breaks into a thousand pieces.",
+ "marks": {"hook": 8, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "cuts": [6.87, 7.6],
+ "hush": [["quiet", 0.0, 0.34], ["push", 1.42, 1.72]],
+ "hookFrom": "says", "hookTo": "read",
+ "end": "Paste your French page.|See what French shoppers see. Free.",
+ "beats": [
+  {"id": "tap", "cut": true, "sec": 1.1, "big": "TEST 1", "bigAt": 330, "bigSub": "does my phone case drip?"},
+  {"id": "says", "cut": true, "voice": "v_cat1", "gain": 3.2, "from": 0.1, "to": 1.34, "before": 0.04, "after": 0.04, "say": "The label says...", "sayAt": 1246},
+  {"id": "read", "cut": true, "voice": "v_cat1", "gain": 3.2, "from": 1.76, "to": 3.1, "before": 0.02, "after": 0.06, "say": "it does not drip.", "sayAt": 1246},
+  {"id": "hose", "cut": true, "sec": 1.15, "notes": [{"text": "TEST 2", "at": 0.0, "y": 330, "size": 124, "tilt": -3}]},
+  {"id": "deep", "cut": true, "sec": 1.6, "notes": [{"text": "TEST 902", "at": 0.0, "y": 330, "size": 124, "tilt": -3}]},
+  {"id": "sea", "cut": true, "sec": 2.0, "notes": [{"text": "TEST 9,999", "at": 0.0, "y": 330, "size": 124, "tilt": -3}], "impact": 0},
+  {"id": "quiet", "cut": true, "voice": "v_cat1", "gain": 3.0, "from": 4.62, "to": 5.66, "before": 0.42, "after": 0.12, "say": "It does not drip.", "sayAt": 1246},
+  {"id": "push", "cut": true, "sec": 1.72},
+  {"id": "smash", "cut": true, "sec": 1.0, "impact": 3},
+  {"id": "said", "cut": true, "voice": "v_cat1", "gain": 3.0, "from": 7.24, "to": 8.76, "before": 0.12, "after": 0.34, "say": "That was not on the label.", "sayAt": 1246, "notes": [{"text": "They meant: drop-proof", "at": 0.12, "y": 296, "size": 60}]},
+  {"id": "end", "cut": true, "sec": 2.5, "card": true}
+ ]
+}
