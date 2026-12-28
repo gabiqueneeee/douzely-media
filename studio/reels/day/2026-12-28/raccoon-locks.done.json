@@ -1,0 +1,21 @@
+{
+ "reel": "raccoon-locks",
+ "file": "m/reels/raccoon-locks-1.mp4",
+ "made": "2026-12-28",
+ "business": "mendmyapp",
+ "hook": "My app has a login page,|so my data is safe",
+ "title": "Nine locks, zero walls",
+ "text": "Nine locks, lasers, a door as tall as a cathedral. He had a spoon.\n\nIf you built your app with AI, the login page may be the only thing standing there. You can check who can read your data, table by table, for free. What you paste stays in your browser.\n\nWhat is the strangest thing somebody could find behind your door?",
+ "link": "https://mendmyapp.douzely.com",
+ "tags": "#vibecoding #supabase #buildinpublic #3danimation",
+ "ai_pictures": false,
+ "posted": {},
+ "marks": {
+  "hook": 9,
+  "clear": 9,
+  "funny": 9,
+  "wow": 9,
+  "sound": 8,
+  "moves": 9
+ }
+}
