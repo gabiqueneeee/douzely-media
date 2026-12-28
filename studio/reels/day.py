@@ -65,7 +65,9 @@ def finish():
         Q['line'] = order + [q for q in Q['line'] if q['reel'] not in have]; write(here + '/queue.json', json.dumps(Q, ensure_ascii=False, indent=1) + '\n'); r = subprocess.run(['node', 'page.mjs', DAY, *[e['reel'] for e in order]], cwd=here, capture_output=True, text=True); print(r.stdout[-300:], r.stderr[-300:]); return [here, *glob.glob(root + f'/m/reels/{DAY}*.html')]
     print(push(change, 'The reels of the day are in the queue', undo=[here + '/queue.json'])); status()
 if __name__ == '__main__':
-    a = sys.argv[1:] or ['status']
+    a = sys.argv[1:] or ['status']; git('fetch', '-q', ok=False)
+    if a[0] in ('claim', 'draw', 'wait') and git('cat-file', '-e', f'origin/main:studio/reels/day/{DAY}/PAUSED', ok=False).returncode == 0:  # he said stop: a file named PAUSED in the folder of the day
+        sys.exit('STOP. He paused the reels for today. Push what you have with: python3 day.py save "work so far", then end the run with one sentence. Start nothing new.')
     if a[0] == 'claim': claim(int(a[a.index('--take') + 1]) if '--take' in a else None)
     elif a[0] == 'save': save(a[1])
     elif a[0] == 'draw': draw(a[1])
