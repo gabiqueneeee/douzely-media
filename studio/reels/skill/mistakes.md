@@ -19,3 +19,6 @@
 - Run `node draw.mjs NAME check` before you push: a drawing on GitHub takes 12 to 15 minutes.
 - A scene must be able to start with its last picture: GitHub gives every machine another piece.
 - Look at the strips. The numbers never saw a joke.
+
+## From the day of twelve reels, 28 December 2026
+Read `day/2026-12-28/notes-1.md` to `notes-6.md` before you build: every trap, prop and sound of that day is there, with what happened to each character.

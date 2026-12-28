@@ -35,3 +35,7 @@ Tick a line with its date when it is really done.
 - Marks given to sloth-key: hook 8, clear 9, funny 8, looks 9, movement 8. Better next time: nothing may fly in front of the face while it speaks; fewer small things moving at once; the snow on his hat should keep the shape of the hat when it hangs in the air.
 - `blend/lunch.py` shows how a room, a planet and twelve cameras live in one scene. Building it takes about a minute, a picture 3 to 6 seconds at 62%.
 - Next: raccoon and goose, each as a small file on top of `Biped`, model sheet first (`cast.py`).
+
+## 28 December 2026: the cast is complete
+Twelve reels made in one day (names in `queue.json`). Characters ready in `blend/cast/`: sloth, snail, raccoon, goose, mole, mug, rabbit, shop, frog, cat, penguin; bird, mouse and bear are built but have no film yet. He then paused the day at 12 of 20.
+Next for the daily reel, jokes ready in `day/2026-12-28/PLAN.md`: bird-note, bird-neighbour (Choirbird has no reel of this kind yet, so it goes first), raccoon-cake, goose-escape, mug-stadium, shop-walls, snail-race, lion-hair. The file PAUSED only stops `day.py` for that day.
