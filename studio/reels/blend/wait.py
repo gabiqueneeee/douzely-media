@@ -62,17 +62,17 @@ def build(frames, a={}):
         cy, _ = shine('#5fb8ff', 1.4); SKP = ['.wwww.', '.rrrr.', '.wwww.', '.rrrr.', '.rrrr.', 'wrrrrw', 'wwrrrw', '.wwrw.']; cell = .46
         for j in range(8):
             for i in range(6):
-                x, z = (i - 2.5) * cell + .75, 4.7 - j * cell; [bx((q0, .02, q1), o(x + dx, 3.2, z + dz), cy, 0) for q0, q1, dx, dz in ((cell * .92, .014, 0, cell * .46), (.014, cell * .92, cell * .46, 0), (cell * .92, .014, 0, -cell * .46), (.014, cell * .92, -cell * .46, 0))]
-        for i, j, c in ((2, 7, '#fff6ea'), (3, 7, '#e23a2c')): box((cell * .9, .3, cell * .9), o((i - 2.5) * cell + .75, 3.15, 4.7 - j * cell), mat(c, .5, 0, .5), .05)
+                x, z = (i - 2.5) * cell + 1.0, 4.9 - j * cell; [bx((q0, .02, q1), o(x + dx, 3.2, z + dz), cy, 0) for q0, q1, dx, dz in ((cell * .92, .014, 0, cell * .46), (.014, cell * .92, cell * .46, 0), (cell * .92, .014, 0, -cell * .46), (.014, cell * .92, -cell * .46, 0))]
+        for i, j, c in ((2, 7, '#fff6ea'), (3, 7, '#e23a2c')): box((cell * .9, .3, cell * .9), o((i - 2.5) * cell + 1.0, 3.15, 4.9 - j * cell), mat(c, .5, 0, .5), .05)
         kC = light(o(-3.5, -5, 5), o(0, 0, 1), 1100, 3.5, '#fff0dc'); fC = light(o(3, -5, 2), o(0, 0, 1), 420, 4, '#5f9aff'); rC = light(o(0, 3, 5), o(0, 0, 1), 520, 3, '#7fb8ff')
     px = box((.95, .95, .95), (0, 0, 0), mat('#e23a2c', .45, 0, .25), .08); rope = hose('rope', mat('#ffd27a', .8), 10); sw = blob('drop', [('b', (0, 0, 0), (.05, .04, .05)), ('s', (0, 0, .01), (0, 0, .1), .035, .006)], mat('#8fdcff', .04, 0, .35), .012, 3); sweat = [sw, twin(sw), twin(sw)]
     # cameras
-    def c_eyes(t): h = FA + V(-.0, 0, 1.92); f = V(math.sin(FT), -math.cos(FT), 0); return dict(at=h + f * (3.1 + .9 * math.exp(-t * 12) - .4 * t) + V(0, 0, -.1), look=h + V(0, 0, .0), lens=44, roll=.05 - .05 * t)
-    def c_wait(t): u = (t - P['wait']) / 1.7; return dict(at=(-.15 + .1 * u, -6.9 + .55 * u, 1.75), look=(-.06, 0, 1.42), lens=43)
+    def c_eyes(t): h = FA + V(-.0, 0, 1.92); f = V(math.sin(FT), -math.cos(FT), 0); return dict(at=h + f * (3.55 + .9 * math.exp(-t * 12) - .25 * t) + V(0, 0, .1), look=h + V(0, 0, .22), lens=44, roll=.05 - .05 * t)
+    def c_wait(t): u = (t - P['wait']) / 1.7; return dict(at=(-.15 + .1 * u, -6.9 + .6 * u, 1.75), look=(-.04, 0, 1.36), lens=46)
     def c_wed(t): u = (t - P['wed']) / 1.4; return dict(at=(.5 + .2 * u, -6.7 + .4 * u, 1.75), look=(.98, .3, 1.55), lens=43, roll=-.03 + .03 * u)
     def c_kids(t): u = (t - P['kids']) / 1.25; return dict(at=(-.1, -6.8 + .3 * u, 2.0), look=(-.02, 0, 1.38), lens=41, roll=.03 * math.sin(t * 5))
-    def c_inside(t): u = (t - P['inside']) / 1.43; return dict(at=C + V(-1.1 + .4 * u, -7.4 + .5 * u, 1.5), look=C + V(.05, 0, 1.75), lens=36)
-    def c_museum(t): u = _s((t - P['museum']) / 1.9); return dict(at=B + V(1.9 - 1.5 * u, -12.6 + 1.9 * u, 3.0), look=B + V(.0, 0, 1.45), lens=46)
+    def c_inside(t): u = (t - P['inside']) / 1.43; return dict(at=C + V(-.9 + .3 * u, -7.2 + .6 * u, 1.5), look=C + V(.0, 0, 1.62), lens=39)
+    def c_museum(t): u = _s((t - P['museum']) / 1.9); return dict(at=B + V(1.9 - 1.5 * u, -13.0 + 3.6 * u, 3.0 - .3 * u), look=B + V(.0, 0, 1.45), lens=46)
     def near(d, side=0, up=0): q = screen(); n = V(math.sin(MT), -math.cos(MT), 0); r = V(math.cos(MT), math.sin(MT), 0); return q + n * d + r * side + V(0, 0, up), q
     def c_ding(t):
         u = t - P['ding']
@@ -82,7 +82,7 @@ def build(frames, a={}):
     def c_sock(t): u = (t - P['sock']); a_, q = near(1.72 - .12 * u, .06, .03); return dict(at=a_, look=q + V(0, 0, .02), lens=crash(t, P['sock'], 30, 45, .1), roll=-.03)
     def c_flat(t): u = (t - P['flat']) / 1.4; h = OB + FA + V(-.05, 0, 1.62); return dict(at=h + V(-1.55, -3.0 + .35 * u, .12), look=h + V(0, 0, -.06), lens=43)
     def c_popup(t): u = t - P['popup']; a_, q = near(1.9 + .15 * u, .1, .02); return dict(at=a_, look=q + V(0, 0, .0), lens=44, roll=.03)
-    def c_end(t): u = (t - P['end']) / 2.7; return dict(at=OB + V(-.25 + .15 * u, -5.9 + .25 * u, 1.75), look=OB + V(-.05, 0, 1.62), lens=37)
+    def c_end(t): u = (t - P['end']) / 2.7; return dict(at=OB + V(-.25 + .15 * u, -5.9 + .25 * u, 1.7), look=OB + V(-.03, 0, 1.66), lens=41)
     cam = Cam([(0, c_eyes), (P['wait'], c_wait), (P['wed'], c_wed), (P['kids'], c_kids), (P['inside'], c_inside), (P['museum'], c_museum), (P['ding'], c_ding), (P['burst'], c_burst), (P['sock'], c_sock), (P['flat'], c_flat), (P['popup'], c_popup), (P['end'], c_end)], [(.02, 1.6, .4), (P['wait'], .4, .2), (P['bell'], .7, .25), (P['bell'] + .16, .7, .4), (P['boom'], 3.0, .6), (P['jump'], 1.4, .35), (P['stone'], 1.0, .3), (P['over'] - .45, .8, .8)])
     seqs = ('eyes', 'wait', 'wed', 'kids', 'inside', 'museum', 'ding', 'burst', 'sock', 'flat', 'popup', 'end')
     pathA = [(.32, .1, 1.04), (.26, -.38, 1.0), (.2, -.66, .82), (.14, -.76, .4), (.06, -.95, .12), (-.12, -1.5, .1), (-.5, -2.0, .1), (-.35, -2.6, .1)]; pathB = [(.32, .1, 1.04), (.26, -.38, 1.0), (.2, -.66, .82), (.14, -.76, .4), (.06, -.95, .12), (-.05, -1.5, .1), (-.12, -1.95, .02), (-.16, -2.12, -.28), (-.3, -2.4, -.4), (-.7, -2.75, -.4)]
@@ -119,23 +119,23 @@ def build(frames, a={}):
             for i, k in enumerate(K):
                 u = t - P['kids'] + .37 * i; b = (u / .42) % 1; h = 4 * b * (1 - b); st = .85 + .3 * min(1, h * 2); sz = .4
                 if i == 0: q = Fr.H @ V(0, .0, .4); q.z += .02 + .3 * h; tr = .3 * math.sin(t * 4)
-                elif i == 1: q = V(-.82, .1, 2.18 + .35 * h); tr = .5
+                elif i == 1: q = V(-.82, .1, 2.18 + .2 * h); tr = .5
                 elif i == 2: v = cl((t - P['kids']) / 1.1); q = along([(.3, -.1, 1.15), (.26, -.45, 1.15), (.2, -.78, .9), (.14, -.9, .5), (.06, -1.1, .3), (-.12, -1.7, .24), (-.5, -2.2, .24)], v); tr = -.2; h = .8
                 elif i == 3: q = V(.95 + .1 * math.sin(t * 3), -.35, .9 + .5 * h) if False else V(1.08, -.95, .02 + .75 * h); tr = -.6 + t * 3
                 else: q = V(-.98, -1.25, .02 + .9 * (4 * ((u / .5) % 1) * (1 - (u / .5) % 1))); tr = .7 - t * 2
                 M = Matrix.Translation(q) @ Matrix.Rotation(tr, 4, 'Z') @ Matrix.Diagonal((sz, sz, sz * st, 1)); kid(k, M, t, h, i)
         # inside: the shop does what it can
-        ins = sc == 'inside'; en = sc == 'end'; S.show(ins or en); ST.show(ins or en, 5); px.hide_render = rope.hide_render = not ins; hide(sweat, not ins)
+        ins = sc == 'inside'; en = sc == 'end'; S.show(ins or en); ST.show(ins or en, 5 if ins else 3); px.hide_render = rope.hide_render = not ins; hide(sweat, not ins)
         if ins:
-            u = t - P['inside']; go = .55 * u + .05 * math.sin(u * 21); sp = u * 3.3; pos = C + V(-.55 - go * .45, -.5 - .1 * u, 0); f_, up_, _ = step_(sp); S.pose(t, at=pos + V(0, 0, up_), turn=-.42, lean=.05, roll=-.1 + .04 * math.sin(u * 21), size=1.25, squash=.86, look=(.1, .02), lids=1., pupil=1., smile=1, mouth=vo, awn=.2 * vo, feet=f_, swing=2, tilt=.2, hands=(dict(at=(.35, -.55, .4), way=(-.6, -.6, .3), long=.75, bend=(0, -1, -.6)), dict(at=(.52, -.5, .36), way=(-.6, -.6, .3), long=.6, bend=(1, -.6, -.6)))); ST.set(Matrix.Translation(S.roof()) @ Matrix.Rotation(-.42, 4, 'Z'), .14 * math.sin(t * 6), k=.74); q0 = C + V(1.1 - go * .45, .35, .5); px.location = q0; px.rotation_euler = (0, .05 * math.sin(u * 21), -.3); h0 = S.M @ V(.44, -.56, .4); lay(rope, [h0, h0.lerp(q0, .5) + V(0, -.12, -.06), q0 + V(-.45, -.3, 0)], (.03,))
+            u = t - P['inside']; go = .55 * u + .05 * math.sin(u * 21); sp = u * 3.3; pos = C + V(-.55 - go * .45, -.5 - .1 * u, 0); f_, up_, _ = step_(sp); S.pose(t, at=pos + V(0, 0, up_), turn=-.2, lean=.05, roll=-.08 + .04 * math.sin(u * 21), size=1.5, squash=.88, look=(.05, .02), lids=1., pupil=1., smile=1, mouth=vo, awn=.2 * vo, feet=f_, swing=2, tilt=.2, hands=(dict(at=(.35, -.55, .4), way=(-.6, -.6, .3), long=.75, bend=(0, -1, -.6)), dict(at=(.52, -.5, .36), way=(-.6, -.6, .3), long=.6, bend=(1, -.6, -.6)))); ST.set(Matrix.Translation(S.roof()) @ Matrix.Rotation(-.2, 4, 'Z'), .14 * math.sin(t * 6), k=.86); hide(S.tagparts, True); q0 = C + V(1.1 - go * .45, .35, .5); px.location = q0; px.rotation_euler = (0, .05 * math.sin(u * 21), -.3); h0 = S.M @ V(.44, -.56, .4); lay(rope, [h0, h0.lerp(q0, .5) + V(0, -.12, -.06), q0 + V(-.45, -.3, 0)], (.03,))
             for i, q in enumerate(sweat): v = (t * 1.7 + i / 3) % 1; q.location = S.H @ V((-.4, .42, .1)[i], -.42, .2) + V((-.5, .5, .1)[i] * v, -.2 * v, .5 * v - 1.3 * v * v); w = 1.6 * min(1, v * 8, (1 - v) * 5); q.scale = (w, w, w); q.hide_render = w < .05
-        if en: u = t - P['end']; z = track((0, -.75), (.16, .12, 'out'), (.26, 0, 'in'))(u); S.pose(t, at=O + V(-.2, -.26, .9 + z), turn=.05, size=.72, squash=.92 + .06 * math.sin(u * 14) * math.exp(-u * 2), look=(0, .02) if u < 1.3 else (.5, .25), lids=1., smile=1, mouth=vo, awn=.3 * vo, swing=2, hands=(None, dict(at=(.72, -.25, .9 + .08 * math.sin(t * 15)), way=(.25 * math.sin(t * 15), -.1, 1), up=(0, 1, 0), long=.7))); ST.set(Matrix.Translation(S.roof()), .14 * math.sin(t * 5), k=.3)
+        if en: u = t - P['end']; z = track((0, -.75), (.16, .12, 'out'), (.26, 0, 'in'))(u); S.pose(t, at=O + V(-.24, -.26, .9 + z), turn=.05, size=.86, squash=.92 + .06 * math.sin(u * 14) * math.exp(-u * 2), look=(0, .02) if u < 1.3 else (.5, .25), lids=1., smile=1, mouth=vo, awn=.3 * vo, swing=2, hands=(None, dict(at=(.72, -.25, .9 + .08 * math.sin(t * 15)), way=(.25 * math.sin(t * 15), -.1, 1), up=(0, 1, 0), long=.7))); ST.set(Matrix.Translation(S.roof()), .14 * math.sin(t * 5), k=.36)
         # visitors
         for i, (q, k_, (x, y, tn)) in enumerate(zip(sheep, shk, ((-1.55, -4.6, 2.75), (-.45, -5.0, math.pi + .1), (1.75, -4.7, -2.5), (.85, -4.9, .5)))): hide(k_, not sc == 'museum'); q.pose(t, B + V(x, y + .12 * math.sin(t + i), .0), tn, (0, .25) if i < 3 else (0, 0), up=1.5 if i < 3 else 0); q.e.scale = (.78,) * 3
         wb = stone; wc = O + V(-.12, .1, 1.75); web.set(wc, [O + V(-.35, -.1, 2.12), O + V(.18, .35, 2.35), O + V(.25, .35, 1.75), O + V(.1, .1, 1.35), O + V(-.2, -.1, 1.45), O + V(-.42, -.1, 1.8)], 1); hide(web.t + web.g, not (wb and sc != 'end'))
         u = t - P['boom'] if sc == 'burst' else -1; rub.set(u); v = t - P['stone'] if en else u; dust.set(v, O + FA + V(-.1, -.4, 1.0), (0, 0, .3), .3, 1.4); beam.hide_render = sc != 'burst' or t < P['boom'] + .06
         # light
-        glow_l.hide_render = sc == 'inside'; n = V(math.sin(MT), -math.cos(MT), 0); glow_l.location = scr + n * .1; aimat(glow_l, O + FA + V(0, 0, 1.7)); glow_l.data.energy = 26 if sc not in ('burst', 'eyes') else 60
+        glow_l.hide_render = sc in ('inside', 'sock', 'popup', 'end') or (sc == 'ding' and t < P['bell'] + .16); n = V(math.sin(MT), -math.cos(MT), 0); glow_l.location = scr + n * .42; aimat(glow_l, O + FA + V(0, 0, 1.7)); glow_l.data.energy = 26 if sc not in ('burst', 'eyes') else 60
         if home: sky(hexc('#ef8fa6'), hexc('#ef8fa6'), 1, hexc('#ffe6ea'), .42)
         elif sc == 'inside': sky(hexc('#0a1238'), hexc('#0a1238'), 1, hexc('#6f8fff'), .3)
         else: sky(hexc('#4a2430'), hexc('#4a2430'), 1, hexc('#ffeedd'), .38)

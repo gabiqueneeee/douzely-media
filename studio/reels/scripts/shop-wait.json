@@ -3,7 +3,7 @@
  "hook": "My page is so slow,|people grow old on it",
  "problem": "My page is so slow that people leave before they see the product.",
  "seen": "A polite frog clicks on a shop page and the wheel turns until he has a beard, a wife and a pond of children, becomes a statue in a museum, breaks out of the stone when the picture is finally there, sees one sock, and a pop-up jumps in front of it.",
- "marks": {"hook": 8, "clear": 8, "funny": 8, "wow": 8, "sound": 8, "moves": 8},
+ "marks": {"hook": 9, "clear": 9, "funny": 9, "wow": 8, "sound": 8, "moves": 8},
  "hush": [["ding", 0.0, 0.34], ["sock", 0.12, 0.62], ["popup", 0.0, 0.16]],
  "hookFrom": "wait", "hookTo": "wed",
  "end": "We take out what your shop|doesn’t need. Weigh it first, free.",
@@ -13,12 +13,12 @@
   {"id": "wed", "cut": true, "voice": "v_frog1", "gain": 3.0, "from": 2.82, "to": 3.63, "before": 0.45, "after": 0.16, "say": "I do.", "sayAt": 1246},
   {"id": "kids", "cut": true, "sec": 1.25},
   {"id": "inside", "cut": true, "voice": "v_shop1", "gain": 2.6, "from": 1.97, "to": 2.93, "before": 0.35, "after": 0.12, "say": "Almost!", "sayAt": 1246, "notes": [{"text": "inside the page", "at": 0.05, "y": 330, "size": 72, "tilt": -2}]},
-  {"id": "museum", "cut": true, "sec": 1.9},
+  {"id": "museum", "cut": true, "sec": 1.75},
   {"id": "ding", "cut": true, "sec": 0.9},
   {"id": "burst", "cut": true, "sec": 1.0, "impact": 3},
   {"id": "sock", "cut": true, "sec": 0.95},
   {"id": "flat", "cut": true, "voice": "v_frog1", "gain": 3.4, "from": 4.88, "to": 5.96, "before": 0.3, "after": 0.06, "say": "A sock.", "sayAt": 1246},
   {"id": "popup", "cut": true, "sec": 0.95},
-  {"id": "end", "cut": true, "voice": "v_shop1", "gain": 2.6, "from": 4.67, "to": 5.65, "before": 0.2, "after": 1.5, "say": "Two percent!", "sayAt": 1300, "card": true}
+  {"id": "end", "cut": true, "voice": "v_shop1", "gain": 2.6, "from": 4.67, "to": 5.65, "before": 0.2, "after": 1.5, "say": "Two percent!", "sayAt": 1246, "card": true}
  ]
 }
