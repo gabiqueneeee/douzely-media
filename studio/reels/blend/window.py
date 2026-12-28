@@ -2,7 +2,7 @@
 from room import *; from wow import *; from racprops import yoghurt, one; from cast import mug, rabbit
 W0, W1, Z0, Z1 = -1.0, 1.0, 2.1, 3.8; GL = 2.3  # the window, and where its glass is
 K, M = V(60, 0, 0), V(220, 0, 0)  # the kitchen, the street
-def plan(F): P = {k: F.a(k) for k in ('glass', 'bed', 'dark', 'fridge', 'lump', 'miss', 'moon', 'buy', 'day', 'night', 'end')}; P['over'] = F.b('end'); P['open'] = P['fridge'] - .02; P['turn'] = P['fridge'] + .28; P['up'] = P['miss'] + .3; P['roll'] = P['moon'] + .22; P['eyes'] = P['moon'] + .52; P['flash'] = P['end'] + .2; return P
+def plan(F): P = {k: F.a(k) for k in ('glass', 'bed', 'dark', 'fridge', 'lump', 'miss', 'moon', 'buy', 'day', 'night', 'crowd', 'end')}; P['over'] = F.b('end'); P['open'] = P['fridge'] - .02; P['turn'] = P['fridge'] + .28; P['up'] = P['miss'] + .3; P['roll'] = P['moon'] + .22; P['eyes'] = P['moon'] + .52; P['flash'] = P['crowd'] + .2; return P
 def sounds(F):
     p = plan(F); o = [[0, 'boom', {'gain': 1.1}], [0, 'thunder', {'gain': .5}], [.02, 'squeak', {'pitch': .55, 'gain': .5}], [0, 'rain', {'to': p['dark'], 'gain': .3, 'out': .01}]]
     o += [[p['bed'], 'punch', {'gain': .55}], [p['bed'] + .15, 'squeak', {'pitch': .42, 'gain': .55}], [p['bed'] + .42, 'squeak', {'pitch': .37, 'gain': .55}], [p['bed'] + .74, 'squeak', {'pitch': .33, 'gain': .6}], [p['bed'] + .3, 'cloth', {'gain': .7}], [p['bed'] + .8, 'thunder', {'gain': .3, 'pitch': .8}]]
@@ -12,16 +12,16 @@ def sounds(F):
     o += [[p['moon'], 'swish', {'gain': .5}], [p['moon'], 'riser', {'dur': .5, 'gain': .5}], [p['eyes'], 'nuke', {'gain': 1.1}], [p['eyes'], 'choirbig', {'to': 1.9, 'gain': .42, 'out': .01}], [p['roll'], 'creak', {'pitch': .4, 'gain': .8}], [p['eyes'] + .1, 'cityquake', {'to': 1.6, 'gain': .3, 'out': .01}], [p['eyes'] + .02, 'glass', {'gain': .3}]]
     o += [[p['buy'], 'boom', {'gain': .8}], [p['buy'], 'alarm', {'dur': 1.2, 'gain': .16}], [p['buy'] + .1, 'riser', {'dur': 1.15, 'gain': .45}]] + [[p['buy'] + .12 + .14 * i, 'punch', {'pitch': .9 + .05 * i, 'gain': .55}] for i in range(8)] + [[p['buy'] + .13 + .14 * i, 'cash', {'pitch': 1 + .06 * i, 'gain': .2}] for i in range(8)]
     o += [[p['day'] + .3, 'choir', {'dur': 1., 'gain': .3, 'pitch': 1.26}]] + [[p['day'] + .3 + .17 * i, 'bird', {'pitch': .9 + .35 * rnd(i), 'gain': .6}] for i in range(6)] + [[p['day'] + .9, 'sip', {'to': .5, 'gain': .5}]]
-    o += [[p['night'], 'boom', {'gain': .55, 'pitch': .8}], [p['night'], 'cricket', {'gain': .8}], [p['night'] + .5, 'cricket', {'gain': .8}], [p['night'] + .05, 'snore', {'to': .7, 'gain': .5}], [p['night'] + .55, 'squeak', {'pitch': .4, 'gain': .5}], [p['night'] + .78, 'squeak', {'pitch': .5, 'gain': .5}]]
-    o += [[p['flash'], 'boom', {'gain': 1.1}], [p['flash'], 'thunder', {'gain': .8}], [p['flash'], 'rain', {'to': 3, 'gain': .28, 'out': .01}]] + [[p['flash'] + .1 + .11 * i, 'squeak', {'pitch': .4 + .3 * rnd(i), 'gain': .3}] for i in range(6)] + [[p['end'] + 1.95, 'logo_secondorder', {'gain': 1}], [p['end'] + 2.1, 'heart', {'gain': .7}], [p['over'] - .72, 'riser', {'dur': .72, 'gain': .5}]]
+    o += [[p['night'], 'boom', {'gain': .55, 'pitch': .8}], [p['night'], 'cricket', {'gain': .8}], [p['night'] + .5, 'cricket', {'gain': .8}], [p['night'] + .05, 'snore', {'to': .7, 'gain': .5}], [p['night'] + .4, 'squeak', {'pitch': .4, 'gain': .5}], [p['night'] + .78, 'squeak', {'pitch': .5, 'gain': .5}]]
+    o += [[p['flash'], 'boom', {'gain': 1.1}], [p['flash'], 'thunder', {'gain': .8}], [p['flash'], 'rain', {'to': 3, 'gain': .28, 'out': .01}]] + [[p['flash'] + .1 + .11 * i, 'squeak', {'pitch': .4 + .3 * rnd(i), 'gain': .3}] for i in range(6)] + [[p['end'] + 1.25, 'logo_secondorder', {'gain': 1}], [p['end'], 'thunder', {'gain': .45}], [p['end'], 'boom', {'gain': .6, 'pitch': 1.1}], [p['end'] + .75, 'heart', {'gain': .7}], [p['end'] + 1.6, 'heart', {'gain': .7}], [p['over'] - .72, 'riser', {'dur': .72, 'gain': .5}]]
     return o
 class Duvet:  # one soft sheet, all its bumps are worked out for every picture
     def __init__(s, m, nx=70, ny=84):
         s.u, s.v = np.meshgrid(np.linspace(-1.85, 1.85, nx), np.linspace(0, 1, ny)); vs = [(0, 0, 0)] * (nx * ny); fs = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]
         s.o = one('duvet', vs, fs, m, True); q = s.o.modifiers.new('t', 'SOLIDIFY'); q.thickness = .07; q.offset = -1; w = s.o.modifiers.new('b', 'BEVEL'); w.width = .03; w.segments = 3; w.limit_method = 'ANGLE'; w.angle_limit = 1.2
-    def set(s, t, pull=.3, edge=.86, lump=None, shake=0.):  # pull: how high it is drawn over her. lump: (x, y, height)
+    def set(s, t, pull=.3, edge=.86, lump=None, shake=0., cx=0.):  # pull: how high it is drawn over her. lump: (x, y, height)
         y = -1.95 + s.v * (edge + 1.95); ax = np.abs(s.u); x = np.where(ax < 1.24, s.u, np.sign(s.u) * (1.24 + (ax - 1.24) * .25)); drop = np.clip(ax - 1.24, 0, None); front = np.clip(-1.72 - y, 0, None)
-        r = np.clip((y + .35) / 1.0, 0, 1); r = r * r * (3 - 2 * r); z = .84 + pull * np.exp(-(s.u / .62) ** 4) * r * (1 + .02 * math.sin(t * 2)) + .2 * (np.exp(-((s.u - .2) / .17) ** 2 - ((y + 1.0) / .22) ** 2) + np.exp(-((s.u + .22) / .17) ** 2 - ((y + 1.05) / .22) ** 2)) + .06 * np.exp(-(s.u / .5) ** 2) * (y < .5)
+        r = np.clip((y + .35) / 1.0, 0, 1); r = r * r * (3 - 2 * r); z = .84 + pull * np.exp(-((s.u - cx) / .62) ** 4) * r * (1 + .02 * math.sin(t * 2)) + .2 * (np.exp(-((s.u - .2) / .17) ** 2 - ((y + 1.0) / .22) ** 2) + np.exp(-((s.u + .22) / .17) ** 2 - ((y + 1.05) / .22) ** 2)) + .06 * np.exp(-(s.u / .5) ** 2) * (y < .5)
         z = z + .022 * np.sin(s.u * 7 + 2.2 * np.sin(y * 3.1)) * np.sin(y * 5 + s.u * 2) + .012 * np.sin(s.u * 17 + y * 9)
         if lump: d = ((s.u - lump[0]) ** 2 + (y - lump[1]) ** 2); z = z + lump[2] * np.exp(-(d / .115) ** 2) + .05 * np.exp(-((s.u - lump[0]) / .16) ** 2) * (y < lump[1]) * np.exp(-(lump[1] - y) * 1.6) * (lump[2] > .02)
         if shake: z = z + shake * np.sin(t * 70 + s.u * 6) * r
@@ -91,38 +91,40 @@ def build(frames, a={}):
     big._all = [x for x in big.body.children_recursive if x.type != 'EMPTY']; halo, hto = halo_('#ffe2a0', .75); STREET = ST + big._all + [halo]
     def btn():
         c = M + V(-.05, -4.0, 0); box((1.5, .9, 1.2), c + V(0, 0, .55), mat('#16184d', .4), .12); w = words('BUY THE MUG', .2, c + V(0, -.462, .62), mat('#ffffff', .5, 0, .6)); f = empty('frame', None, c + V(0, -.05, 1.2)); f.rotation_euler = (.62, 0, 0); e = empty('btn', f); hang(tube(.62, .34, (0, 0, .1), own('#e01c10', .25), bevel=.1), e); w = words('BUY', .46, (0, .0, .275), mat('#ffffff', .5, 0, .8), rot=(0, 0, 0), parent=e); hang(tube(.74, .16, (0, 0, -.03), mat('#ffcf5a', .3, .4), bevel=.04), f); return e
-    be, BT = new(btn); bm = be.children[0].data.materials[0].node_tree.nodes['Principled BSDF'].inputs; conf = Rubble(26, tuple(M + V(0, -4, 1.5)), (.8, .1), ('#ffe23a', '#ffffff', '#57e389', '#ff7ab8', '#3aa8ff'), 11, 2.2, -.6, .3, 4.6)
+    be, BT = new(btn); bm = be.children[0].data.materials[0].node_tree.nodes['Principled BSDF'].inputs; conf = Rubble(12, tuple(M + V(0, -2.0, 1.6)), (3.6, .3), ('#ffe23a', '#ffffff', '#57e389', '#ff7ab8', '#3aa8ff'), 11, 2.2, -.6, .3, 4.6)
     # light. Every place has its own lamps, the others are off
     L = dict(bed=[light((-2.8, -3.4, 5.2), (0, 1.2, 1.4), 200, 2.6, '#8fa8ff'), light((2.1, 1.1, 1.7), (0, .9, 1.3), 34, .5, '#ffb45a')], win=[light((-.2, .1, 4.3), (0, 2.6, 2.7), 60, 1.2, '#ffd9b0'), light((1.6, 4.4, 4.6), (0, 2.6, 2.8), 260, 1.6, '#9fc0ff')], flash=[light((-1.5, 5.2, 5.2), (0, 0, 1.4), 1, 3, '#dfe8ff'), light((-.8, -1.6, 4.2), (0, 2.6, 2.8), 1, 2, '#dfe8ff')], sun=[light((-4.5, 7.5, 7.5), (.1, .5, 1.1), 2600, 1.2, '#fff0c8'), light((2.5, -5, 5), (0, 1, 1.3), 420, 4, '#ffe9cf')],
+             near=[light((.7, -1.6, 2.7), (.6, 1.1, 1.5), 95, 1.2, '#ffd2a0')],
              kit=[light(K + V(-3, -6, 5), K + V(0, 0, 2), 90, 3, '#5f7fd0')], cold=[light(K + V(0, .3, 4.0), K + V(-.2, -2.6, 1.4), 170, 1.5, '#eaf6ff'), light(K + V(.2, -1.2, 3.4), K + V(0, .6, 2.3), 60, 1.2, '#ffffff')],
              moon=[light(M + V(0, 20, 26), M + V(0, -2, 1), 9000, 14, '#ffe9b8'), light(M + V(-30, -10, 60), M + V(0, 60, 14), 210000, 26, '#fff2d0'), light(M + V(-3, -8, 5), M + V(0, -3, 1.6), 130, 3, '#8fa8ff')], face=[light(M + V(1.6, -8, 3.2), M + V(0, -3, 1.8), 330, 2, '#ffd9b0')])
     base = {id(l): l.data.energy for v in L.values() for l in v}
     def lamps(**k): [(setattr(l, 'hide_render', k.get(n, 0) <= 0), setattr(l.data, 'energy', base[id(l)] * k.get(n, 0))) for n, v in L.items() for l in v]
-    up, dn = track((P['up'], 0), (P['up'] + .2, 1, 'over')), None; flash = track((0, 1), (.08, 1), (.14, .15), (.2, .8), (.5, 0), (P['bed'] + .78, 0), (P['bed'] + .82, .8), (P['bed'] + 1.1, 0), (P['flash'] - .001, 0), (P['flash'], 1, 'cut'), (P['flash'] + .12, .25), (P['flash'] + .18, .8), (P['flash'] + .75, .16), (P['over'], .16))
+    up, dn = track((P['up'], 0), (P['up'] + .2, 1, 'over')), None; flash = track((0, 1), (.08, 1), (.14, .15), (.2, .8), (.5, 0), (P['bed'] + .78, 0), (P['bed'] + .82, .8), (P['bed'] + 1.1, 0), (P['flash'] - .001, 0), (P['flash'], 1, 'cut'), (P['flash'] + .12, .25), (P['flash'] + .18, .8), (P['flash'] + .75, .2), (P['end'] - .01, .2), (P['end'] + .02, .85), (P['end'] + .6, .2), (P['over'], .3))
     BIGC = M + V(0, 60, 15.5); BS = 40.
     def bigroot(t):
-        q = track((P['roll'], -math.pi / 2), (P['roll'] + .42, 0, 'over'))(t); z = track((P['moon'], 0), (P['roll'], 0), (P['roll'] + .42, 1))(t); fall = track((P['buy'], 0), (P['buy'] + 1.2, 1, 'lin'))(t); c = BIGC + V(0, -8 * fall, 2.2 * (1 - z)); k = BS * (.88 + .12 * z + .16 * fall); return Matrix.Translation(c) @ Matrix.Rotation(q + .1 * fall, 4, 'X') @ Matrix.Rotation(.035 * math.sin(t * 1.6), 4, 'Y'), k
+        q = track((P['roll'], -math.pi / 2), (P['roll'] + .42, 0, 'over'))(t); z = track((P['moon'], 0), (P['roll'], 0), (P['roll'] + .42, 1))(t); fall = track((P['eyes'] + .1, 0), (P['buy'], .55, 'lin'), (P['buy'] + 1.2, 1, 'lin'))(t); c = BIGC + V(3.5 * cl((P['buy'] - t) * 99), -8 * fall, 2.2 * (1 - z)); k = BS * (.86 + .1 * z + .22 * fall); return Matrix.Translation(c) @ Matrix.Rotation(q + .1 * fall, 4, 'X') @ Matrix.Rotation(.035 * math.sin(t * 1.6), 4, 'Y'), k
     scene = lambda t: 'kit' if P['dark'] <= t < P['lump'] else 'street' if P['moon'] <= t < P['day'] else 'bed'
     def glasscam(t): u = t / 1.2; return dict(at=V(.05, -1.35 + .22 * u, 2.62), look=V(.05, 2.3, 2.93), lens=43 + 2 * u, roll=-.05 + .05 * u)
     def bedcam(t): u = t - P['bed']; return dict(at=V(-.35, -6.6 + .3 * u, 2.1), look=V(-.02, 2, 2.55), lens=46, roll=.04)
     def frid(t): u = t - P['fridge']; return dict(at=K + V(.12, -7.3, 2.5), look=(K + V(0, 0, 2.35)).lerp(K + V(.02, .4, 2.5), cl((u - .2) / .1)), lens=crash(t, P['turn'] - .06, 47, 122, .12) + 6 * max(0, u - .4))
     def lumpc(t): u = t - P['lump']; return dict(at=V(1.5 - .2 * u, -4.4 + .5 * u, 2.3), look=V(-.02, .6, 1.12), lens=42, roll=-.07)
     def missc(t): u = t - P['miss']; return dict(at=V(.25, -2.6 + .1 * u, 1.75), look=V(.24, 1.3, 1.62), lens=38, roll=.03)
-    def moonc(t): u = t - P['moon']; return dict(at=M + V(.35, -7.6 - .25 * u, 1.35), look=M + V(-.05, 30, 9.0), lens=25)
+    def moonc(t): u = t - P['moon']; return dict(at=M + V(.1, -7.6 + .3 * u, 1.35), look=M + V(-.05, 30, 9.6), lens=25 + 1.6 * u, roll=.03 * u)
     def buyc(t): u = (t - P['buy']) / 1.25; return dict(at=M + V(.45 - .3 * u, -7.5 + .35 * u, 1.75), look=M + V(-.02, 0, 2.95), lens=33 + 2 * u, roll=.05 - .1 * u)
-    def dayc(t): u = t - P['day']; return dict(at=V(-.55, -3.5 + .22 * u, 1.95), look=V(.02, 1.3, 1.72), lens=36, roll=-.03)
-    def lastc(t): u = max(0, t - P['end']); w = cl((t - P['night']) / .95) if t < P['end'] else 1; return dict(at=V(.0, -8.3 + .1 * w + .22 * u, 1.75), look=V(0, 2, 3.12 + .07 * u), lens=56 + 6 * u)
-    cam = Cam([(0, glasscam), (P['bed'], bedcam), (P['dark'], lambda t: dict(at=K + V(.3, -8.0, 2.3), look=K + V(0, 0, 2.3), lens=47, roll=.03)), (P['fridge'], frid), (P['lump'], lumpc), (P['miss'], missc), (P['moon'], moonc), (P['buy'], buyc), (P['day'], dayc), (P['night'], lastc)], [(0, 1.0, .3), (P['bed'] + .8, .25, .2), (P['open'], .5, .25), (P['turn'] + .08, .5, .2), (P['up'], .35, .15), (P['eyes'], 2.2, .5)] + [(P['buy'] + .12 + .14 * i, .4, .12) for i in range(8)] + [(P['flash'], 1.1, .35)])
+    def dayc(t): u = t - P['day']; return dict(at=V(-.55, -3.5 + .22 * u, 1.95), look=V(.1, 1.3, 1.62), lens=43, roll=-.03)
+    def lastc(t): u = max(0, t - P['crowd']); w = cl((t - P['night']) / .95) if t < P['crowd'] else 1; return dict(at=V(.0, -8.3 + .1 * w + .22 * u, 1.75), look=V(0, 2, 2.95 + .05 * u), lens=59 + 4 * u)
+    def endc(t): u = t - P['end']; return dict(at=V(.0, -8.0 + .12 * u, 1.75), look=V(0, 2, 3.36 + .03 * u), lens=71 + 2.6 * u)
+    cam = Cam([(0, glasscam), (P['bed'], bedcam), (P['dark'], lambda t: dict(at=K + V(.3, -8.0 + .5 * (t - P['dark']), 2.3), look=K + V(0, 0, 2.25), lens=47 + 6 * (t - P['dark']), roll=.03)), (P['fridge'], frid), (P['lump'], lumpc), (P['miss'], missc), (P['moon'], moonc), (P['buy'], buyc), (P['day'], dayc), (P['night'], lastc), (P['end'], endc)], [(0, 1.0, .3), (P['bed'] + .8, .25, .2), (P['open'], .5, .25), (P['turn'] + .08, .5, .2), (P['up'], .35, .15), (P['eyes'], 2.2, .5)] + [(P['buy'] + .12 + .14 * i, .4, .12) for i in range(8)] + [(P['flash'], 1.1, .35)])
     bpy.context.view_layer.update()
     def pose(t):
-        w = scene(t); b = w == 'bed'; day = P['day'] <= t < P['night']; end = t >= P['end']; fl = flash(t); sharp = V(0, 0, 0)
+        w = scene(t); b = w == 'bed'; day = P['day'] <= t < P['night']; end = t >= P['crowd']; fl = flash(t); sharp = V(0, 0, 0)
         for q, on in ((BED, b), (DAY, b and P['day'] <= t < P['night']), (KIT, w == 'kit'), (STREET, w == 'street'), (BT, w == 'street' and t >= P['buy'])): [setattr(o, 'hide_render', not on) for o in q]
         rainy = b and (t < P['dark'] or t >= P['flash'] or P['lump'] <= t < P['moon']); [setattr(o, 'hide_render', not rainy) for o in RAIN]
         if rainy: rn.set(t); wet.set(t * .12)
         # light and sky
         if day: lamps(sun=1); sky(hexc('#7fcbff'), 1.5); bgw[0].default_value = (*hexc('#bfe0ff'), 1); bgw[1].default_value = .6
-        elif b: near = t < P['bed']; lamps(bed=.55 if near else 1, win=1.0 if t < P['dark'] else .8 if end else .12, flash=0 if fl < .02 else 0); L['flash'][0].hide_render = L['flash'][1].hide_render = fl < .02; L['flash'][0].data.energy = 1500 * fl; L['flash'][1].data.energy = 170 * fl; sky(mix(hexc('#141f55'), hexc('#b9c8ff'), fl * .8), 1); bgw[0].default_value = (*hexc('#2a3a80'), 1); bgw[1].default_value = .42
-        elif w == 'kit': op = cl((t - P['open']) / .1); lamps(kit=1.7, cold=op); bgw[0].default_value = (*hexc('#20306a'), 1); bgw[1].default_value = .3
+        elif b: near = t < P['bed']; lamps(bed=.55 if near else 1, near=1 if P['miss'] <= t < P['moon'] else .5 if end else .22 if t >= P['night'] else 0, win=1.0 if t < P['dark'] else .9 if end else .3 if t >= P['night'] else .12); L['flash'][0].hide_render = L['flash'][1].hide_render = fl < .02; L['flash'][0].data.energy = 1500 * fl; L['flash'][1].data.energy = 170 * fl; sky(mix(hexc('#141f55'), hexc('#b9c8ff'), fl * .8), 1); bgw[0].default_value = (*hexc('#2a3a80'), 1); bgw[1].default_value = .42
+        elif w == 'kit': op = cl((t - P['open']) / .1); lamps(kit=3.2, cold=op); bgw[0].default_value = (*hexc('#20306a'), 1); bgw[1].default_value = .3
         else: g = track((P['eyes'] - .1, .3), (P['eyes'] + .06, 1, 'out'))(t); lamps(moon=g, face=1 if t >= P['buy'] else 0); bgw[0].default_value = (*hexc('#101a4a'), 1); bgw[1].default_value = .55
         hm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*(hexc('#69b84a') if day else hexc('#0c1330')), 1)
         # the rabbit
@@ -138,22 +140,22 @@ def build(frames, a={}):
             elif day:
                 u = t - P['day']; at_ = V(-.2, 1.38, -.26); pull = .24; edge = .78; rk.update(lids=.0, low=.6, smile=1, brow=.5, ear=((.75 + .1 * math.sin(t * 3), .25), (.95 + .1 * math.sin(t * 3 + 1), .3)), head=(-.12, 0, .16 + .05 * math.sin(t * 2.6)), awake=True)
             else:
-                u = t - P['flash']; wk = cl((u - .25) / .07) if end else 0; at_ = V(-.38, 1.42, -.44); pull = .36 + .2 * track((.5, 0), (.8, 1, 'over'))(u if end else 0); tr = wk; rk.update(lids=1.15 * wk, low=.5 * (1 - wk), smile=.9 - 1.6 * wk, brow=.2 + 1.1 * wk, pupil=1 - .55 * wk, look=(.05, .02), ear=((.95 - .8 * wk, .3 * (1 - wk)), (.75 - .6 * wk, .3 * (1 - wk))), tremble=wk, head=(0, -.04, -.1 * (1 - wk)), awake=True, mouth=0)
-            D.set(t, pull, edge, lump, .008 * tr); ez = .84 + pull; cx = at_.x
+                u = t - P['flash']; wk = cl((u - .16) / .07) if end else 0; at_ = V(-.42, 1.42, -.5); pull = .36 + .06 * track((.35, 0), (.6, 1, 'over'))(u if end else 0); tr = wk; rk.update(lids=1.15 * wk, low=.5 * (1 - wk), smile=.9 - 1.6 * wk, brow=.2 + 1.1 * wk, pupil=1 - .55 * wk, look=(.05, .02), ear=((.95 - .45 * wk, .3 * (1 - wk)), (.75 - .55 * wk, .3 * (1 - wk))), tremble=wk, head=(0, -.04, -.1 * (1 - wk)), awake=True, mouth=0)
+            D.set(t, pull, edge, lump, .008 * tr, at_.x if t >= P['night'] else 0); ez = .84 + pull; cx = at_.x
             hs = (dict(at=(cx - .4, edge - .12, ez - .05), way=(.1, -.5, -.55), up=(0, -.6, .8), bend=(-1, .2, -.3), long=1.1), dict(at=(cx + .4, edge - .12, ez - .05), way=(-.1, -.5, -.55), up=(0, -.6, .8), bend=(1, .2, -.3), long=1.1))
             if day: hs = (dict(at=(.06, .5, 1.2 + .02 * math.sin(t * 3)), way=(.75, -.35, .25), up=(0, -1, .2), bend=(-1, -.2, -.6), long=1.15), dict(at=(1.0, .7, 1.24 + .02 * math.sin(t * 3)), way=(-.85, -.3, .2), up=(0, -1, .2), bend=(1, -.2, -.6), long=1.15))
             R.show(t >= P['bed']); R.pose(t, at=at_, lean=-.16, hands=hs, **rk)
         elif w == 'kit':
             u = t - P['dark']; v = t - P['fridge']; pr = track((.2, 0), (.42, 1), (.68, 1.0))(u); hx = K + V(1.0, -.42, 2.0); st = track((P['turn'], 0), (P['turn'] + .1, 1, 'over'))(t); at_ = K + V(-.95 if v > 0 else -.35, -2.35 + .5 * cl(u * 2) if v < 0 else -2.6, 0)
-            R.pose(t, at=at_, turn=math.pi - .15, lean=.06 - .16 * st, head=(0, .1 * st, 0), look=(0, 0), lids=.5, ear=((.7 - .6 * st, .2), (.9 - .8 * st, .3)), tremble=st, hands=(dict(at=hx, way=(.3, 1, .1), bend=(1, 0, -.6), long=2.5) if v < 0 else None, None), legs=True)
+            R.pose(t, at=at_, turn=math.pi - .15, lean=.06 - .16 * st, head=(0, .1 * st, 0), look=(0, 0), lids=.5, roll=.07 * math.sin(u * 11) * (u < .55), ear=((.7 - .6 * st + .15 * math.sin(u * 11), .2), (.9 - .8 * st + .15 * math.sin(u * 11), .3)), tremble=st, hands=(dict(at=hx, way=(.3, 1, .1), bend=(1, 0, -.6), long=2.5) if v < 0 else None, None), legs=True)
             if v < 0: h = R.B @ V(-.29, -.02, .8); p = V(-.35 + K.x + .5, -1.9, 1.5).lerp(hx, pr); place(R.paws[0], aim(p, V(.25, 1, .3))); lay(R.arms[0], limb(h, p, 2.1, (1, .2, -.6)), R.ARMR)
             R.show(not v > .22); door.rotation_euler = (0, 0, -track((P['dark'] + .5, 0), (P['dark'] + .72, .07), (P['open'] + .16, 1.95, 'out'))(t))
         else:
             v = t - P['buy']
-            if v < 0: see = cl((t - P['eyes']) / .1); R.pose(t, at=M + V(-.35 + shiver(t, .012 * see, 12), -2.6 - .3 * see, 0), turn=math.pi, lean=-.12 * see, head=(0, .3, 0), look=(0, 0), ear=((.15 + .3 * (1 - see), .1), (.15 + .3 * (1 - see), .1)), tremble=see, hands=(dict(at=M + V(-.05, -2.9, 1.5 + .2 * see), way=(0, .5, 1)), dict(at=M + V(-.9, -2.9, 1.5 + .2 * see), way=(0, .5, 1))) if see > 0 else (None, None))
+            if v < 0: see = cl((t - P['eyes']) / .1); R.pose(t, at=M + V(-1.0 + shiver(t, .02 * see, 12), -2.3 - .35 * see, -.25 * see), turn=math.pi, lean=-.12 * see, head=(0, .3, 0), look=(0, 0), ear=((.15 + .3 * (1 - see), .1), (.15 + .3 * (1 - see), .1)), tremble=see, hands=(dict(at=M + V(-.7, -2.6, 1.3 + .2 * see), way=(0, .5, 1)), dict(at=M + V(-1.55, -2.6, 1.3 + .2 * see), way=(0, .5, 1))) if see > 0 else (None, None))
             else:
                 hit = lambda i: abs(math.sin(math.pi * (v - .12 + .14 * i) / .28)); h0, h1 = hit(0), hit(1); bz = 1.62
-                R.pose(t, at=M + V(-.05, -3.05, .62 + .06 * h0), lean=.2 + .05 * h1, roll=.08 * math.sin(v * 22), head=(.06 * math.sin(v * 22), -.05, .1 * math.sin(v * 11)), look=(0, -.12), lids=1.15, mouth=max(.55, F.loud(t)), wide=.95, smile=.1, brow=1.2, pupil=.45, frown=-.3, ear=((.5 + .3 * math.sin(v * 25), .1), (.5 + .3 * math.sin(v * 25 + 1), .1)), tremble=.6, awake=True, hands=tuple(dict(at=M + V((-.05 + d * .3), -3.78, bz + .75 * h), way=(-.1 * d, -.5, -.9), up=(0, -1, .5), bend=(d, .2, .3), long=1.25) for d, h in ((-1, h0), (1, h1))))
+                R.pose(t, at=M + V(-.05, -3.05, .62 + .06 * h0), lean=.2 + .05 * h1, roll=.08 * math.sin(v * 22), head=(.06 * math.sin(v * 22), -.05, .1 * math.sin(v * 11)), look=(0, -.12), lids=1.15, mouth=max(.55, F.loud(t)), wide=.95, smile=.1, brow=1.2, pupil=.45, frown=-.3, ear=((.5 + .3 * math.sin(v * 25), .1), (.5 + .3 * math.sin(v * 25 + 1), .1)), tremble=.6, awake=True, hands=tuple(dict(at=M + V(-.05 + d * .42, -4.05, 1.66).lerp(V(-.05 + d * 1.05, -3.75, 2.75), h), way=V(-.15 * d, -.8, -.6).lerp(V(.2 * d, -.1, 1), h), up=V(0, -.6, .8).lerp(V(0, -1, .1), h), bend=(d, .3, -.5), long=1.3) for d, h in ((-1, h0), (1, h1))))
         pr = cl((t - P['buy'] - .1) * 20); hz = 1 - min(abs(math.sin(math.pi * (t - P['buy'] - .12 + .14 * i) / .28)) for i in (0, 1)) if t >= P['buy'] else 0; be.location = V(0, 0, -.12 * hz * pr); gr = pr; bm['Base Color'].default_value = (*mix(hexc('#e01c10'), hexc('#0fae44'), gr), 1); bm['Emission Color'].default_value = (*mix(hexc('#ff2a10'), hexc('#35e070'), gr), 1); bm['Emission Strength'].default_value = .35 + .4 * hz * pr
         # the mug
         gk = dict(); hat = False; vis = True; ps = V(0, 0, 0)
@@ -165,7 +167,7 @@ def build(frames, a={}):
         elif t < P['moon']: v = t - P['miss']; u = up(t); vis = v > .24; gk = dict(at=(.72, .98, .1 + 1.0 * u), size=.84, squash=1 + .12 * math.sin(cl((v - .3) / .4) * 9) * math.exp(-max(0, v - .3) * 6), turn=-.35, roll=-.1 + .06 * math.sin(v * 6), look=(-.45, .08), lids=.75, low=.4, tilt=.25, brow=.7, smile=.9, mouth=.8 * F.loud(t), pupil=1.6, awake=True)
         elif w == 'street': vis = False; gk = dict()
         elif day: gk = dict(at=(.5, .62, .93 + .02 * math.sin(t * 3)), size=.8, turn=-.1, roll=-.16 + .05 * math.sin(t * 2.6), look=(-.2, .3), lids=.02, low=.7, smile=1., brow=.6, mouth=.75 * F.loud(t), hands=(dict(at=(-.5, -.35, .5), way=(-.6, -.4, .4)), dict(at=(.45, -.4, .3), way=(.2, -.6, .4))), awake=True)
-        else: hat = True; u = t - P['flash']; o = track((.62, 0), (.72, .8, 'over'), (1.7, .8), (1.8, .35))(u) if end else 0; gk = dict(at=(.55, 1.02, .98), size=.84, turn=-.08, roll=.06 + .02 * math.sin(t * 2), nod=0, look=track((0, (0, .3)), (.9, (0, .3)), (1.05, (0, -.12)))(max(0, u)), lids=o, low=.3, smile=.9, brow=.3 + .5 * o, mouth=0, pupil=1.1, awake=True)
+        else: hat = True; u = t - P['flash']; o = track((.45, 0), (.55, .85, 'over'), (2.2, .85), (2.32, .4))(u) if end else 0; gk = dict(at=(.55, 1.02, .98), size=.84, turn=-.08, roll=.06 + .02 * math.sin(t * 2), nod=0, look=track((0, (0, .3)), (1.3, (0, .3)), (1.45, (0, -.1)))(max(0, u)), lids=o, low=.3, smile=.9, brow=.3 + .5 * o, mouth=0, pupil=1.1, awake=True)
         G.show(vis); [setattr(o, 'hide_render', not hat) for o in capparts]
         if vis: G.pose(t, **gk)
         else: G.pose(t)
@@ -174,11 +176,12 @@ def build(frames, a={}):
             on = P['fridge'] <= t < P['lump'] and t > P['turn'] + .1; o.hide_render = not on
             if on: lay(o, [K + V(-.12 + .14 * i + .05 * math.sin(j * .8 - t * 5 + i * 2) * j / 6, .5, 3.02 + .07 * j) for j in range(12)], (.012, .03, .035, .02, .004))
         # all the others
-        on = t >= P['flash'] - .001 and end; [setattr(o, 'hide_render', not on) for o in CR]; [setattr(q, 'hide_render', not on) for q, _ in fogs]; f1.hide_render = not t < P['dark']
+        on = t >= P['flash'] - .001 and end; one_ = track((P['night'] + .32, 0), (P['night'] + .62, 1, 'over'))(t) if P['night'] <= t and not on else 0; [setattr(o, 'hide_render', not on) for o in CR]; [setattr(q, 'hide_render', not on) for q, _ in fogs]; f1.hide_render = not t < P['dark']
         if on:
             for i, (c, (x, z, k, r)) in enumerate(zip(crowd, at)):
-                u = t - P['flash']; d = i > 4; say = F.loud(t) * (.6 + .3 * math.sin(i * 3)); c.pose(t + i, at=(x + .015 * math.sin(t * 2 + i), GL + .05 + .43 * k * mug.SHAPES[col[i][2]][0] * .9 + (.4 if i > 7 else 0), z + .02 * math.sin(t * 2.6 + i * 1.7)), size=k, flat=.9, roll=r + .04 * math.sin(t * 1.7 + i), look=(.0 - x * .12, -.3), lids=1.05 - .12 * (i % 3), tilt=.28, brow=.6, frown=-.4, smile=-.3 if i % 2 else .7, mouth=say, pupil=1.35)
+                u = t - P['flash']; d = i > 4; say = F.loud(t) * (.6 + .3 * math.sin(i * 3)); c.pose(t + i, at=(x + .015 * math.sin(t * 2 + i), GL + .05 - .05 * cl(u - 1.5) + .43 * k * mug.SHAPES[col[i][2]][0] * .9 + (.4 if i > 7 else 0), z + .02 * math.sin(t * 2.6 + i * 1.7)), size=k, flat=.9, roll=r + .04 * math.sin(t * 1.7 + i), look=(.0 - x * .12, -.3), lids=1.05 - .12 * (i % 3), tilt=.28, brow=.6, frown=-.4, smile=-.3 if i % 2 else .7, mouth=say, pupil=1.35)
             [q(.25 + .25 * F.loud(t) + .12 * math.sin(t * 3 + i * 2)) for i, (_, q) in enumerate(fogs)]
+        if one_: x, z, k, _ = at[5]; crowd[5].show(True); crowd[5].pose(t, at=(x, GL + .4, z - .5 - 1.0 * (1 - one_)), size=k, look=(0, -.3), lids=1.1, pupil=.8, smile=.7, tilt=.2, brow=.6)
         # the moon that is not the moon
         if w == 'street':
             m, k = bigroot(t); u = t - P['eyes']; big.pose(t, root=m @ Matrix.Translation((0, 0, -.48 * k)), size=k, look=(0, -.28 - .12 * cl((t - P['buy']) * 4)), lids=0 if u < 0 else min(1.1, u * 14), pupil=.62 + .3 * cl(u - .4), smile=.8, brow=.7, tilt=.1, mouth=.9 * F.loud(t) if t < P['buy'] else .0, wide=1.15, awake=True); z = 46 * (1 + .03 * math.sin(t * 9)); halo.location = m.translation + V(0, 22, 0); halo.scale = (z, 1, z); hto(.35 + .5 * cl(u * 8))

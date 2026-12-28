@@ -1,0 +1,22 @@
+{
+ "business": "secondorder", "format": "beats", "film": true, "blend": "moonmail", "loop": true, "endSeconds": 0,
+ "hook": "My shop only sends|a few reminders",
+ "problem": "My shop sends so many reminders that people run away.",
+ "seen": "A rabbit forgot one mug in a basket and gets one paper plane, then ten, then an air fleet that buries her house in mail; she flies to the Moon with her whole house, finally has peace, and the mug knocks on her helmet.",
+ "marks": {"hook": 9, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "hush": [["face", 0.2, 0.5], ["space", 0.0, 0.38], ["knock", 0.0, 0.3]],
+ "hookFrom": "shade", "hookTo": "fleet",
+ "end": "Two kind reminders, then we stop.|Write yours, free.",
+ "beats": [
+  {"id": "one", "cut": true, "voice": "v_mug2", "gain": 2.8, "from": 0.14, "to": 1.28, "before": 0.1, "after": 0.02, "big": "EMAIL 1", "bigSub": "I left one mug|in a basket", "say": "You forgot something.", "sayAt": 1160},
+  {"id": "ten", "cut": true, "sec": 1.3, "big": "EMAIL 10"},
+  {"id": "shade", "cut": true, "sec": 1.05},
+  {"id": "fleet", "cut": true, "voice": "v_mugfleet", "gain": 3.2, "from": 0.03, "to": 2.1, "before": 0.12, "after": 0.0, "big": "EMAIL 47", "say": "YOU FORGOT SOMETHING!", "sayAt": 1190},
+  {"id": "face", "cut": true, "sec": 0.6, "lines": true, "linesTo": 0.13},
+  {"id": "rain", "cut": true, "sec": 1.35},
+  {"id": "launch", "cut": true, "sec": 1.7, "impact": 3},
+  {"id": "space", "cut": true, "voice": "v_rabbit1", "gain": 1.6, "from": 4.12, "to": 4.95, "before": 0.62, "after": 0.3, "say": "Finally.", "sayAt": 480},
+  {"id": "knock", "cut": true, "sec": 1.25},
+  {"id": "end", "cut": true, "voice": "v_mug2", "gain": 3.2, "from": 7.46, "to": 8.66, "before": 0.3, "after": 1.45, "say": "You forgot something.", "sayAt": 1246, "card": true}
+ ]
+}

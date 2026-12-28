@@ -1,24 +1,178 @@
 {
- "business": "secondorder", "format": "beats", "film": true, "blend": "window", "loop": true, "endSeconds": 0,
- "hook": "How my shop reminds people|who leave their basket",
+ "business": "secondorder",
+ "format": "beats",
+ "film": true,
+ "blend": "window",
+ "loop": true,
+ "endSeconds": 0,
+ "hook": "How this shop reminds me|about one mug",
  "problem": "People leave their basket and I don't know how to write to them without being creepy.",
  "seen": "A lovesick mug that a rabbit left in her basket presses its face on her window, waits in her fridge at 3 a.m., swims under her duvet and finally replaces the moon until she buys it; the next night the whole shelf is at the window.",
- "marks": {"hook": 9, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
- "music": "m_love", "musicAt": 1.2, "musicGain": 0.3, "musicTo": 5.4,
- "hush": [["miss", 0.0, 0.3], ["day", 0.0, 0.3], ["end", 0.0, 0.2]],
- "hookFrom": "bed", "hookTo": "fridge",
+ "marks": {
+  "hook": 9,
+  "clear": 9,
+  "funny": 9,
+  "wow": 9,
+  "sound": 8,
+  "moves": 8
+ },
+ "music": "m_love",
+ "musicAt": 1.2,
+ "musicGain": 0.3,
+ "musicTo": 5.4,
+ "hush": [
+  [
+   "miss",
+   0.0,
+   0.3
+  ],
+  [
+   "day",
+   0.0,
+   0.3
+  ],
+  [
+   "crowd",
+   0.0,
+   0.2
+  ]
+ ],
+ "hookFrom": "bed",
+ "hookTo": "fridge",
  "end": "Emails that sound like a person.|Write yours, free.",
  "beats": [
-  {"id": "glass", "cut": true, "voice": "v_mug1", "gain": 3.6, "from": 0.68, "to": 1.66, "before": 0.16, "after": 0.06, "big": "NIGHT 1", "bigSub": "I left a mug|in my basket", "say": "You forgot me.", "sayAt": 1246},
-  {"id": "bed", "cut": true, "sec": 1.15},
-  {"id": "dark", "cut": true, "sec": 0.75},
-  {"id": "fridge", "cut": true, "voice": "v_mug1", "gain": 2.4, "from": 2.94, "to": 4.22, "before": 0.42, "after": 0.1, "say": "I warmed your milk.", "sayAt": 1200, "notes": [{"text": "3:07 AM", "at": 0.05, "y": 330, "size": 104, "tilt": -3}]},
-  {"id": "lump", "cut": true, "sec": 1.2},
-  {"id": "miss", "cut": true, "voice": "v_mug1", "gain": 2.6, "from": 5.2, "to": 5.78, "before": 0.42, "after": 0.3, "say": "Miss me?", "sayAt": 480},
-  {"id": "moon", "cut": true, "voice": "v_mugmoon", "gain": 3.6, "from": 0.04, "to": 1.9, "before": 0.5, "after": 0.0, "say": "Good evening.", "sayAt": 1230},
-  {"id": "buy", "cut": true, "voice": "v_rabbit1", "gain": 2.6, "from": 0.0, "to": 1.25, "before": 0.0, "after": 0.0, "yell": "OKAAAAY!", "yellAt": 330, "lines": true},
-  {"id": "day", "cut": true, "voice": "v_mug1", "gain": 2.2, "from": 10.36, "to": 11.16, "before": 0.45, "after": 0.12, "say": "Finally.", "sayAt": 480},
-  {"id": "night", "cut": true, "sec": 0.95, "big": "NIGHT 2"},
-  {"id": "end", "cut": true, "voice": "v_mug1", "gain": 4.6, "from": 12.2, "to": 13.82, "before": 0.42, "after": 0.96, "say": "You forgot... us.", "sayAt": 1246, "card": true}
+  {
+   "id": "glass",
+   "cut": true,
+   "voice": "v_mug1",
+   "gain": 3.6,
+   "from": 0.68,
+   "to": 1.66,
+   "before": 0.16,
+   "after": 0.06,
+   "big": "NIGHT 1",
+   "bigSub": "I left a mug|in my basket",
+   "say": "You forgot me.",
+   "sayAt": 1246
+  },
+  {
+   "id": "bed",
+   "cut": true,
+   "sec": 1.15
+  },
+  {
+   "id": "dark",
+   "cut": true,
+   "sec": 0.75
+  },
+  {
+   "id": "fridge",
+   "cut": true,
+   "voice": "v_mug1",
+   "gain": 2.4,
+   "from": 2.94,
+   "to": 4.22,
+   "before": 0.42,
+   "after": 0.1,
+   "say": "I warmed your milk.",
+   "sayAt": 1200,
+   "notes": [
+    {
+     "text": "3:07 AM",
+     "at": 0.05,
+     "y": 330,
+     "size": 104,
+     "tilt": -3
+    }
+   ]
+  },
+  {
+   "id": "lump",
+   "cut": true,
+   "sec": 1.2
+  },
+  {
+   "id": "miss",
+   "cut": true,
+   "voice": "v_mug1",
+   "gain": 2.6,
+   "from": 5.2,
+   "to": 5.78,
+   "before": 0.42,
+   "after": 0.3,
+   "say": "Miss me?",
+   "sayAt": 480
+  },
+  {
+   "id": "moon",
+   "cut": true,
+   "voice": "v_mugmoon",
+   "gain": 3.6,
+   "from": 0.04,
+   "to": 1.9,
+   "before": 0.5,
+   "after": 0.0,
+   "say": "Good evening.",
+   "sayAt": 1230
+  },
+  {
+   "id": "buy",
+   "cut": true,
+   "voice": "v_rabbit1",
+   "gain": 2.6,
+   "from": 0.0,
+   "to": 1.25,
+   "before": 0.0,
+   "after": 0.0,
+   "yell": "OKAAAAY!",
+   "yellAt": 330,
+   "lines": true
+  },
+  {
+   "id": "day",
+   "cut": true,
+   "voice": "v_mug1",
+   "gain": 2.2,
+   "from": 10.36,
+   "to": 11.16,
+   "before": 0.45,
+   "after": 0.12,
+   "say": "Finally.",
+   "sayAt": 480
+  },
+  {
+   "id": "night",
+   "cut": true,
+   "sec": 0.95,
+   "big": "NIGHT 2"
+  },
+  {
+   "id": "crowd",
+   "cut": true,
+   "voice": "v_mug1",
+   "gain": 4.6,
+   "from": 12.2,
+   "to": 12.9,
+   "before": 0.36,
+   "after": 0.04,
+   "say": "You forgot...",
+   "sayAt": 480
+  },
+  {
+   "id": "end",
+   "cut": true,
+   "voice": "v_mug1",
+   "gain": 4.6,
+   "from": 13.24,
+   "to": 13.84,
+   "before": 0.06,
+   "after": 1.68,
+   "say": "us.",
+   "sayAt": 1246,
+   "card": true
+  }
+ ],
+ "cuts": [
+  3.33
  ]
 }
