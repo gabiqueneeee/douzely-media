@@ -1,0 +1,24 @@
+{
+ "business": "mendmyapp", "format": "beats", "film": true, "blend": "ask", "loop": true, "endSeconds": 0,
+ "hook": "A stranger can ask my|database for everything",
+ "problem": "Any stranger can simply ask my app's database for everything, and it says yes.",
+ "seen": "A tiny polite raccoon surrounded by cannons rings the bell of a fortress and asks for everything; the database, a gigantic kind granny of a cupboard, says of course, and her papers bury him and the whole Earth, though he only wanted a yoghurt.",
+ "marks": {"hook": 0, "clear": 0, "funny": 0, "wow": 0, "sound": 0, "moves": 0},
+ "shoutPlanned": true,
+ "sfx": [["wave", 0.3, "bomba", {"to": 0.98, "gain": 2.1, "out": 0.01}]],
+ "hush": [["gate", 0.0, 0.2], ["earth", 0.0, 0.42], ["hand", 0.0, 0.3]],
+ "hookFrom": "bell", "hookTo": "gate",
+ "end": "See what a stranger can read|in your app. The check is free.",
+ "beats": [
+  {"id": "hello", "cut": true, "voice": "v_raccoon3", "gain": 3.0, "from": 0.16, "to": 0.86, "before": 0.34, "after": 0.12, "big": "1 STRANGER", "bigSub": "at my app’s database", "say": "Hello.", "sayAt": 1290},
+  {"id": "bell", "cut": true, "sec": 0.75},
+  {"id": "please", "cut": true, "voice": "v_raccoon3", "gain": 2.4, "from": 1.16, "to": 2.8, "before": 0.0, "after": 0.03, "say": "May I have everything, please?", "sayAt": 1246},
+  {"id": "gate", "cut": true, "sec": 1.1},
+  {"id": "course", "cut": true, "voice": "v_database1", "gain": 2.6, "from": 0.05, "to": 1.36, "before": 0.0, "after": 0.0, "say": "Of course!", "sayAt": 1290},
+  {"id": "burst", "cut": true, "sec": 1.35, "impact": 3},
+  {"id": "wave", "cut": true, "sec": 1.28, "lines": true, "linesTo": 0.13},
+  {"id": "earth", "cut": true, "sec": 2.15},
+  {"id": "hand", "cut": true, "voice": "v_raccoon3", "gain": 2.6, "from": 5.34, "to": 7.12, "before": 0.42, "after": 0.12, "say": "I only wanted the yoghurt.", "sayAt": 1246},
+  {"id": "end", "cut": true, "voice": "v_database1", "gain": 2.4, "from": 2.24, "to": 3.2, "before": 0.55, "after": 1.35, "say": "Anything else?", "sayAt": 1120, "card": true}
+ ]
+}

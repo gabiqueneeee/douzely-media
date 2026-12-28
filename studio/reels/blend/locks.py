@@ -27,8 +27,8 @@ class Door:
             H(box((2.0, 2.0, .7), (5.25 * d, 0, 16.4), ST, .14)); H(ball(.75, (5.25 * d, 0, 17.4), G))
         H(box((12.6, 1.9, 1.3), (0, 0, 17.0), ST2, .16)); H(box((11.0, 1.5, .8), (0, 0, 17.95), ST, .16)); H(box((13.4, 3.4, .5), (0, -.2, .1), ST2, .14))
         H(box((4.3, .24, 1.35), (0, -.55, 13.55), G, .1)); H(box((4.0, .1, 1.05), (0, -.66, 13.55), mat('#1b1c3f', .4), .05)); H(words('LOGIN', 1.0, (0, -.73, 13.53), mat('#ffe9a8', .4, 0, 1.2), depth=.03))
-        s.eyes = [Eye(empty('sock', s.e, (1.95 * d, -.2, EZ)), (0, 0, 0), ER, '#23234f', iris='#ff6a13', size=.5) for d in (-1, 1)]
-        for d in (-1, 1): bpy.ops.mesh.primitive_torus_add(major_radius=ER * 1.13, minor_radius=.17, major_segments=64, minor_segments=14, location=(1.95 * d, -.42, EZ), rotation=(math.pi / 2, 0, 0)); o = bpy.context.object; o.data.materials.append(G); [setattr(p, 'use_smooth', True) for p in o.data.polygons]; H(o)
+        s.eyes = [Eye(empty('sock', s.e, (1.95 * d, -.95, EZ)), (0, 0, 0), ER, '#23234f', iris='#ff6a13', size=.5) for d in (-1, 1)]
+        for d in (-1, 1): bpy.ops.mesh.primitive_torus_add(major_radius=ER * 1.13, minor_radius=.17, major_segments=64, minor_segments=14, location=(1.95 * d, -.5, EZ), rotation=(math.pi / 2, 0, 0)); o = bpy.context.object; o.data.materials.append(G); [setattr(p, 'use_smooth', True) for p in o.data.polygons]; H(o)
         s.brow = [H(box((2.7, .55, .5), (0, 0, 0), IR, .2)) for _ in 'lr']
         # the letter box is its mouth
         H(box((4.4, .3, 1.75), (0, -.4, 8.0), G, .16)); H(box((3.7, .1, 1.15), (0, -.53, 8.0), mat('#1a0b12', .8), .03)); s.tongue = H(ball(1, (0, -.52, 7.55), mat('#d8484a', .5))); s.teeth = [H(box((.4, .1, .24), (-1.4 + .47 * i, -.6, 8.47), mat('#fff6e0', .35), .05)) for i in range(7)]; s.flap = empty('flap', s.e, (0, -.62, 8.62)); hang(box((3.76, .12, 1.2), (0, 0, -.6), G, .05), s.flap); hang(box((1.5, .1, .16), (0, -.08, -.95), IR, .05), s.flap)
@@ -45,7 +45,7 @@ class Door:
         hang(box((2.0, .24, .95), (0, -.1, 0), mat('#4b4f60', .4, .5), .1), e); [hang(box((.26, .44, .62), (x, -.3, 0), G, .08), e) for x in (-.62, .62)]; p = empty('p', e, (0, -.32, 0)); hang(tube(.17, 1.7, (0, 0, 0), S_, (0, math.pi / 2, 0), .05), p); hang(tube(.09, .5, (-.1, -.22, 0), S_, (math.pi / 2, 0, 0), .03), p); return e, p, 2
     def set(s, t, k=1., open_=.8, look=(0, 0), tilt=0, mouth=0, frown=0, up=0, low=0, pupil=1., locks=(), ten=None, shake=0., red=0.):
         s.e.scale = (k, k, k); s.e.location = (shiver(t, shake, 13), 0, shiver(t, shake * .6, 17)); [e.set(*look, open_ * (1 - blink(t, 3.3, 5)), tilt, low, pupil) for e in s.eyes]
-        for b, d in zip(s.brow, (-1, 1)): b.location = (1.95 * d - .1 * d * frown, -.95, EZ + 1.62 - .32 * frown + .4 * up); b.rotation_euler = (0, d * (.12 - .42 * frown + .3 * tilt), 0)
+        for b, d in zip(s.brow, (-1, 1)): b.location = (1.95 * d - .1 * d * frown, -1.6, EZ + 1.62 - .32 * frown + .4 * up); b.rotation_euler = (0, d * (.12 - .42 * frown + .3 * tilt), 0)
         s.flap.rotation_euler = (-2.1 * mouth, 0, 0); s.tongue.scale = (1.15, .1, .28 + .2 * mouth)
         for i, (e, p, kind) in enumerate(s.lock + [s.ten]):
             if i == 9:
@@ -63,7 +63,7 @@ def build(frames, a={}):
     day = []
     for i, (x, y) in enumerate(sp[620:760]): f = ball(.13, (x, y, .34), mat(('#ffffff', '#ffd23a', '#ff7ab8')[i % 3], .6)); day.append(f)
     for x, y, r, h in ((-38, 60, 26, 8), (10, 74, 34, 11), (48, 50, 24, 7), (70, 0, 30, 9), (64, -40, 26, 8), (-60, 10, 26, 8), (-55, -35, 24, 7), (0, -86, 36, 9)): b = ball(1, (x, y, -1), g); b.scale = (r, r * .8, h); day.append(b)
-    for i, (x, y, k) in enumerate(((-13, 15, 1.6), (17, 20, 1.9), (-19, -3, 1.5), (24, -8, 1.7), (13, 32, 2.0), (-7, 30, 1.7), (30, 10, 2.1), (-24, 24, 2.2))): day += tree((x, y, 0), k, ('#3f9a3a', '#57ad3f', '#2f8a4a')[i % 3], i + 1).children[:]
+    for i, (x, y, k) in enumerate(((-13, 15, 1.6), (16, 24, 1.9), (-19, -3, 1.5), (44, -20, 1.9), (13, 32, 2.0), (-7, 30, 1.7), (46, 14, 2.4), (-24, 24, 2.2))): day += tree((x, y, 0), k, ('#3f9a3a', '#57ad3f', '#2f8a4a')[i % 3], i + 1).children[:]
     cl_ = [blob('cloud', [('b', (0, 0, 0), (2.2, 1.2, 1.1)), ('b', (1.7, 0, -.2), (1.5, 1, .8)), ('b', (-1.8, 0, -.25), (1.5, 1, .8)), ('b', (.5, 0, .7), (1.3, 1, .9))], mat('#ffffff', .9), .16, 5)]; cl_ += [twin(cl_[0]) for _ in range(9)]; CP = [(-22, 60, 24, 2.2), (18, 66, 30, 2.6), (44, 40, 22, 2.0), (50, 4, 25, 2.4), (52, -30, 19, 2.1), (2, 70, 17, 1.7), (-46, 30, 26, 2.4), (30, 58, 14, 1.5), (60, 20, 34, 2.6), (-8, 64, 38, 2.0)]
     dm = mat('#4a2a4e', .9); dark = [twin(cl_[0]) for _ in range(20)]; dark[0].data = cl_[0].data.copy(); dark[0].data.materials.clear(); dark[0].data.materials.append(dm)
     for o in dark: o.data = dark[0].data
@@ -97,7 +97,7 @@ def build(frames, a={}):
         # --- him
         W0 = track((P['walk'] - .5, .5), (P['walk'], .56, 'lin'), (P['take'], .86, 'lin'))(t); hands = [None, None]; kw = dict(lids=.8, smile=.5, brow=.3); at, tr, ft, lean, stretch, hd, curl = V(0, RY, 0), math.pi, None, 0, 1, (0, 0, 0), .2; show = sc not in ('door', 'locks'); carry = None
         def step(rate): f, up_, _ = C.step((t * rate) % 1, .24, .15); return f, up_
-        if sc == 'small': u = t - P['small']; at = V(.1, -16.8 + 3.0 * u, 0); ft, b = step(3.0); at.z += b + .02; lean = .06; kw.update(roll=.09 * math.sin(t * 3 * math.pi * 2)); curl = .5; hands = [None, dict(at=at + V(-.62, .05, .62), way=(0, .1, -1), long=1.1)]; carry = 'hang'
+        if sc == 'small': u = t - P['small']; at = V(.1, -18.9 + 3.0 * u, 0); ft, b = step(3.0); at.z += b + .02; lean = .06; kw.update(roll=.09 * math.sin(t * 3 * math.pi * 2)); curl = .5; hands = [None, dict(at=at + V(-.62, .05, .62), way=(0, .1, -1), long=1.1)]; carry = 'hang'
         elif sc == 'case':
             u = t - P['up']; tr = math.pi; v = _e(cl(u / .16)); w = lambda x, y, z: at + V(-x, -y, z)
             kw.update(lids=track((P['case'], .6), (P['up'] + .1, .7), (P['up'] + .3, .95), (P['grow'], .8))(t), frown=.75, smile=-.15, brow=.1, look=(0, -.45) if u < 0 else (track((0, .1), (.2, .42), (.55, .42), (.7, 0))(u), track((0, -.4), (.2, .12), (.7, .02))(u))); hd = (.12 * v, -.2 * (1 - v), .05 * v)
@@ -114,7 +114,7 @@ def build(frames, a={}):
         elif sc == 'end': at = V(-.1, -19.2, 0); tr = 0
         C_mouth = F.loud(t) if sc in ('walk', 'take') else 0
         if sc == 'face':  # he looks at us, then past the edge of the thing
-            u = t - P['face']; le = track((0, 0), (.45, 0), (.72, 1, 'over'))(u); tr = 0 if True else tr; at = V(0, RY, 0); tr = math.pi; kw.update(lids=.62 if u < .5 else .9, roll=.24 * le, look=(-.02, .06) if u < .45 else (.5 * le, .02), brow=.1 + .7 * le, smile=0, awake=u > .4 or u < .2); hd = (.3 * le, 0, .1 * le); hands = [None, dict(at=at + V(-.42, .56, .95), way=(.08, .3, 1), up=(0, 1, -.2), long=1.45)]; carry = 'spoon'; curl = .4
+            u = t - P['face']; le = track((0, 0), (.45, 0), (.72, 1, 'over'))(u); tr = 0 if True else tr; at = V(0, RY, 0); tr = math.pi; kw.update(lids=.62 if u < .5 else .9, roll=.24 * le, look=(-.02, .06) if u < .45 else (.5 * le, .02), brow=.1 + .7 * le, smile=0, awake=u > .4 or u < .2); hd = (.3 * le, 0, .1 * le); hands = [None, dict(at=at + V(-.55, .56, .95), way=(.08, .3, 1), up=(0, 1, -.2), long=1.45)]; carry = 'spoon'; curl = .4
         if sc == 'walk':  # he lifts his hat to the door
             v = cl((t - P['walk'] - .3) / .14) * (1 - cl((t - P['walk'] - 1.25) / .16)); side = -1 if True else 1; hatup = v; hx = at + V(0, 0, 2.55 + .12 * v)
             hands = [lambda c: dict(at=(c.H @ V(-.42, -.1, .5)).lerp(c.H @ V(-.45, -.18, .86), v) if v > 0 else c.M0 @ V(-.56, -.1, .45), way=(c.H.to_3x3() @ V(.5, 0, .6)) if v > 0 else c.M0.to_3x3() @ V(-.1, -.2, -1), long=1.6), None]; kw.update(smile=.8, mouth=C_mouth, look=V(0, 0, 9), lids=.9, brow=.6); hd = (.75 * v, .28 * v, 0)
@@ -144,13 +144,13 @@ def build(frames, a={}):
         if sc == 'end': lk = (.12 * math.sin(t * 1.2), .12)
         D.set(t, k, lids(t), lk, tilt=.3 * cl((t - P['turn'] - 1.3) * 3) if sc in ('turn', 'walk') else 0, mouth=cl(vo * 1.05), frown=frown(t), up=.8 if sc in ('turn', 'walk') and t > P['turn'] + 1.3 else 0, low=.55 if sc == 'end' else 0, pupil=track((0, .4), (.13, .5), (.5, .95), (P['turn'] + 1.4, 1), (P['turn'] + 1.6, .6, 'over'), (P['walk'] + 1.5, .6), (P['end'], 1, 'cut'))(t), locks=[clank(P, i) for i in range(9)] if t < P['turn'] else (), ten=P['tenth'], shake=.05 * big)
         # --- light, sky, meadow
-        r = .5 + .5 * math.sin(t * 2 * math.pi * 1.4); n0, n1 = hexc('#3b1030') if not big else hexc('#8a1626'), hexc('#0a0818') if not big else hexc('#22061c'); fl = max([math.exp(-(t - q) * 14) for q in (P['grow'] + .5, P['grow'] + 1.05) if t >= q] or [0]); fl = max(fl, .8 * math.exp(-t * 12) if t < .6 else 0)
+        r = .5 + .5 * math.sin(t * 2 * math.pi * 1.4); n0, n1 = hexc('#3b1030') if not big else hexc('#8a1626'), hexc('#0a0818') if not big else hexc('#22061c'); fl = max([g_ * math.exp(-(t - q) * 9) for q, g_ in ((P['grow'] + .5, .22), (P['grow'] + 1.05, .7)) if t >= q] or [0]); fl = max(fl, .8 * math.exp(-t * 12) if t < .6 else 0)
         lo, hi = mix(n0, hexc('#d9f1ff'), d), mix(n1, hexc('#3f9df0'), d); sky(mix(lo, hexc('#ffd9ff'), .5 * fl), mix(hi, hexc('#b090d0'), .5 * fl), mix(1.0, 1.05, d), mix(hexc('#8a70c0'), hexc('#cfe8ff'), d), mix(.16 + .25 * fl, .55, d))
         gt(mix(hexc('#1d2a26'), hexc('#5fa83a'), d)); pt(mix(hexc('#3a2f34'), hexc('#d9ab66'), d)); gmt(mix(hexc('#16211d'), hexc('#4a9030'), d)); sun.energy = 3.0 * d; sun.color = hexc('#fff0d2')
         key.data.energy = mix(5200 if not big else 3000, 1500, d) + 9000 * fl; key.data.color = mix(hexc('#a9b4ff'), hexc('#ffffff'), d); rim.data.energy = mix(6500, 2500, d); rim.data.color = mix(hexc('#ff5a7a'), hexc('#fff4e0'), d); low.data.energy = (1500 + 700 * r) * (1 - d) * (2.2 if big else 1); low.location = (0, -9, .6); up.data.energy = 1300 * (1 - d) if sc in ('door', 'locks', 'small') else 0
         face.data.energy = 0; gold.data.energy = 0; back.data.energy = 0
         if sc == 'case': face.location = (2.6, RY + 3.8, 3.4); aimat(face, (0, RY, 1.4)); face.data.energy = 170; face.data.color = hexc('#c6c4ff'); gold.location = (0, RY + 1.0, .66); aimat(gold, (0, RY + .1, 1.7)); gold.data.energy = 60 * cl((t - P['open']) / .1)
-        if sc == 'small': face.location = (3.5, -23, 7); aimat(face, (0, -15, 1.2)); face.data.energy = 900; face.data.color = hexc('#cfd6ff')
+        if sc == 'small': face.location = (4, -25, 7); aimat(face, (0, -17, 1.2)); face.data.energy = 520; face.data.color = hexc('#cfd6ff')
         if sc == 'face': face.location = (2.4, RY + 4.4, 3.4); aimat(face, (0, RY, 1.7)); face.data.energy = 210; face.data.color = hexc('#ffb8a8')
         if sc == 'grow': face.location = (2.0, RY - 2.8, 3.6); aimat(face, (0, RY, 1.6)); face.data.energy = 90; face.data.color = hexc('#ff9a80')
         if sc == 'take': back.location = (2.6, 14.5, 4.4); aimat(back, (0, 8.6, 1.2)); back.data.energy = 190
