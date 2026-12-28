@@ -1,0 +1,157 @@
+{
+ "business": "fivedaysite",
+ "format": "beats",
+ "film": true,
+ "blend": "tower",
+ "loop": true,
+ "endSeconds": 0,
+ "hook": "My web designer said|the last one was final",
+ "problem": "We are on version 47 of our website and nothing is online.",
+ "seen": "A sloth stands on a sky-high tower of 47 'final' versions, adds one comma, the tower falls round the whole Earth and its last page lands on the publish key: online at last, until he sees the typo WELCMOE and takes it offline again.",
+ "marks": {},
+ "hush": [
+  [
+   "comma",
+   0.62,
+   1.0
+  ],
+  [
+   "land",
+   0.34,
+   0.8
+  ],
+  [
+   "typo",
+   -0.22,
+   0.0
+  ]
+ ],
+ "hookFrom": "drop",
+ "hookTo": "moon",
+ "end": "Your company’s website in five|working days. You pay when it’s live.",
+ "beats": [
+  {
+   "id": "top",
+   "cut": true,
+   "voice": "v_sloth4",
+   "gain": 2.8,
+   "from": 0.09,
+   "to": 1.06,
+   "before": 0.12,
+   "after": 0.03,
+   "big": "VERSION 47",
+   "bigSub": "of a website that is|still not online"
+  },
+  {
+   "id": "drop",
+   "cut": true,
+   "voice": "v_sloth4",
+   "gain": 2.4,
+   "from": 1.48,
+   "to": 2.47,
+   "before": 0.0,
+   "after": 1.0,
+   "say": "Forty-seven.",
+   "sayAt": 1246
+  },
+  {
+   "id": "moon",
+   "cut": true,
+   "voice": "v_sloth4",
+   "gain": 2.4,
+   "from": 4.66,
+   "to": 6.44,
+   "before": 0.04,
+   "after": 0.03,
+   "say": "One... little...",
+   "sayAt": 1246
+  },
+  {
+   "id": "comma",
+   "cut": true,
+   "voice": "v_sloth4",
+   "gain": 2.4,
+   "from": 7.04,
+   "to": 7.5,
+   "before": 0.06,
+   "after": 0.56,
+   "say": "comma.",
+   "sayAt": 1246,
+   "notes": [
+    {
+     "text": "+1 comma",
+     "at": 0.5,
+     "y": 420,
+     "size": 110,
+     "tilt": -4
+    }
+   ]
+  },
+  {
+   "id": "lean",
+   "cut": true,
+   "sec": 1.05
+  },
+  {
+   "id": "ride",
+   "cut": true,
+   "sec": 1.15,
+   "lines": true
+  },
+  {
+   "id": "whip",
+   "cut": true,
+   "sec": 1.0,
+   "impact": 3
+  },
+  {
+   "id": "belt",
+   "cut": true,
+   "sec": 1.35
+  },
+  {
+   "id": "land",
+   "cut": true,
+   "sec": 1.75
+  },
+  {
+   "id": "oh",
+   "cut": true,
+   "voice": "v_sloth4",
+   "gain": 2.2,
+   "from": 8.96,
+   "to": 9.32,
+   "before": 0.22,
+   "after": 0.42,
+   "say": "Oh.",
+   "sayAt": 480
+  },
+  {
+   "id": "typo",
+   "voice": "v_sloth4",
+   "gain": 2.4,
+   "from": 10.56,
+   "to": 11.18,
+   "before": 0.0,
+   "after": 0.22,
+   "big": "Typo.",
+   "quiet": true,
+   "say": "Typo."
+  },
+  {
+   "id": "end",
+   "cut": true,
+   "sec": 2.8,
+   "card": true,
+   "notes": [
+    {
+     "text": "Version 48",
+     "at": 1.85,
+     "y": 1190,
+     "size": 110,
+     "tilt": -3
+    }
+   ]
+  }
+ ]
+}
