@@ -8,10 +8,10 @@
  "hookFrom": "shade", "hookTo": "fleet",
  "end": "Two kind reminders, then we stop.|Write yours, free.",
  "beats": [
-  {"id": "one", "cut": true, "voice": "v_mug2", "gain": 3.6, "from": 0.14, "to": 1.28, "before": 0.1, "after": 0.02, "big": "MAIL 1", "bigSub": "I left one mug|in a basket", "say": "You forgot something.", "sayAt": 1160},
-  {"id": "ten", "cut": true, "sec": 1.18, "big": "MAIL 10"},
+  {"id": "one", "cut": true, "voice": "v_mug2", "gain": 3.6, "from": 0.14, "to": 1.28, "before": 0.1, "after": 0.02, "big": "Mail 1", "bigSub": "I left one mug|in a basket", "say": "You forgot something.", "sayAt": 1160},
+  {"id": "ten", "cut": true, "sec": 1.18, "big": "Mail 10"},
   {"id": "shade", "cut": true, "sec": 1.05},
-  {"id": "fleet", "cut": true, "voice": "v_mugfleet", "gain": 3.2, "from": 0.03, "to": 2.1, "before": 0.12, "after": 0.0, "big": "MAIL 47", "say": "YOU FORGOT SOMETHING!", "sayAt": 1190},
+  {"id": "fleet", "cut": true, "voice": "v_mugfleet", "gain": 3.2, "from": 0.03, "to": 2.1, "before": 0.12, "after": 0.0, "big": "Mail 47", "bigAt": 362, "say": "YOU FORGOT SOMETHING!", "sayAt": 1190},
   {"id": "face", "cut": true, "sec": 0.6, "lines": true, "linesTo": 0.13},
   {"id": "rain", "cut": true, "sec": 1.35},
   {"id": "launch", "cut": true, "sec": 1.7, "impact": 3},
