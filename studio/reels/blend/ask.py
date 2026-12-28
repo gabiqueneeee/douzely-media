@@ -79,7 +79,7 @@ def build(frames, a={}):
     room_ += list(be.children) + [c for e in gate for c in e.children]; G = Granny(); gran = all_(G.e); C = raccoon.make(); hill = []
     for x, y, r, h in ((-60, -70, 30, 13), (-20, -90, 34, 17), (26, -84, 30, 12), (62, -60, 28, 15), (0, -120, 60, 22)): b = R(ball(1, (x, y, -1), mat('#7a5a9c', .95))); b.scale = (r, 12, h)
     from mathutils.bvhtree import BVHTree
-    tor = next(o for o in C.body.children if o.name.startswith('torso')); bv = BVHTree.FromPolygons([tuple(v.co) for v in tor.data.vertices], [tuple(p.vertices) for p in tor.data.polygons]); dot, _ = shine('#ff0505', 3.5); dots = [ball(.03, (0, 0, 0), dot) for _ in range(17)]
+    tor = next(o for o in C.body.children if o.name.startswith('torso')); bv = BVHTree.FromPolygons([tuple(v.co) for v in tor.data.vertices], [tuple(p.vertices) for p in tor.data.polygons]); dot, _ = shine('#ff0000', 1.3); dots = [ball(.03, (0, 0, 0), dot) for _ in range(17)]
     # paper
     jet, jet2 = Paper(620, seed=3), Paper(150, '#ffd23a', seed=5, write=False); fly = Paper(420, seed=7); field = Paper(2600, seed=9); drift = Paper(11, seed=11); coat = Paper(1500, seed=13); one_ = Paper(1, seed=2)
     n = 90; gx, gy = np.meshgrid(np.linspace(-16, 16, n), np.linspace(-26, 6, n)); hv = [(float(x), float(y), 0) for x, y in zip(gx.ravel(), gy.ravel())]; heapo = one('heap', hv, [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(n - 1) for i in range(n - 1)], mat('#f1eee6', .9), True)
@@ -89,7 +89,7 @@ def build(frames, a={}):
     E = Planet(FAR); k_ = np.arange(1500) + .5; ph = np.arccos(1 - 2 * k_ / 1500); th = math.pi * (1 + 5 ** .5) * k_; dirs = np.stack([np.cos(th) * np.sin(ph), np.sin(th) * np.sin(ph), np.cos(ph)], -1).astype(np.float32); tch = np.array(V(-.2, -.75, .62).normalized(), np.float32); ang = np.arccos(np.clip(dirs @ tch, -1, 1))
     eyec = [np.array(V(.98 * d, -2.2, .55).normalized(), np.float32) for d in (-1, 1)]; hidec = (np.arccos(np.clip(dirs @ eyec[0], -1, 1)) < .3) | (np.arccos(np.clip(dirs @ eyec[1], -1, 1)) < .3) | (np.arccos(np.clip(dirs @ np.array(V(0, -2.5, -.75).normalized(), np.float32), -1, 1)) < .17)
     up_ = np.cross(dirs, np.array([.3, .1, 1.], np.float32)); up_ /= np.linalg.norm(up_, axis=1, keepdims=True); tw = coat.R[:, 0:1] * 6.28; e2 = np.cross(dirs, up_); ax = up_ * np.cos(tw) + e2 * np.sin(tw); az = np.cross(ax, dirs); tilt = (coat.R[:, 1:2] - .35) * .7; nn = -(dirs * np.cos(tilt) + az * np.sin(tilt)); az2 = az * np.cos(tilt) - dirs * np.sin(tilt); FR = np.stack([ax, -nn, az2], -1)
-    hw = mat('#fffdf6', .7); hatp = one('hat', [(-1.7, 0, 0), (1.7, 0, 0), (0, -.55, 0), (0, .55, 0), (0, 0, 1.55), (-.95, -.62, .62), (.95, -.62, .62), (0, -.8, -.02), (-.95, .62, .62), (.95, .62, .62), (0, .8, -.02)], [(0, 7, 4), (7, 1, 4), (1, 10, 4), (10, 0, 4), (0, 7, 5), (7, 1, 6), (1, 10, 9), (10, 0, 8)], hw); hatp.parent = E.face; earth_ = E.all + [coat.o, hatp]; but = [hang(ball(.19, V(0, -2.95 * math.cos(q), 2.95 * math.sin(q)) , mat('#ff6a13', .35)), E.face) for q in (-.52, -.72, -.92)]; earth_ += but
+    hw = mat('#fffdf6', .7); hatp = one('hat', [(-1.25, -.5, .1), (1.25, -.5, .1), (0, -.04, 1.75), (-1.25, .5, .1), (1.25, .5, .1), (0, .04, 1.75), (-1.75, -.12, .62), (1.75, -.12, .62), (1.3, -.72, 0), (-1.3, -.72, 0), (-1.75, .12, .62), (1.75, .12, .62), (1.3, .72, 0), (-1.3, .72, 0)], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2), (9, 8, 7, 6), (13, 10, 11, 12)], hw); hatp.parent = E.face; earth_ = E.all + [coat.o, hatp]; but = [hang(ball(.19, V(0, -2.95 * math.cos(q), 2.95 * math.sin(q)) , mat('#ff6a13', .35)), E.face) for q in (-.52, -.72, -.92)]; earth_ += but
     yo, lid = yoghurt(); cam_l = light((-14, -24, 20), (0, 0, 6), 5200, 9, '#ffd9b8'); rim = light((14, -4, 22), (0, -8, 3), 2600, 7, '#b8a8ff'); face = light((3, RY + 5, 4), (0, RY, 1.5), 200, 2.5, '#ffe6cc'); ins = light((0, -1.2, 9), (0, 5, 9), 0, 6, '#ffdca0'); out = light((0, 1.6, 8), (0, RY, 1), 0, 6, '#ffc97a'); sun = bpy.data.lights.new('sun', 'SUN'); sun.angle = .08; so = bpy.data.objects.new('sun', sun); bpy.context.collection.objects.link(so); so.rotation_euler = (RAD(52), 0, RAD(-38)); sun.color = hexc('#ffcf9e'); sh = Shock('#ffe9a0', 3, (0, -1, .15), .025); puff = Puff(12, '#f4efe4')
     # cameras
     def c_hello(t): return dict(at=(.12, RY + 6.3 + .5 * math.exp(-t * 10) - .35 * t, 1.55), look=(0, RY, 1.98), lens=41, roll=.05 - .03 * t)
@@ -97,15 +97,15 @@ def build(frames, a={}):
     def c_please(t): u = (t - P['please']) / 1.67; return dict(at=V(-.35, RY + 5.0, 1.75).lerp(V(-.1, RY + 4.0, 1.75), u), look=V(0, RY, 1.52), lens=42, roll=-.03)
     def c_gate(t): u = (t - P['gate']) / 1.1; return dict(at=V(1.5, RY - 7.6, 1.5).lerp(V(1.2, RY - 6.9, 1.4), u), look=V(0, 2, 7.6), lens=26, roll=.03)
     def c_course(t): u = (t - P['course']) / 1.31; return dict(at=V(.7, -12.5, 8.0).lerp(V(.2, -9.2, 8.8), _e(u)), look=V(0, DY, 9.75), lens=38, roll=.03 - .03 * u)
-    def c_burst(t): u = (t - P['burst']) / 1.35; return dict(at=V(7.8, RY - 11.5, 3.0).lerp(V(8.6, RY - 13.0, 4.4), u), look=V(.2, -2, 5.6), lens=31, roll=-.08 + .05 * u)
+    def c_burst(t): u = (t - P['burst']) / 1.35; return dict(at=V(7.8, RY - 11.5, 3.0).lerp(V(8.6, RY - 13.0, 4.4), u), look=V(.1, -3, 5.0), lens=36, roll=-.08 + .05 * u)
     def c_wave(t): h = V(0, RY, 1.78); return dict(at=(.1, RY + 7.2, 1.2), look=h + V(0, 0, .02), lens=crash(t, P['wave'] + .02, 34, 92, .1))
     def c_earth(t): u = (t - P['earth']) / 2.15; b = V(FAR); return dict(at=b + V(0, -14.4 + 1.2 * u, .6), look=b + V(0, 0, .75), lens=38, roll=-.05 + .08 * u)
     def c_hand(t): u = (t - P['hand']) / 2.3; return dict(at=V(.5, RY + 6.2, HH + 1.95).lerp(V(.2, RY + 4.7, HH + 1.6), _e(u)), look=V(0, RY, HH + .42), lens=mix(48, 58, _e(u)))
-    def c_end(t): u = (t - P['end']) / 2.9; return dict(at=V(.45, RY - 8.6, HH + .8).lerp(V(.25, RY - 8.0, HH + .8), u), look=V(0, 0, HH + 3.6), lens=30)
+    def c_end(t): u = (t - P['end']) / 2.9; return dict(at=V(.45, RY - 7.2, HH + 1.0).lerp(V(.2, RY - 6.5, HH + .95), u), look=V(0, 0, HH + 3.75), lens=27)
     cam = Cam([(0, c_hello), (P['bell'], c_bell), (P['please'], c_please), (P['gate'], c_gate), (P['course'], c_course), (P['burst'], c_burst), (P['wave'], c_wave), (P['earth'], c_earth), (P['hand'], c_hand), (P['end'], c_end)], [(.06, 2.0, .4), (P['ding'], .1, .1), (P['open'], 1.6, .6), (P['burst'], 3.0, .6), (P['burst'] + .5, 1.4, .5), (P['wave'] + .1, 1.2, .9), (P['shout'], 1.6, .6), (P['hat'], .7, .2), (P['tray'] + .4, .4, .2), (P['over'] - .5, .5, .5)])
     pj = [(q, w) for q, w in ((jet, 1), (jet2, 2))]; T0 = {}
     for q, w in pj:
-        r = q.R; k = (r[:, 0] * 12).astype(int); p0 = np.array([(DR[j][0], DY - 2.0, DR[j][1] + .3) for j in k], np.float32); v = np.stack([(r[:, 1] - .5) * 9, -6 - 15 * r[:, 2] ** .8, 5 + 13 * r[:, 3]], -1); st = r[:, 4] * 1.9 + .05 * k / 3; tau = (v[:, 2] + np.sqrt(v[:, 2] ** 2 + 2 * 15 * p0[:, 2])) / 15; T0[w] = (p0, v, st, tau)
+        r = q.R; k = (r[:, 0] * 12).astype(int); p0 = np.array([(DR[j][0], DY - 2.0, DR[j][1] + .3) for j in k], np.float32); v = np.stack([(r[:, 1] - .5) * 9, -7 - 19 * r[:, 2] ** .8, 5 + 13 * r[:, 3]], -1); st = r[:, 4] * 1.9 + .05 * k / 3; tau = (v[:, 2] + np.sqrt(v[:, 2] ** 2 + 2 * 15 * p0[:, 2])) / 15; T0[w] = (p0, v, st, tau)
     def pose(t):
         sc = [q for q in seqs if t >= P[q] - 1e-6][-1]; sp = sc == 'earth'; late_ = sc in ('hand', 'end'); him = sc not in ('course', 'earth'); vo = F.loud(t)
         for o in room_: o.hide_render = sp
@@ -142,7 +142,7 @@ def build(frames, a={}):
         hc = C.H.translation if him else V(0, 0, 0)
         for i, e in enumerate(ring):
             on = sc == 'hello'; [setattr(o, 'hide_render', not on) for o in e.children]
-            if on: an = RAD(-32) + (math.pi * 2 - RAD(116)) * i / 10 - 0; an = RAD(-36) + RAD(252) * i / 10; u = track((0, .55), (.07 + .014 * i, 0, 'over'))(t); d = V(math.cos(an), -.5 - .12 * (i % 2), math.sin(an) * 1.05); at_ = V(0, RY + .35, 1.55) + d * (1.62 + u * 1.3 + .02 * math.sin(t * 9 + i)) ; e.matrix_world = aim(at_, d, (0, 0, 1)) @ Matrix.Diagonal((.66, .66, .66, 1))
+            if on: an = RAD(-32) + (math.pi * 2 - RAD(116)) * i / 10 - 0; an = RAD(-36) + RAD(252) * i / 10; u = track((0, .55), (.07 + .014 * i, 0, 'over'))(t); d = V(math.cos(an), -.5 - .12 * (i % 2), math.sin(an) * 1.05); at_ = V(0, RY + .35, 1.55) + d * (1.62 + u * 1.3 + .02 * math.sin(t * 9 + i)) ; e.matrix_world = aim(at_, d, (0, 0, 1)) @ Matrix.Diagonal((.56, .56, .56, 1))
         knob.location.y = -.05 + .03 * (0 <= t - P['ding'] < .12); bk['Emission Strength'].default_value = 1.2 if t < P['ding'] else 5 * math.exp(-(t - P['ding']) * 5) + 1.2
         # gate and database
         go = track((P['open'], 0), (P['open'] + .5, 5.2, 'in'))(t); [setattr(e, 'location', V(d * go, 0, 0)) for e, d in zip(gate, (-1, 1))]
@@ -162,13 +162,13 @@ def build(frames, a={}):
             if q > 0: a_ = r[:, 6] * 6.28; p[near_] = np.stack([(r[near_, 7] - .5) * 3.4, RY + .75 + .8 * r[near_, 8], -1.2 + (q * 4.6) * r[near_, 9] + .2], -1)
             fly.set(p, r[:, 5:8] * 6 + (r[:, 6:9] - .5) * 20 * u, .5 + .35 * r[:, 8])
         if late_:
-            r = drift.R; u = (r[:, 2] + t * (.16 + .1 * r[:, 3])) % 1; x = (r[:, 0] - .5) * 11 + .5 * np.sin(t * 1.6 + r[:, 4] * 6); y = RY - 2.4 + 9 * r[:, 1]; z = HH + 7.5 * (1 - u); x = np.where((np.abs(x) < 1.4) & (y < RY + 1), x + np.sign(x + .01) * 1.8, x); drift.set(np.stack([x, y, z], -1), np.stack([1.2 + .8 * np.sin(t * 2.2 + r[:, 5] * 6), .7 * np.sin(t * 1.9 + r[:, 6] * 6), r[:, 7] * 6 + t], -1), .5)
+            r = drift.R; u = (r[:, 2] + t * (.16 + .1 * r[:, 3])) % 1; x = (r[:, 0] - .5) * 11 + .5 * np.sin(t * 1.6 + r[:, 4] * 6); y = RY - 2.4 + 9 * r[:, 1]; z = HH + 7.5 * (1 - u); x = np.where((np.abs(x) < 1.4) & (y < RY + 1), x + np.sign(x + .01) * 1.8, x); x = np.where(np.abs(x) < 3.4, np.sign(x + .01) * (3.4 + np.abs(x)), x) if sc == 'end' else x; drift.set(np.stack([x, y, z], -1), np.stack([1.2 + .8 * np.sin(t * 2.2 + r[:, 5] * 6), .7 * np.sin(t * 1.9 + r[:, 6] * 6), r[:, 7] * 6 + t], -1), .5)
         if late_ and not T0.get('heap'): heap_(1.); T0['heap'] = True
         if sc == 'end': one_.o.hide_render = False; hm = C.H @ Matrix.Translation((.2, -.12, .78)) @ Euler((1.25, .25, .4)).to_matrix().to_4x4(); one_.set(np.array([hm.translation], np.float32), size=.62, frame=np.array([hm.to_3x3()], np.float32))
-        vis(yo, sc == 'end')
+        vis(yo, sc == 'end' and t > P['tray'])
         if sc == 'end':  # one more drawer, for him alone
-            u = track((P['tray'], 0), (P['tray'] + .4, 1, 'out'))(t); yo.matrix_world = Matrix.Translation(V(1.05, RY + 1.9 - 3.0 * u, HH + 1.5 + .4 * (1 - u))) @ Matrix.Diagonal((1.9, 1.9, 1.9, 1)); tray.matrix_world = Matrix.Translation(V(1.05, RY + 3.3 - 3.0 * u, HH + 1.1 + .4 * (1 - u)))
-        vis(tray, sc == 'end')
+            u = track((P['tray'], 0), (P['tray'] + .4, 1, 'out'))(t); yo.matrix_world = Matrix.Translation(V(1.05, RY + 5.3 - 6.2 * u, HH + 1.42 + .25 * (1 - u))) @ Matrix.Diagonal((1.9, 1.9, 1.9, 1)); tray.matrix_world = Matrix.Translation(V(1.05, RY + 6.7 - 6.2 * u, HH + 1.02 + .25 * (1 - u)))
+        vis(tray, sc == 'end' and t > P['tray'])
         if sp:
             E.set(t, P['coat'] - .02); u = t - P['coat']; E.moon.hide_render = True; [setattr(o, 'hide_render', True) for o in list(E.moon.children) + [o for o, _ in E.ring.r]]; E.wave.default_value = -1; ed = cl(u / 1.15) ** 1.5 * 3.6; g_ = np.clip((ed - ang) / .22, 0, 1); pp = 1 + .25 * np.sin(np.pi * g_); size = np.where(hidec, 0, .46 * g_ * pp); rad = 2.7 * 1.01 + .05 * coat.R[:, 3] + .5 * (1 - g_); coat.set(np.array(FAR, np.float32) + dirs * rad[:, None] * np.array([1, 1, 1], np.float32), size=np.maximum(size, 1e-4), frame=FR)
             for e in E.eyes: e.set(*track((P['coat'], (0, 0)), (P['coat'] + .2, (-.35, .2), 'over'), (P['coat'] + .6, (.4, -.45)), (P['hat'] - .15, (.0, -.45)), (P['hat'] + .1, (0, .5), 'over'))(t), 0 if u < .02 else 1.1 * (1 - blink(u + .2, 1.3, 3)), 0, 0, 1.1 - .45 * cl(u * 6))

@@ -3,7 +3,7 @@
  "hook": "A stranger can ask my|database for everything",
  "problem": "Any stranger can simply ask my app's database for everything, and it says yes.",
  "seen": "A tiny polite raccoon surrounded by cannons rings the bell of a fortress and asks for everything; the database, a gigantic kind granny of a cupboard, says of course, and her papers bury him and the whole Earth, though he only wanted a yoghurt.",
- "marks": {"hook": 0, "clear": 0, "funny": 0, "wow": 0, "sound": 0, "moves": 0},
+ "marks": {"hook": 9, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
  "shoutPlanned": true,
  "sfx": [["wave", 0.3, "bomba", {"to": 0.98, "gain": 2.1, "out": 0.01}]],
  "hush": [["gate", 0.0, 0.2], ["earth", 0.0, 0.42], ["hand", 0.0, 0.3]],
