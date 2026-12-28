@@ -4,10 +4,10 @@ FAR = (300, 0, 0); N, W, D, H = 47, 3.3, 2.1, .56; TOP = N * H; PY = -6.2; PZ = 
 NAMES = ['final', 'final_2', 'final_OK', 'FINAL', 'final_FINAL', 'final_new', 'use_this_one', 'final_v8', 'no_this_one', 'final_real', 'final_v11', 'last_final', 'final_final2', 'final_blue', 'final_blu', 'final_v16', 'final_sorry', 'really_final', 'final_v19', 'final_pls', 'FINAL!!', 'final_copy', 'final_copy2', 'final_v24', 'ok_final', 'final_v26', 'final_final3', 'final_new2', 'the_one', 'final_v30', 'final_again', 'final_v32', 'last_one', 'very_final', 'final_v35', 'final_mon', 'final_tue', 'final_wed', 'FINALLY', 'final_v40', 'final_v41', 'final_hmm', 'final_v43', 'this_is_it', 'final_v45', 'final_v46', 'FINAL_FINAL']
 COL = ['#ff5a3c', '#fff6e6', '#ffb400', '#18a999', '#fff6e6', '#6c5ce7', '#ff7fb0', '#2f8fe8']
 def plan(F):
-    P = {k: F.a(k) for k in ('top', 'drop', 'moon', 'comma', 'lean', 'ride', 'whip', 'belt', 'land', 'oh', 'typo', 'end')}; P['dot'] = P['comma'] + .5; P['go'] = P['lean'] + .12; P['bye'] = P['lean'] + .5; P['bonk'] = P['belt'] + .85; P['thunk'] = P['land'] + .2; P['tip'] = P['land'] + .78; P['live'] = P['land'] + 1.12; P['lift'] = P['end'] + .38; P['off'] = P['end'] + .62; P['v48'] = P['end'] + 1.85; P['over'] = F.b('end'); return P
+    P = {k: F.a(k) for k in ('top', 'drop', 'desk', 'moon', 'comma', 'lean', 'ride', 'whip', 'belt', 'land', 'oh', 'typo', 'end')}; P['dot'] = P['comma'] + .45; P['go'] = P['lean'] + .12; P['bye'] = P['lean'] + .5; P['bonk'] = P['belt'] + .85; P['thunk'] = P['land'] + .2; P['tip'] = P['land'] + .78; P['live'] = P['land'] + 1.12; P['lift'] = P['end'] + .38; P['off'] = P['end'] + .62; P['v48'] = P['end'] + 1.85; P['over'] = F.b('end'); return P
 def sounds(F):
     p = plan(F); o = [[0, 'boom', {}], [0, 'wallbreak', {'gain': .5}], [.0, 'slap', {'gain': .8}], [.06, 'choirbig', {'gain': .34, 'to': 1.1, 'out': .02}]]
-    o += [[p['drop'], 'swish', {'gain': .7}], [p['drop'] + .1, 'slidedown', {'dur': 1.35, 'gain': .5}], [p['drop'], 'jet', {'from': .2, 'to': 1.6, 'gain': .35, 'out': .1}]] + [[p['drop'] + .18 + 1.1 * (i / 22) ** .75, 'paper', {'pitch': 1.3 - .03 * i, 'gain': .5}] for i in range(22)] + [[p['drop'] + 1.42, 'punch', {'gain': .7}], [p['drop'] + 1.5, 'cricket', {'gain': .5}]]
+    o += [[p['drop'], 'swish', {'gain': .7}], [p['drop'] + .1, 'slidedown', {'dur': 1.5, 'gain': .5}], [p['drop'], 'jet', {'from': .2, 'to': 1.6, 'gain': .35, 'out': .1}]] + [[p['drop'] + .22 + 1.12 * (i / 22) ** .75, 'paper', {'pitch': 1.3 - .03 * i, 'gain': .5}] for i in range(22)] + [[p['desk'], 'punch', {'gain': .7}], [p['desk'] + .25, 'cricket', {'gain': .5}]]
     o += [[p['moon'], 'heart', {'gain': .5}], [p['moon'] + .5, 'squeak', {'pitch': .55, 'gain': .35}], [p['moon'] + .62, 'heart', {'gain': .6}], [p['moon'] + 1.24, 'heart', {'gain': .8}], [p['moon'] + .1, 'choir', {'dur': 1.75, 'gain': .16}], [p['comma'], 'heart', {'gain': .9}], [p['dot'], 'tick', {'gain': 1.5}]]
     o += [[p['go'], 'creak', {'pitch': .55, 'gain': 1.3}], [p['go'] + .3, 'creak', {'pitch': .7, 'gain': 1.3}], [p['go'] + .2, 'rumble', {'dur': .75, 'gain': .8}], [p['go'], 'doom', {'gain': .8, 'dur': .9}], [p['bye'], 'slide', {'gain': .5, 'dur': .4, 'pitch': 1.3}]]
     o += [[p['ride'], 'boom', {'gain': .7}], [p['ride'], 'jet', {'from': .1, 'to': 1.25, 'gain': .9, 'out': .01}], [p['ride'] + .02, 'riser', {'dur': 1.12, 'gain': .7}], [p['ride'], 'drums', {'dur': 1.1, 'gain': .45}]]
@@ -30,7 +30,7 @@ class Page:  # page 47, a stone tablet of a website. Its origin is the middle of
         s.h = ball(.075, (-.36, -.09, .42), mat('#fff6e6', .5)); O.append(s.h); s.k = blob('comma', [('b', (0, 0, 0), (.034, .026, .034)), ('s', (.012, 0, -.012), (-.02, 0, -.075), .02, .008)], mat('#e8331f', .3), .006, 2); O.append(s.k); s.k.location = (.64, -.11, .82); [hang(o, s.e) for o in O]; s.o = kids(s.e)
     def set(s, M, comma=1): s.e.matrix_world = M; s.k.scale = (max(.001, comma * 1.5),) * 3
 def build(frames, a={}):
-    F = a['film']; P = plan(F); s = reset(bg=(0, 0, 0)); s.render.resolution_percentage = 62; s.cycles.samples = 14; s.view_settings.look = 'AgX - High Contrast'; s.cycles.transparent_max_bounces = 10; sky = sky_(s); seq = ('top', 'drop', 'moon', 'comma', 'lean', 'ride', 'whip', 'belt', 'land', 'oh', 'typo', 'end')
+    F = a['film']; P = plan(F); s = reset(bg=(0, 0, 0)); s.render.resolution_percentage = 62; s.cycles.samples = 14; s.view_settings.look = 'AgX - High Contrast'; s.cycles.transparent_max_bounces = 10; sky = sky_(s); seq = ('top', 'drop', 'desk', 'moon', 'comma', 'lean', 'ride', 'whip', 'belt', 'land', 'oh', 'typo', 'end')
     n0 = set(bpy.data.objects); G = mat('#3d9c3c', .9); one('ground', [(-260, -160, 0), (260, -160, 0), (260, 300, 0), (-260, 300, 0)], [(0, 1, 2, 3)], G)
     for x, y, w, l, r in ((0, -11.5, 200, 3.2, 0), (0, 14, 200, 3, 0), (13, 0, 3, 200, 0), (-13, 0, 3, 200, 0), (30, 0, 3, 200, 0), (-30, 0, 3, 200, 0), (0, 34, 200, 3, 0), (0, -30, 200, 3, 0)): box((w, l, .06), (x, y, .02), mat('#d9c79a', .9), 0)
     # the town
@@ -94,9 +94,10 @@ def build(frames, a={}):
         return Matrix.Translation(p) @ Matrix.Rotation(an, 4, 'Y')
     tipk = track((P['tip'], .03), (P['live'], .70, 'in'), (P['live'] + .07, .62), (P['live'] + .16, .68))
     def cams():
-        fall = track((P['drop'], 0), (P['drop'] + 1.42, 1.03, 'antic'), (P['drop'] + 1.6, 1))
+        fall = track((P['drop'], 0), (P['drop'] + 1.62, .9, 'antic'))
         def top(t): u = cl(t / 1.15); return dict(at=V(.55, -4.0, TOP + 5.1).lerp(V(.3, -3.4, TOP + 4.5), u), look=V(.05, .8, TOP + 1.68), lens=26, roll=-.09 + .1 * u)
-        def drop(t): u = fall(t); z = TOP + 1.0 - (TOP - 1.7) * u; k = cl((u - .72) / .28); k = k * k * (3 - 2 * k); return dict(at=V(1.2 - .6 * u, -7.4 - 6.0 * k, z + .9 * k), look=V(0, -3.0 * k, z - 1.2 + (1.0 * k)), lens=28 + 8 * k, roll=.13 * (1 - k))
+        def drop(t): u = fall(t); z = TOP + 1.0 - (TOP - 1.7) * u; return dict(at=V(1.2 - .6 * u, -7.4, z), look=V(0, 0, z - 1.2), lens=28, roll=.13)
+        def desk_(t): u = (t - P['desk']) / .82; return dict(at=V(.75 - .2 * u, PY - 7.0 + .5 * u, 2.6), look=V(.1, PY, 2.0), lens=36, roll=.03 - .03 * u)
         def moon(t): u = (t - P['moon']) / 1.85; return dict(at=V(.35, -6.3, TOP + 1.55).lerp(V(.25, -5.7, TOP + 1.6), u), look=V(.12, 0, TOP + 1.62), lens=38, roll=.03)
         def macro(t): u = t - P['comma']; p = PM @ V(.12, 0, .9); return dict(at=p + V(.12, -3.3 + .25 * u, .1), look=p, lens=36, roll=-.05)
         def wide(t): u = (t - P['lean']) / 1.05; return dict(at=(-2 + 1.5 * u, -40, 11), look=(1.2 + 1.5 * u, 0, 15.0), lens=40)
@@ -106,12 +107,12 @@ def build(frames, a={}):
         def land(t): u = (t - P['land']) / 1.75; return dict(at=V(.7, PY - 7.6, 2.9).lerp(V(.4, PY - 6.9, 2.8), u), look=V(0, PY, 1.98), lens=36)
         def oh(t): u = (t - P['oh']) / 1.9; return dict(at=V(.45, PY - 6.6, 3.1).lerp(V(.3, PY - 5.7, 3.05), u), look=V(.1, PY + .6, 2.5), lens=37)
         def end(t): u = (t - P['end']) / 2.8; return dict(at=V(-.5, PY - 8.0, 3.0).lerp(V(-.2, PY - 7.4, 2.9), u), look=V(0, PY + .5, 3.35), lens=36)
-        return Cam([(0, top), (P['drop'], drop), (P['moon'], moon), (P['comma'], macro), (P['lean'], wide), (P['ride'], ride), (P['whip'], whip), (P['belt'], belt_), (P['land'], land), (P['oh'], oh), (P['end'], end)], [(0, 2.0, .4), (P['drop'] + 1.42, 1.0, .25), (P['dot'], .05, .1), (P['go'], .8, .3), (P['ride'], .8, .5), (P['ride'] + .5, .7, .5), (P['whip'], 2.6, .5), (P['bonk'], 3.0, .5), (P['thunk'], .9, .25), (P['live'], .8, .25), (P['off'], .7, .2), (P['v48'], 1.0, .25)])
+        return Cam([(0, top), (P['drop'], drop), (P['desk'], desk_), (P['moon'], moon), (P['comma'], macro), (P['lean'], wide), (P['ride'], ride), (P['whip'], whip), (P['belt'], belt_), (P['land'], land), (P['oh'], oh), (P['end'], end)], [(0, 2.0, .4), (P['desk'], 1.2, .25), (P['dot'], .05, .1), (P['go'], .8, .3), (P['ride'], .8, .5), (P['ride'] + .5, .7, .5), (P['whip'], 2.6, .5), (P['bonk'], 3.0, .5), (P['thunk'], .9, .25), (P['live'], .8, .25), (P['off'], .7, .2), (P['v48'], 1.0, .25)])
     PM = Matrix(); cam = cams()
     def pose(t):
         nonlocal PM
-        k_ = [q for q in seq if P[q] <= t + 1e-6][-1]; hi = k_ in ('top', 'drop', 'moon', 'comma', 'lean'); space = k_ in ('whip', 'belt'); ride = k_ == 'ride'; low = k_ in ('land', 'oh', 'typo', 'end'); town = hi or low
-        vis(world, town); vis(desk, k_ == 'drop' or low); vis(slabs, hi or ride); vis(lying, low); vis(clouds, town); vis(fast, ride); vis(plane, k_ in ('drop', 'lean', 'top')); vis(M.o, k_ in ('moon', 'lean')); vis(so, not space and k_ != 'land'); vis(sno, k_ == 'drop' or low); vis(PG.o, not space); vis(belt, space); E.set(t, P['whip'] + .0); vis(E.all, space); E.sun.hide_render = E.rim.hide_render = not space
+        k_ = [q for q in seq if P[q] <= t + 1e-6][-1]; hi = k_ in ('top', 'drop', 'desk', 'moon', 'comma', 'lean'); space = k_ in ('whip', 'belt'); ride = k_ == 'ride'; low = k_ in ('land', 'oh', 'typo', 'end'); town = hi or low
+        vis(world, town); vis(desk, k_ in ('drop', 'desk') or low); vis(slabs, hi or ride); vis(lying, low); vis(clouds, town); vis(fast, ride); vis(plane, k_ in ('drop', 'lean', 'top')); vis(M.o, k_ in ('moon', 'lean')); vis(so, not space and k_ != 'land'); vis(sno, k_ in ('drop', 'desk') or low); vis(PG.o, not space); vis(belt, space); E.set(t, P['whip'] + .0); vis(E.all, space); E.sun.hide_render = E.rim.hide_render = not space
         for o, _ in E.ring.r: o.hide_render = True
         vis([E.moon, *E.moon.children], False); sl.hide_render = space; front.hide_render = not low; toplight.hide_render = not (hi or ride)
         if space: sky((0, 0, .004), (0, 0, .004), 1, (.3, .4, .7), .25)
@@ -131,14 +132,14 @@ def build(frames, a={}):
         conf.set(t - P['live']); vis(conf.o, P['live'] < t and low and not (t > P['off'] + .8)); puff.set(t - .0 if t < 1.2 else 9, TM @ V(.78, -.7, .1), (0, -.3, .1), .2, 1.0); puff2.set(t - P['thunk'], (.32, PY - .7, PZ + .05), (0, -.3, .05), .1, 1.2)
         # the sloth
         head = V(TM @ V(SAT)); tipc = PM @ V(.655, -.13, .79); w = V(-.12, .34, -1)
-        if k_ in ('top', 'drop'): pr_ = dict(head=(.06 * math.sin(t * 2), .52 if k_ == 'top' else .1, .06), look=V(cam.o.location) if k_ == 'top' and t > .02 else V(.3, -3.4, TOP + 4.6), lids=track((0, .35), (.12, .62, 'over'), (.7, .5))(t), smile=1., low=.55, brow=.5, mouth=F.loud(t) * .85, lean=-.12, pupil=1.1); hnd = (None, lambda c: dict(at=PM @ V(-.66, -.02, 1.32 - .03), way=V(.75, -.1, -.6), up=(0, -.6, .8), bend=(-.4, -.3, 1), long=1.5))
+        if k_ in ('top', 'drop', 'desk'): pr_ = dict(head=(.06 * math.sin(t * 2), .52 if k_ == 'top' else .1, .06), look=V(cam.o.location) if k_ == 'top' and t > .02 else V(.3, -3.4, TOP + 4.6), lids=track((0, .35), (.12, .62, 'over'), (.7, .5))(t), smile=1., low=.55, brow=.5, mouth=F.loud(t) * .85, lean=-.12, pupil=1.1); hnd = (None, lambda c: dict(at=PM @ V(-.66, -.02, 1.32 - .03), way=V(.75, -.1, -.6), up=(0, -.6, .8), bend=(-.4, -.3, 1), long=1.5))
         elif k_ in ('moon', 'comma'):
             g = track((P['moon'], .5), (P['moon'] + .9, .28), (P['comma'], .16), (P['dot'] - .06, .10), (P['dot'], 0, 'in'), (P['dot'] + .25, .0), (P['dot'] + .5, .06))(t); r = S.reach(tipc + V(.02 + .1 * g, -.02 - .5 * g, .02 + .9 * g) + V(shiver(t, .006, 9), 0, 0), w, (0, -1, .3)); sh = head + V(.3, -.1, 1.1); r['long'] = max(1.2, (V(r['at']) - sh).length + .25); r['bend'] = (-.1, .1, 1); hnd = (None, r); pr_ = dict(head=(.42, -.1, .1 + .02 * math.sin(t * 5)), look=tipc + V(-.1, -1.0, 0), lids=.62 + .05 * math.sin(t * 9), smile=-.35, frown=.9, brow=-.1, mouth=F.loud(t) * .8, lean=.1, roll=.1, twist=.25, pupil=.8)
         elif k_ == 'lean': pr_ = dict(head=(.3, -.1, 0), lids=.5, smile=.6); hnd = (None, None)
         elif ride:
             u = t - P['ride']; fl = lambda d: (lambda c: dict(at=head + V(.95 * d - .2, .25 + .1 * math.sin(t * 31 + d), 2.0 + .22 * math.sin(t * 37 + d * 2)), way=V(.3 * d, .2, 1), bend=(d, .3, .2), long=1.7)); pr_ = dict(head=(.38, -.12, .1 + shiver(t, .02, 13)), look=PM @ V(-.3 + .5 * ((u * 1.6) % 1), -.9, .85), lids=.58, low=.2, smile=.35, brow=.45, lean=.05, roll=.08 + shiver(t, .02, 11), pupil=1.); hnd = (fl(-1), fl(1))
         else:
-            u = t - P['oh']; up = track((P['oh'] - .1, -.9), (P['oh'] + .2, 0, 'over'))(t); l = track((P['lift'] - .35, 0), (P['lift'], 1), (P['lift'] + .4, 1))(t); head = V(-.05 - .42 * l, PY + 1.62, 1.15 + up); ey = track((P['oh'], 0), (P['typo'] - .12, 0), (P['typo'], 1), (P['end'], 1), (P['end'] + .15, 0))(t); lk = (PM @ V(0, -.6, .9)).lerp(V(.2, PY - 5, 3.3), max(ey, track((P['off'] + .45, 0), (P['off'] + .6, 1))(t)))
+            u = t - P['oh']; up = track((P['oh'] - .1, -.9), (P['oh'] + .2, 0, 'over'))(t); l = track((P['lift'] - .35, 0), (P['lift'], 1), (P['lift'] + .4, 1))(t); up -= .16 * l; head = V(-.05 - .42 * l, PY + 1.62, 1.36 + up); ey = track((P['oh'], 0), (P['typo'] - .12, 0), (P['typo'], 1), (P['end'], 1), (P['end'] + .15, 0))(t); lk = (PM @ V(0, -.6, .9)).lerp(V(.2, PY - 5, 3.3), max(ey, track((P['off'] + .45, 0), (P['off'] + .6, 1))(t)))
             pr_ = dict(head=(.0, track((P['oh'], -.34), (P['typo'] - .14, -.34), (P['typo'], -.04, 'over'), (P['end'] + .1, -.2), (P['off'], -.05))(t), track((P['oh'], -.1), (P['typo'], .13, 'over'), (P['end'], .0))(t)), look=lk, lids=track((P['oh'] + .1, .55), (P['oh'] + .35, .95, 'over'), (P['typo'] - .12, .8), (P['typo'], .55), (P['off'], .5))(t), smile=track((P['oh'], -.1), (P['typo'], .15), (P['off'], .2), (P['off'] + .3, 1))(t), brow=track((P['oh'] + .1, 0), (P['oh'] + .3, 1.1, 'over'), (P['typo'], .3), (P['off'] + .2, .4), (P['v48'] - .05, .4), (P['v48'] + .1, 1.2, 'over'))(t), mouth=F.loud(t) * .85, lean=track((P['oh'], .3), (P['typo'], .12), (P['end'], .22), (P['lift'] + .3, 0))(t), pupil=1.)
             def hd(d): return lambda c: dict(at=V(1.0 * d, PY + 1.0, PZ + .12).lerp(PM @ V(.86 * d, .05, .16 if d < 0 else .5), l), way=V(-.05 * d, -1, -.12).lerp(PM.to_3x3() @ V(-.35 * d, -.9, .1), l), up=(0, 0, 1), bend=(d, .2, -.6), long=1.45)
             hnd = (hd(-1), hd(1))
@@ -151,7 +152,7 @@ def build(frames, a={}):
         # air
         for i, (o, p) in enumerate(zip(clouds, CP)): o.location = V(p) + V(.3 * math.sin(t * .4 + i), 0, 0); z = .8 + .5 * rnd(i + 3); o.scale = (z, z, z)
         for i, o in enumerate(fast): u = (t * (1.9 + .7 * rnd(i)) + rnd(i + 5)) % 1; x = (-1 if i % 2 else 1) * (3.2 + 3.5 * rnd(i + 2)); o.location = (x, 5 + 5 * rnd(i + 7), TOP - 13 + 30 * u); o.scale = (.8, .8, 1.7)
-        an = 2.55 * (t - P['drop']) - 2.35 if k_ == 'drop' else t * 1.1 + 2; rr = 4.9; pl.location = (rr * math.sin(an), -rr * math.cos(an) * .75, (14.5 if k_ != 'lean' else 15) + .3 * math.sin(t * 5)); pl.rotation_euler = (0, .35, an + math.pi / 2)
+        an = 2.55 * (t - P['drop']) - 2.35 if k_ in ('drop', 'desk') else t * 1.1 + 2; rr = 4.9; pl.location = (rr * math.sin(an), -rr * math.cos(an) * .75, (14.5 if k_ != 'lean' else 15) + .3 * math.sin(t * 5)); pl.rotation_euler = (0, .35, an + math.pi / 2)
         # the Earth gets a belt
         if space:
             u = track((P['whip'], .12), (P['whip'] + .3, 1, 'in'))(t); v = track((P['whip'] + .2, 0), (P['bonk'], 1, 'in'))(t); v = v ** .8
@@ -161,7 +162,7 @@ def build(frames, a={}):
             for o, (p, m3) in zip(belt, wrap(u, v)): o.matrix_world = Matrix.Translation(V(FAR) + Q @ (p - V(FAR))) @ m3.to_4x4()
         else: [setattr(o, 'hide_render', True) for o, _ in bang.r]
         # the snail has waited for 47 versions
-        if k_ == 'drop' or low:
+        if k_ in ('drop', 'desk') or low:
             wk = track((P['live'], .55), (P['live'] + .1, 1.15, 'over'), (P['off'] + .1, 1.15), (P['off'] + .5, .3))(t) if low else .5; dr = track((P['off'] + .1, 0), (P['off'] + .8, 1))(t); lk = V(0, PY - .6, PZ + .6) if low and t < P['oh'] else V(-.05, PY + 1, 3.2) if low and t < P['off'] else V(.2, PY - 8, 2.8)
             SN.pose(t, at=V(-1.36, PY - .55, PZ), turn=.3 if low else .35, up=.5 - .7 * dr, look=tuple(lk), lids=wk, tall=1.55 - .75 * dr if low and t > P['live'] else 1.1, bow=(.1 * dr, -.1 * dr)); SN.body.matrix_world = SN.w @ Matrix.Scale(1.5, 4)
         cam.set(t)

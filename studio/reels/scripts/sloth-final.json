@@ -8,12 +8,19 @@
  "hook": "My web designer said|the last one was final",
  "problem": "We are on version 47 of our website and nothing is online.",
  "seen": "A sloth stands on a sky-high tower of 47 'final' versions, adds one comma, the tower falls round the whole Earth and its last page lands on the publish key: online at last, until he sees the typo WELCMOE and takes it offline again.",
- "marks": {},
+ "marks": {
+  "hook": 9,
+  "clear": 9,
+  "funny": 9,
+  "wow": 9,
+  "sound": 8,
+  "moves": 9
+ },
  "hush": [
   [
    "comma",
-   0.62,
-   1.0
+   0.56,
+   1.26
   ],
   [
    "land",
@@ -39,7 +46,7 @@
    "to": 1.06,
    "before": 0.12,
    "after": 0.03,
-   "big": "VERSION 47",
+   "big": "final_47",
    "bigSub": "of a website that is|still not online"
   },
   {
@@ -50,9 +57,14 @@
    "from": 1.48,
    "to": 2.47,
    "before": 0.0,
-   "after": 1.0,
+   "after": 0.4,
    "say": "Forty-seven.",
    "sayAt": 1246
+  },
+  {
+   "id": "desk",
+   "cut": true,
+   "sec": 0.82
   },
   {
    "id": "moon",
@@ -74,13 +86,13 @@
    "from": 7.04,
    "to": 7.5,
    "before": 0.06,
-   "after": 0.56,
+   "after": 0.8,
    "say": "comma.",
    "sayAt": 1246,
    "notes": [
     {
      "text": "+1 comma",
-     "at": 0.5,
+     "at": 0.45,
      "y": 420,
      "size": 110,
      "tilt": -4
@@ -124,7 +136,7 @@
    "before": 0.22,
    "after": 0.42,
    "say": "Oh.",
-   "sayAt": 480
+   "sayAt": 400
   },
   {
    "id": "typo",
@@ -145,10 +157,10 @@
    "card": true,
    "notes": [
     {
-     "text": "Version 48",
+     "text": "final_48",
      "at": 1.85,
-     "y": 1190,
-     "size": 110,
+     "y": 1130,
+     "size": 84,
      "tilt": -3
     }
    ]
