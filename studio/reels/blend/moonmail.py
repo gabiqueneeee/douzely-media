@@ -40,10 +40,11 @@ def build(frames, a={}):
     def garden():
         one('ground', [(-90, -40, 0), (90, -40, 0), (90, 120, 0), (-90, 120, 0)], [(0, 1, 2, 3)], mat('#58a83e', .9)); grass([(-7 + 14 * rnd(i), -2.2 + 11 * rnd(i + 40)) for i in range(170) if not (abs(-7 + 14 * rnd(i)) < 1.3 and rnd(i + 40) < .4)], mat('#6dbb48', .8), .22); [tree((x, y, 0), k, c, i) for i, (x, y, k, c) in enumerate(((-4.6, 9, 1.4, '#3f9a3a'), (6.4, 10, 1.6, '#4aa53f'), (-8, 13, 1.7, '#358c36'), (10, 15, 1.8, '#3f9a3a')))]
         [box((.24, .08, 1.0), (-8 + .55 * i, 8.4, .5), mat('#fffaf0', .6), .05) for i in range(30) if not 15 < i < 20]; box((16, .06, .12), (0, 8.5, .62), mat('#fffaf0', .6), .02)
+    def chair():
         W = mat('#a8653a', .5); bk = box((2.15, .1, 3.0), up_(0, 1.5) + V(0, .1, 0), W, .05, (-LEAN, 0, 0)); [box((.29, .06, 2.86), up_(-.87 + .29 * i, 1.5) + V(0, .04, 0), mat('#fff7ea' if i % 2 else '#f2a51a', .8), .02, (-LEAN, 0, 0)) for i in range(7)]
         box((1.7, 2.3, .12), (0, CH.y - .75, .46), W, .05); [box((.24, 2.2, .06), (-.72 + .29 * i, CH.y - .75, .54), mat('#fff7ea' if i % 2 else '#f2a51a', .8), .02) for i in range(6)]; [box((.12, .12, .46), (.75 * d, CH.y - .75 + .95 * e, .22), W, .03) for d in (-1, 1) for e in (-1, 1)]
         tube(.42, .06, (1.55, -.35, .72), mat('#fffaf0', .5), bevel=.02); tube(.05, .7, (1.55, -.35, .36), mat('#fffaf0', .5), bevel=.01)
-    _, GA = new(garden); fl = empty('flower', None, (-1.5, -1.7, 0)); st = hang(hose('stem', mat('#3f9a3a', .6), 8), fl); lay(st, [(0, 0, 0), (.03, 0, .5), (0, 0, .95)], (.03,)); fh = empty('fh', fl, (0, 0, .98)); hang(ball(.12, (0, -.03, 0), mat('#ffc928', .5)), fh); PT = []
+    _, GA = new(garden); _, CHR = new(chair); fl = empty('flower', None, (-1.5, -1.7, 0)); st = hang(hose('stem', mat('#3f9a3a', .6), 8), fl); lay(st, [(0, 0, 0), (.03, 0, .5), (0, 0, .95)], (.03,)); fh = empty('fh', fl, (0, 0, .98)); hang(ball(.12, (0, -.03, 0), mat('#ffc928', .5)), fh); PT = []
     for i in range(8): an = i * math.pi / 4; e = empty('pet', fh); e.rotation_euler = (0, an, 0); q = blob('petal', [('b', (0, 0, .24), (.1, .035, .16))], mat('#ff7ab0', .5), .02, 3) if not i else twin(PT[0].children[0]); hang(q, e); PT.append(e)
     GA += [st] + [x for x in fh.children_recursive if x.type != 'EMPTY']
     drink = empty('drink', None, (1.55, -.35, .75)); _, DK = new(lambda: [hang(o, drink) for o in (mug.lathe('gl', [(0, 0), (.12, 0), (.17, .42)], mat('#ff9a3a', .1, 0, .1), 32), tube(.165, .01, (0, 0, .4), mat('#ffb95a', .1), bevel=0), tube(.018, .6, (.05, 0, .42), mat('#de3321', .4), (0, .25, 0), .004))]); GA += DK
@@ -90,7 +91,7 @@ def build(frames, a={}):
     E = Planet(tuple(LU + V(-13, 62, 11)), r=7.5, stars=2); EA = [o for o in E.all if o not in E.stars and o is not E.moon and o not in E.moon.children[:]] ; HID = [E.moon, *E.moon.children, *E.stars, *[o for o, _ in E.ring.r]]; LET = [hang(box((.42, .02, .28), (0, 0, 0), mat('#fff6e2', .7), .01), empty('le')), ]; le = LET[0].parent; LET += [hang(one('lf', [(-.21, -.014, .14), (.21, -.014, .14), (0, -.03, -.03)], [(0, 2, 1)], mat('#ead9b8', .7)), le), hang(mug.heart('ls', .045, mat('#de3321', .4), .3), le)]; LET[2].location = (0, -.035, -.02)
     # light
     sun = light((-7, -9, 11), (0, 1, 1), 2600, 2.4, '#fff1d6'); fil = light((7, -7, 5), (0, 0, 1.5), 260, 5, '#dfeaff'); bak = light((2, 9, 8), (0, 0, 2), 700, 3, '#ffffff'); red = light((0, -6, 1.2), (0, 0, 2), 1, 3, '#ff9a5a'); skyl = light((-46, 12, 24), (4, 66, 42), 1, 22, '#ffdcae')
-    ms = light(LU + V(-9, -9, 9), LU + V(0, 0, 1), 2300, 1.5, '#fff6e4'); mf = light(LU + V(5, -7, 3.2), LU + V(1.2, 0, 1.2), 420, 2.5, '#8fb4ff'); mb = light(LU + V(3, 8, 7), LU + V(0, 0, 1.6), 500, 2.5, '#bcd2ff')
+    ms = light(LU + V(-9, -9, 9), LU + V(0, 0, 1), 2300, 1.5, '#fff6e4'); mf = light(LU + V(5, -7, 3.2), LU + V(1.2, 0, 1.2), 640, 2.5, '#8fb4ff'); mb = light(LU + V(3, 8, 7), LU + V(0, 0, 1.6), 500, 2.5, '#bcd2ff')
     farl = light(LU + V(-30, 44, 34), LU + V(9, 72, 10), 60000, 16, '#ffe6c4')
     HP = V(-.3, -.1, 3.2)  # where she stands in the chimney
     fly = track((P['go'], 0), (P['go'] + .35, 1.3, 'in'), (P['space'], 27, 'in')); quake = lambda t: .05 * cl((t - P['launch']) * 9) if t >= P['launch'] else 0
@@ -101,7 +102,7 @@ def build(frames, a={}):
     def c3(t): u = t - P['shade']; return dict(at=V(-1.15 + .12 * u, -4.2 + .25 * u, .5), look=V(-.35, .3, 1.95), lens=31, roll=-.09)
     def c4(t): u = t - P['fleet']; return dict(at=V(0, -5.2, .7), look=V(0, 20, 14.6 + .3 * u), lens=25, roll=.04 - .03 * u)
     def c5(t): u = t - P['face']; p = V(0, .55, 1.98); return dict(at=V(.05, -7.5, 2.0), look=V(0, .4, 1.6).lerp(p, cl(u / .1)), lens=crash(t, P['face'] + .02, 40, 168, .1))
-    def c6(t): u = t - P['rain']; return dict(at=V(-.6 - .3 * u, -10.6 - .8 * u, 2.6 + .5 * u), look=V(.75, 3, 2.6 + .35 * u), lens=35, roll=.03 * math.sin(t * 9))
+    def c6(t): u = t - P['rain']; return dict(at=V(-.6 - .3 * u, -10.6 - .8 * u, 2.6 + .5 * u), look=V(1.1, 3, 2.25 + .35 * u), lens=41, roll=.03 * math.sin(t * 9))
     def c7(t): u = t - P['launch']; z = alt(t); return dict(at=V(-1.2, -11.5, 1.5 + .1 * z), look=V(1.0, 4.5, 2.9 + min(z * .9, 21)), lens=36 + 12 * cl(u - .4), roll=-.05 * u)
     def c8(t): u = t - P['space']; return dict(at=LU + V(-.2 + .2 * u, -9.4 + .25 * u, 1.55), look=LU + V(.35, 3, 2.35), lens=37)
     def c9(t): u = t - P['knock']; return dict(at=LU + V(.25, -5.1 + .15 * u, 2.0), look=LU + V(.16, 0, 1.92), lens=44 + 2 * u, roll=.02)
@@ -126,7 +127,7 @@ def build(frames, a={}):
         elif t < P['launch']: u = t - P['rain']; R.pose(t, at=HOME + HP + V(shiver(t, .02, 13), 0, -.12), look=(0, .3), lids=1.15, pupil=.5, mouth=.7 + .2 * math.sin(t * 30), wide=.9, brow=1.2, frown=-.6, ear=((.5 + .3 * math.sin(t * 21), .1), (.5 + .3 * math.sin(t * 21 + 1), .1)), tremble=1, legs=False, awake=True, hands=(dict(at=HOME + HP + V(-1.0, -.4, 1.9 + .3 * math.sin(t * 22)), way=(-.2, -.2, 1)), dict(at=HOME + HP + V(1.0, -.4, 1.9 - .3 * math.sin(t * 22)), way=(.2, -.2, 1))))
         elif gd: HL = V(H.location); R.pose(t, at=HL + HP, look=(0, .1), lids=.95, smile=1, mouth=.45, brow=.9, ear=((.15, .1 - .9 * cl(z)), (.15, .1 - .9 * cl(z))), up=1 - .0 * cl(z), tremble=.8, legs=False, awake=True, hands=(dict(at=HL + HP + V(-.62, -.72, 1.42), way=(.2, -1, -.2)), dict(at=HL + HP + V(.95, -.5, 2.1 + .15 * math.sin(t * 17)), way=(.2 * math.sin(t * 17), -.2, 1))))
     def pose(t):
-        gd = t < P['space']; ld = not gd; dk = dark(t); [setattr(o, 'hide_render', not gd) for o in GA]; [setattr(o, 'hide_render', not ld) for o in MO + EA]; [setattr(o, 'hide_render', True) for o in HID]
+        gd = t < P['space']; ld = not gd; dk = dark(t); [setattr(o, 'hide_render', not gd) for o in GA]; [setattr(o, 'hide_render', t >= P['rain']) for o in CHR]; [setattr(o, 'hide_render', not ld) for o in MO + EA]; [setattr(o, 'hide_render', True) for o in HID]
         E.set(t, 1e9); [setattr(o, 'hide_render', True) for o in HID + ([] if ld and t < P['knock'] else EA)]; E.sun.hide_render = E.rim.hide_render = not (ld and t < P['knock']); E.sun.data.energy = 46000; E.rim.data.energy = 20000
         for l, on in ((sun, gd), (fil, gd), (bak, gd), (ms, ld), (mf, ld), (mb, ld)): l.hide_render = not on
         sun.data.energy = 2600 * (1 - .9 * dk); fil.data.energy = 260 * (1 - .3 * dk); bak.data.energy = 700 * (1 - .72 * dk); farl.hide_render = not t >= P['rise'] - .1; red.hide_render = not P['launch'] <= t < P['space']; red.data.energy = 420; skyl.hide_render = not P['fleet'] <= t < P['face']; skyl.data.energy = 170000
@@ -138,13 +139,13 @@ def build(frames, a={}):
             if i == 0:
                 R0 = NOSE; u = (t - P['hit']) / .1; w = V(.26, 1, -.2); p = R0 - w * .42 * max(0, -u); wob = .25 * math.exp(-max(0, t - P['hit']) * 7) * math.sin((t - P['hit']) * 60) * (u > 0); on = t < P['rain']
             else:
-                p1, w = ends[i - 1]; v = t - thunk(P, i - 1); p = p1 + V(-.5 * w.x, -7, 1.6) * max(0, -v / .13); wob = .3 * math.exp(-max(0, v) * 9) * math.sin(v * 70) * (v > 0); on = P['ten'] <= t < P['rain'] and v > -.13
+                p1, w = ends[i - 1]; v = t - thunk(P, i - 1); p = p1 + V(-.5 * w.x, -7, 1.6) * max(0, -v / .13); wob = .3 * math.exp(-max(0, v) * 9) * math.sin(v * 70) * (v > 0); on = P['ten'] <= t < P['rain'] and v > -.13 and not (i in (5, 8) and P['shade'] <= t < P['face'])
             [setattr(o, 'hide_render', not on) for o in e.children]; k = .84 if i == 0 else .8; m = aim(p, w, (.1, 0, 1)) @ Matrix.Rotation(wob, 4, 'X') @ Matrix.Diagonal((k, k, k, 1)) @ Matrix.Translation((0, -.6 if i == 0 else -.56, 0)); e.matrix_world = m
         v = t - thunk(P, 8); drink.rotation_euler = (0, 0, 0) if v < 0 else (-7 * v, 5 * v, 3 * v); drink.location = (1.55, -.35, .75) if v < 0 else V(1.55, -.35, .75) + V(1.2 * v, 3.4 * v, 3.6 * v - 4.9 * v * v)
         [setattr(o, 'hide_render', o.hide_render or t >= P['shade']) for o in DK]; cls = track((P['shade'] + .3, 0), (P['shade'] + .8, 1))(t); [setattr(e, 'scale', (1 - .35 * cls, 1 + cls, 1 - .3 * cls)) for e in PT]; [setattr(e, 'rotation_euler', (0, i * math.pi / 4 * (1 - .8 * cls) - (.8 * cls * (0 if i < 4 else 2 * math.pi) - 0), 0)) for i, e in enumerate(PT)]; fl.rotation_euler = (.05 * math.sin(t * 2), .06 * math.sin(t * 1.7) + .4 * cls, 0)
         # mail
         FK.o.hide_render = not (P['fleet'] <= t < P['face'] or P['rain'] <= t < P['knock'] or t >= P['rise'] - .1); [setattr(o, 'hide_render', not (P['fleet'] <= t < P['face'] or t >= P['rise'] - .05)) for o in SH]
-        if P['fleet'] <= t < P['face']: FK.set(*fleet(t, P['fleet'], 4, 3.5, 420)); u = t - P['fleet']; B.location = (0, 66 - 5.5 * u, 42 - 1.4 * u); B.rotation_euler = (.42, .03 * math.sin(t * 2), 0); B.scale = (1.65,) * 3; [e.set(0, -.35, .75 + .2 * math.sin(t * 2), .15, .3, 1.2) for e in eyes]
+        if P['fleet'] <= t < P['face']: FK.set(*fleet(t, P['fleet'], 4, 3.5, 420)); u = t - P['fleet']; B.location = (0, 70 - 13 * u, 44 - 7.2 * u); B.rotation_euler = (.42, .03 * math.sin(t * 2), 0); B.scale = (1.65,) * 3; [e.set(0, -.35, .75 + .2 * math.sin(t * 2), .15, .3, 1.2) for e in eyes]
         elif P['rain'] <= t < P['launch']:
             u = t - P['rain']; q_ = np.maximum(0, when - u); z_ = pz + 26 * q_ + 6 * q_ * q_; k = np.where(q_ > 0, 1, 0); FK.set(np.stack([px + 2.2 * q_ * (r[:, 5] - .5), py, z_], -1), eul(-1.2 * (1 - k) + (r[:, 3] - .5) * 1.4 + 9 * q_ * (r[:, 7] - .5), (r[:, 4] - .5) * 1.2 + 7 * q_ * (r[:, 8] - .5), 6.28 * r[:, 5]), .95 + .5 * r[:, 6], np.sin(t * 20 + row) * np.minimum(1, q_ * 4))
         elif t < P['space']:
