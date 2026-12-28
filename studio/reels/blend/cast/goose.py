@@ -44,7 +44,7 @@ class Goose(Toy):
         if look is None: ey = ep = 0
         elif len(look) == 2: ey, ep = look
         else: d = H.inverted() @ V(look) - V(0, -.3, .1); ey, ep = math.atan2(d.x, max(.05, -d.y)), math.atan2(d.z, math.hypot(d.x, d.y))
-        o = cl(lids * (1 - (0 if awake else blink(t, seed=s.SEED))), 0, 1.15); [e.set(ey, ep, o, tilt, low, pupil) for e in s.eyes]; [b.set(brow, frown) for b in s.brows]; m = cl(mouth); s.upper.rotation_euler = (-.24 * m, 0, 0); s.lower.rotation_euler = (.04 + .62 * m, 0, 0); s.throat.scale = (.115, .07, .06 + .07 * m); s.throat.location = (0, -.27 + .0 * m, -.12 - .03 * m); s.tuft.rotation_euler = (.12 * math.sin(t * 3.1), .16 * math.sin(t * 2.3 + 1), 0)
+        o = cl(lids * (1 - (0 if awake else blink(t, seed=s.SEED))), 0, 1.15); [e.set(ey, ep, o, tilt, low, pupil) for e in s.eyes]; [b.set(cl(brow, -1.5, 1.4) * .62, frown) for b in s.brows]; m = cl(mouth); s.upper.rotation_euler = (-.24 * m, 0, 0); s.lower.rotation_euler = (.04 + .62 * m, 0, 0); s.throat.scale = (.115, .07, .06 + .07 * m); s.throat.location = (0, -.27 + .0 * m, -.12 - .03 * m); s.tuft.rotation_euler = (.12 * math.sin(t * 3.1), .16 * math.sin(t * 2.3 + 1), 0)
         for i, d in enumerate((-1, 1)):
             sh = Bs @ V(s.SHO[0] * d, *s.SHO[1:]); h = wings[i]
             if h is None: h = dict(at=Bs @ V(.55 * d, .2 + .02 * math.sin(t * 1.9 + i), .36), way=Bs.to_3x3() @ V(-.12 * d, .75, -.35), up=Bs.to_3x3() @ V(d, .1, .3), bend=Bs.to_3x3() @ V(d, -.4, .2), long=.5)

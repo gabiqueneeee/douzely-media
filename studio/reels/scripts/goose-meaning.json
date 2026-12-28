@@ -1,0 +1,24 @@
+{
+ "business": "bestbits", "format": "beats", "film": true, "blend": "meaning", "loop": true, "endSeconds": 0,
+ "hook": "The robot cut my best|moment mid-sentence",
+ "problem": "The robot cut my best moment in the middle of the sentence.",
+ "seen": "A goose with headphones is about to reveal the meaning of life to the kneeling animals and the planets, but a delighted little robot with scissors cuts him off every time, in the end it cuts the video itself in two and he holds the halves together with his feet.",
+ "marks": {"hook": 8, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "hush": [["look", 0.0, 0.5]],
+ "hookFrom": "sky", "hookTo": "space",
+ "end": "A person chooses every cut.|Three clips free, from your episode.",
+ "beats": [
+  {"id": "eye", "cut": true, "voice": "v_goose2", "gain": 2.9, "from": 0.12, "to": 0.92, "before": 0.14, "after": 0.04, "big": "HOUR 3", "bigSub": "of my podcast", "say": "The meaning...", "sayAt": 1246},
+  {"id": "sky", "cut": true, "voice": "v_goose2", "gain": 2.5, "from": 1.92, "to": 2.6, "before": 0.3, "after": 0.12, "say": "of life...", "sayAt": 1246},
+  {"id": "neck", "cut": true, "sec": 0.7},
+  {"id": "space", "cut": true, "voice": "v_goose2", "gain": 1.9, "from": 3.72, "to": 4.12, "before": 0.62, "after": 0.0, "chop": 1, "say": "IS—", "sayAt": 1246},
+  {"id": "snip", "cut": true, "sec": 0.4, "impact": 2},
+  {"id": "bye", "cut": true, "voice": "v_editor1", "gain": 2.2, "from": 0.42, "to": 1.5, "before": 0.0, "after": 0.02},
+  {"id": "again", "cut": true, "voice": "v_goose2", "gain": 2.7, "from": 5.3, "to": 6.32, "before": 0.1, "after": 0.0, "chop": 1, "say": "The meaning of life is—", "sayAt": 1246},
+  {"id": "bye2", "cut": true, "voice": "v_editor1", "gain": 2.2, "from": 0.84, "to": 1.44, "before": 0.0, "after": 0.0, "chop": 1},
+  {"id": "look", "cut": true, "sec": 0.95},
+  {"id": "hide", "cut": true, "voice": "v_goose2", "gain": 1.9, "from": 7.28, "to": 8.52, "before": 0.12, "after": 0.05, "say": "The meaning of life...", "sayAt": 1246},
+  {"id": "cut", "cut": true, "sec": 0.95},
+  {"id": "end", "cut": true, "voice": "v_goose2", "gain": 2.5, "from": 9.12, "to": 10.3, "before": 1.6, "after": 0.0, "chop": 1, "say": "It... is—", "sayAt": 1246, "card": true, "urlFrom": 0.7}
+ ]
+}
