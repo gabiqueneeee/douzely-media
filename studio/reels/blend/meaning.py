@@ -82,7 +82,7 @@ def build(frames, a={}):
         N.pose(t, at=(0, -2.7, .0), turn=math.pi, up=1 - b, tall=1.1 - .5 * b, bow=(0, -.15 * b), look=(0, .4, 2.6))
     def neckline(o, pts, r): lay(o, pts, r)
     def pose(t):
-        w = where(t); [hide(v, k != w) for k, v in sets.items()]; [hide(v, k != w) for k, v in lamps.items()]; hide(eart + E.stars, w != 'space'); hide(crowd, not (P['sky'] <= t < P['neck'] or P['again'] <= t < P['bye2'])); G.show(w != 'pop'); ew['Emission Strength'].default_value = 0; m = F.loud(t); u = 0
+        w = where(t); [hide(v, k != w) for k, v in sets.items()]; [hide(v, k != w) for k, v in lamps.items()]; hide(eart + E.stars, w != 'space'); hide(crowd, not (P['sky'] <= t < P['neck'] or P['again'] <= t < P['bye2'])); G.show(w != 'pop'); hide([o for o, _ in E.ring.r], True); ew['Emission Strength'].default_value = 0; m = F.loud(t); u = 0
         big.show(w == 'void' and t < P['open'] + .12); R.show(w == 'pop' or P['snip'] <= t < P['bye'] or P['again'] + .7 < t < P['bye2'] or t > P['over'] - 1.0, True); hide(tower and [tower], w != 'high')
         if w == 'room':
             c = (*hexc('#ffc23a'), ); sky(hexc('#ff9d1a'), hexc('#ffd76a'), 1., hexc('#fff0dc'), .32); first = t < P['sky']; ag = t >= P['again']; q = t - P['again']; rise = 0 if first else track((P['sky'], .1), (P['sky'] + .4, .85, 'over'), (P['neck'], 1.05))(t) if not ag else 0

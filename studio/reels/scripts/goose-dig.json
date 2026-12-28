@@ -1,0 +1,24 @@
+{
+ "business": "bestbits", "format": "beats", "film": true, "blend": "dig", "loop": true, "endSeconds": 0,
+ "hook": "My podcast is 3 hours long.|Nobody hears the good bit.",
+ "problem": "My episode is three hours long and nobody hears the good minute.",
+ "seen": "A goose talks into his microphone while ivy eats his guest, an ice age comes, a dinosaur falls asleep and the Earth falls asleep, a million years later a mole digs up the recording, presses play and hears that all of that was only the intro.",
+ "marks": {"hook": 8, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "hush": [["press", 0.36, 0.86], ["intro", 0.0, 0.12]],
+ "hookFrom": "talk", "hookTo": "ice",
+ "end": "We cut your podcast into short clips.|The first three are free.",
+ "beats": [
+  {"id": "yap", "cut": true, "voice": "v_goose3", "gain": 3.6, "from": 0.1, "to": 0.98, "before": 0.07, "after": 0.04, "big": "3 HOURS", "bigSub": "and one good minute", "say": "So, um,", "sayAt": 1246},
+  {"id": "talk", "cut": true, "voice": "v_goose3", "gain": 2.0, "from": 1.14, "to": 1.6, "before": 0.1, "after": 0.42, "say": "anyway,", "sayAt": 1246},
+  {"id": "ivy", "cut": true, "voice": "v_goose3", "gain": 3.0, "from": 2.44, "to": 3.14, "before": 0.12, "after": 0.24, "say": "and I said,", "sayAt": 1246},
+  {"id": "ice", "cut": true, "voice": "v_goose3", "gain": 3.4, "from": 3.57, "to": 4.63, "before": 0.06, "after": 0.08, "say": "and then HE said,", "sayAt": 1246, "notes": [{"text": "HOUR 2: ice age", "at": 0.02, "y": 330, "size": 84, "tilt": -3}]},
+  {"id": "dino", "cut": true, "voice": "v_goose3", "gain": 3.4, "from": 4.7, "to": 5.06, "before": 0.95, "after": 0.1, "say": "you know,", "sayAt": 1246, "impact": 2, "notes": [{"text": "HOUR 3: dinosaurs", "at": 0.07, "y": 330, "size": 74, "tilt": 3}]},
+  {"id": "sleep", "cut": true, "voice": "v_goose3", "gain": 2.6, "from": 5.2, "to": 5.9, "before": 0.04, "after": 0.42, "say": "so I said,", "sayAt": 1246},
+  {"id": "earth", "cut": true, "voice": "v_goose3", "gain": 2.4, "from": 6.42, "to": 7.4, "before": 0.12, "after": 0.3, "say": "um, no.", "sayAt": 1246},
+  {"id": "sand", "cut": true, "sec": 1.5, "notes": [{"text": "A million years later", "at": 0.03, "y": 330, "size": 72, "tilt": -2}]},
+  {"id": "blow", "cut": true, "sec": 0.95},
+  {"id": "press", "cut": true, "voice": "v_goose3", "gain": 1.6, "from": 8.5, "to": 9.06, "before": 0.86, "after": 0.2, "say": "Anyway.", "sayAt": 1246},
+  {"id": "intro", "cut": true, "voice": "v_goose3", "gain": 1.6, "from": 10.22, "to": 11.12, "before": 0.12, "after": 0.42, "say": "That was the intro.", "sayAt": 1246},
+  {"id": "end", "cut": true, "voice": "v_goose3", "gain": 3.6, "from": 12.17, "to": 13.72, "before": 0.62, "after": 0.42, "say": "So. Chapter one.", "sayAt": 1246, "card": true, "urlFrom": 0.8}
+ ]
+}
