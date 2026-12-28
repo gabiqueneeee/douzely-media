@@ -68,7 +68,7 @@ def build(frames, a={}):
     clo = V(0, -300.95, 0)
     where = lambda t: 'room' if t < P['earth'] else 'space' if t < P['sand'] else 'des'
     tT = HOST + V(0, 0, .5)
-    def c_yap(t): return dict(at=V(-.02, -2.02 - .3 * math.exp(-t * 14), 2.2), look=V(.18, 0, 2.2), lens=19, roll=.1 - .1 * t)
+    def c_yap(t): return dict(at=V(-.02, -2.02 - .3 * math.exp(-t * 14), 2.2), look=V(.18, 0, 2.5), lens=19, roll=.1 - .1 * t)
     def c_talk(t): u = t - P['talk']; return dict(at=V(-.05 - .12 * u, -7.6 + .4 * u, 2.1), look=V(-.05, .2, 1.95), lens=36)
     def c_ivy(t): u = t - P['ivy']; return dict(at=V(-1.35 + .25 * u, -3.7 + .5 * u, 1.5), look=V(HOST.x + .15, 0, 1.4), lens=36, roll=-.05 + .05 * u)
     def c_ice(t): u = t - P['ice']; return dict(at=V(.1, -7.0 + .35 * u, 1.75), look=V(0, .2, 2.15), lens=36, roll=.03)
