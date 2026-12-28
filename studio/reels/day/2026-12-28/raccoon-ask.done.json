@@ -1,0 +1,22 @@
+{
+ "reel": "raccoon-ask",
+ "file": "m/reels/raccoon-ask-1.mp4",
+ "made": "2026-12-28",
+ "business": "mendmyapp",
+ "hook": "A stranger can ask my|database for everything",
+ "title": "May I have everything, please?",
+ "text": "22 cannons, a steel gate, one very polite question. He only wanted the yoghurt.\n\nWhen a rule is missing, a stranger can ask your app’s database directly and gets every row. The free check shows you, table by table, who can read, add, change and delete.\n\nWhat would your database say?",
+ "link": "https://mendmyapp.douzely.com",
+ "tags": "#vibecoding #supabase #buildinpublic #3danimation",
+ "ai_pictures": false,
+ "posted": {},
+ "clean_sound": "studio/reels/scripts/raccoon-ask.clean.flac",
+ "marks": {
+  "hook": 9,
+  "clear": 9,
+  "funny": 9,
+  "wow": 9,
+  "sound": 8,
+  "moves": 9
+ }
+}
