@@ -1,0 +1,22 @@
+{
+ "business": "mendmyapp", "format": "beats", "film": true, "blend": "locks", "loop": true, "endSeconds": 0,
+ "hook": "My app has a login page,|so my data is safe",
+ "problem": "My app has a login page, so I thought nobody could read my customers' data.",
+ "seen": "A gigantic, furious door with nine locks and lasers fights a polite raccoon armed with one spoon, then the camera turns and there is no wall at all, so he walks round it, takes the customer list and a yoghurt, and the door still believes that nobody got in.",
+ "marks": {"hook": 0, "clear": 0, "funny": 0, "wow": 0, "sound": 0, "moves": 0},
+ "hush": [["face", 0.0, 0.42], ["end", 0.0, 0.16]],
+ "hookFrom": "locks", "hookTo": "case",
+ "end": "Built an app with AI?|Check who can read its data. Free.",
+ "beats": [
+  {"id": "door", "cut": true, "voice": "v_door1", "gain": 3.4, "from": 0.2, "to": 1.24, "before": 0.12, "after": 0.05, "big": "9 LOCKS", "bigSub": "on my app’s login page", "say": "NOBODY...", "sayAt": 1246},
+  {"id": "locks", "cut": true, "voice": "v_door1", "gain": 3.8, "from": 1.32, "to": 2.27, "before": 0.0, "after": 0.05, "say": "gets in!", "sayAt": 1246},
+  {"id": "small", "cut": true, "sec": 1.25},
+  {"id": "case", "cut": true, "sec": 1.4, "notes": [{"text": "His weapon: 1 spoon", "at": 0.45, "y": 330, "size": 66, "tilt": -3}]},
+  {"id": "grow", "cut": true, "voice": "v_door1", "gain": 3.0, "from": 4.62, "to": 6.3, "before": 0.0, "after": 0.0, "yell": "HA HA HA!", "yellAt": 1120, "lines": true},
+  {"id": "face", "cut": true, "sec": 0.95, "lines": true, "linesTo": 0.13},
+  {"id": "turn", "cut": true, "sec": 2.1},
+  {"id": "walk", "cut": true, "voice": "v_raccoon2", "gain": 3.0, "from": 0.12, "to": 0.92, "before": 0.45, "after": 0.35, "say": "Good evening.", "sayAt": 1180},
+  {"id": "take", "cut": true, "voice": "v_raccoon2", "gain": 1.9, "from": 2.33, "to": 3.14, "before": 0.5, "after": 0.3, "say": "Thank you.", "sayAt": 1180},
+  {"id": "end", "cut": true, "voice": "v_door1", "gain": 2.1, "from": 7.45, "to": 9.2, "before": 0.2, "after": 1.05, "say": "Nobody gets in.", "sayAt": 1165, "card": true}
+ ]
+}
