@@ -101,7 +101,7 @@ def build(frames, a={}):
     def c_wave(t): h = V(0, RY, 1.78); return dict(at=(.1, RY + 7.2, 1.2), look=h + V(0, 0, .02), lens=crash(t, P['wave'] + .02, 34, 92, .1))
     def c_earth(t): u = (t - P['earth']) / 2.15; b = V(FAR); return dict(at=b + V(0, -14.4 + 1.2 * u, .6), look=b + V(0, 0, .75), lens=38, roll=-.05 + .08 * u)
     def c_hand(t): u = (t - P['hand']) / 2.3; return dict(at=V(.5, RY + 6.2, HH + 1.95).lerp(V(.2, RY + 4.7, HH + 1.6), _e(u)), look=V(0, RY, HH + .42), lens=mix(48, 58, _e(u)))
-    def c_end(t): u = (t - P['end']) / 2.9; return dict(at=V(.45, RY - 7.2, HH + 1.0).lerp(V(.2, RY - 6.5, HH + .95), u), look=V(0, 0, HH + 3.75), lens=27)
+    def c_end(t): u = (t - P['end']) / 2.9; return dict(at=V(.45, RY - 7.2, HH + 1.0).lerp(V(.2, RY - 6.5, HH + .95), u), look=V(0, 0, HH + 5.35), lens=27)
     cam = Cam([(0, c_hello), (P['bell'], c_bell), (P['please'], c_please), (P['gate'], c_gate), (P['course'], c_course), (P['burst'], c_burst), (P['wave'], c_wave), (P['earth'], c_earth), (P['hand'], c_hand), (P['end'], c_end)], [(.06, 2.0, .4), (P['ding'], .1, .1), (P['open'], 1.6, .6), (P['burst'], 3.0, .6), (P['burst'] + .5, 1.4, .5), (P['wave'] + .1, 1.2, .9), (P['shout'], 1.6, .6), (P['hat'], .7, .2), (P['tray'] + .4, .4, .2), (P['over'] - .5, .5, .5)])
     pj = [(q, w) for q, w in ((jet, 1), (jet2, 2))]; T0 = {}
     for q, w in pj:
