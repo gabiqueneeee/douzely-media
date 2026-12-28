@@ -3,7 +3,7 @@ from shopprops import *
 def ico(k=2): b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=k, radius=1); v = np.array([tuple(q.co) for q in b.verts], np.float32); f = [[q.index for q in p.verts] for p in b.faces]; b.free(); return v, f
 def put(o, P): o.data.vertices.foreach_set('co', np.asarray(P, np.float32).ravel()); o.data.update()
 class Drops:  # hundreds of balls in one mesh. set(places n x 3, sizes n or n x 3)
-    def __init__(s, n, m, k=2): s.n = n; s.v, f = ico(k); q = len(s.v); s.o = one('drops', [(0, 0, 0)] * (n * q), [tuple(i * q + j for j in p) for i in range(n) for p in f], m, True)
+    def __init__(s, n, m, k=3): s.n = n; s.v, f = ico(k); q = len(s.v); s.o = one('drops', [(0, 0, 0)] * (n * q), [tuple(i * q + j for j in p) for i in range(n) for p in f], m, True)
     def set(s, P, S):
         P, S = np.asarray(P, np.float32), np.asarray(S, np.float32); S = np.repeat(S[:, None], 3, 1) if S.ndim == 1 else S; k = len(P); A = np.zeros((s.n, len(s.v), 3), np.float32); A[:] = (0, 0, -900); A[:k] = P[:, None] + s.v[None] * S[:, None]; put(s.o, A)
 class Fly:  # numbers for things that are thrown: from one place, each with its own way

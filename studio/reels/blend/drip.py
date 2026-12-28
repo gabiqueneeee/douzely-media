@@ -19,7 +19,7 @@ def build(frames, a={}):
     K = cat.make(); K.all(); L = Lab(); T = Phone(); Fi = Fish(); jury = [Fish(c, f, True) for c, f in (('#ffb703', '#e2261c'), ('#2f86f0', '#ffd23a'), ('#58b947', '#ffb703'), ('#ff7a2a', '#8a5cf0'), ('#ff5fa2', '#2f86f0'))]; CB = clipboard(); cbk = kids(CB); G = Globe()
     # the magnifying glass and what is behind it
     mg = empty('mag'); torus(.3, .035, (0, 0, 0), mat('#17132b', .2), (math.pi / 2, 0, 0), mg); hang(tube(.035, .42, (0, 0, -.52), mat('#e2261c', .35), bevel=.01), mg); hang(tube(.295, .03, (0, .05, 0), mat(cat.FUR, .5), (math.pi / 2, 0, 0), 0), mg); ME = Eye(mg, (0, .06, 0), .255, cat.DEEP, iris='#9be22d', size=.5); mgk = kids(mg)
-    dr = Drops(120, W); mist = Drops(420, W, 1); st1, st2 = Stream(W), Stream(W); sh = Shards(1000, [mat('#ff4a1c', .35), mat('#0e0f1a', .08), mat('#cfe6ff', .05, 0, .2), mat('#3a4a9c', .1)], (PX - .52, PY, TOP + .5), (.6, .12, 1.0)); lab2 = label_(); l2 = kids(lab2)
+    dr = Drops(120, W); mist = Drops(420, W, 3); st1, st2 = Stream(W), Stream(W); sh = Shards(1000, [mat('#ff4a1c', .35), mat('#0e0f1a', .08), mat('#cfe6ff', .05, 0, .2), mat('#3a4a9c', .1)], (PX - .52, PY, TOP + .5), (.6, .12, 1.0)); lab2 = label_(); l2 = kids(lab2)
     with Set() as pud:
         for i, (x, y, r) in enumerate(((.25, -1.2, .3), (-1.3, -1.25, .34), (.85, -.7, .26), (-1.9, -.9, .3), (-.2, -.62, .24), (-1.05, -.72, .2))): b = ball(1, (x, y, TOP), W); b.scale = (r, r * .6, .022)
         b = blob('pool', [('b', (.4 * math.cos(i * 1.3) + .3, .3 * math.sin(i * 1.3) - .2, 0), (.55, .4, .03)) for i in range(7)], W, .03, 3)
@@ -128,7 +128,7 @@ def build(frames, a={}):
         (P['read'], lambda t: dict(at=V(.22, -2.75 + .2 * (t - P['read']), 1.95), look=V(.46, 0, 2.08), lens=35, roll=-.05)),
         (P['hose'], lambda t: dict(at=V(.0, -6.4, 1.7), look=V(.02, 0, 2.0), lens=38, roll=.06)),
         (P['deep'], lambda t: dict(at=O + V(.0, -6.5 + .3 * (t - P['deep']), 1.25), look=O + V(.0, 0, 1.95), lens=38)),
-        (P['sea'], lambda t: dict(at=C + V(.0, -6.9 + .3 * (t - P['sea']), .45), look=C + V(0, 0, .78), lens=41, roll=.04 * math.sin(t * 3))),
+        (P['sea'], lambda t: dict(at=C + V(.0, -6.9 + .3 * (t - P['sea']), .45), look=C + V(0, 0, .95), lens=41, roll=.04 * math.sin(t * 3))),
         (P['quiet'], lambda t: dict(at=V(.12, -5.7 + .25 * (t - P['quiet']), 2.05), look=V(.12, 0, 1.95), lens=39)),
         (P['push'], lambda t: dict(at=V(-.35 + .5 * px(t) * .6, -4.5 + .12 * (t - P['push']), 1.36), look=V(-.2 + .6 * px(t), -.5, 1.74), lens=35)),
         (P['smash'], lambda t: dict(at=V(-.5, -5.0 + .25 * (t - P['smash']), 1.7), look=V(-.42, 0, 1.95), lens=36, roll=-.05)),

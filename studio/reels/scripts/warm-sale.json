@@ -1,0 +1,24 @@
+{
+ "business": "biendit", "format": "beats", "film": true, "blend": "warm", "loop": true, "endSeconds": 0,
+ "hook": "My French shoppers don't|understand my sale",
+ "problem": "My French shoppers don't understand my sale and nobody tells me why.",
+ "seen": "A French shop sign promises a sale that is warm, so a cat inspector turns up the heating until the jumpers burn, the snow turns into a beach, a polite volcano shoots the shop to the Sun, and even the Sun leaves because it is too hot; the cat, glasses fogged, ticks the box: the page is correct.",
+ "marks": {"hook": 8, "clear": 9, "funny": 8, "wow": 9, "sound": 8, "moves": 8},
+ "hush": [["sun", 0.0, 0.34], ["verdict", 0.0, 0.2]],
+ "hookFrom": "sign", "hookTo": "cold",
+ "end": "Real French for your product pages,|by a native speaker.",
+ "beats": [
+  {"id": "oven", "cut": true, "sec": 1.0, "big": "SALE", "bigAt": 330, "bigSub": "“hot sale”, in French"},
+  {"id": "sign", "cut": true, "sec": 1.5, "notes": [{"text": "= a sale that is warm", "at": 0.02, "y": 960, "size": 58}]},
+  {"id": "cold", "cut": true, "voice": "v_cat2", "gain": 3.2, "from": 0.18, "to": 1.4, "before": 0.02, "after": 0.0, "say": "Not warm enough.", "sayAt": 1246},
+  {"id": "knob", "cut": true, "voice": "v_cat2", "gain": 3.4, "from": 2.66, "to": 3.32, "before": 0.12, "after": 0.32, "say": "Warmer.", "sayAt": 1246},
+  {"id": "street", "cut": true, "sec": 1.5},
+  {"id": "toss", "cut": true, "sec": 1.2},
+  {"id": "lava", "cut": true, "sec": 1.65},
+  {"id": "rise", "cut": true, "sec": 1.3, "impact": 3},
+  {"id": "sun", "cut": true, "voice": "v_sun1", "gain": 3.2, "from": 2.5, "to": 3.3, "before": 0.62, "after": 0.05, "say": "Phew.", "sayAt": 1246},
+  {"id": "too", "cut": true, "voice": "v_sun1", "gain": 3.4, "from": 4.14, "to": 5.15, "before": 0.05, "after": 0.4, "say": "Too hot for me.", "sayAt": 1246},
+  {"id": "verdict", "cut": true, "voice": "v_cat2", "gain": 3.0, "from": 4.84, "to": 5.68, "before": 0.28, "after": 0.5, "say": "It is warm.", "sayAt": 1246, "notes": [{"text": "They meant: best sellers", "at": 0.02, "y": 296, "size": 58}]},
+  {"id": "end", "cut": true, "voice": "v_cat2", "gain": 3.0, "from": 6.29, "to": 7.5, "before": 0.12, "after": 1.2, "say": "The page is correct.", "sayAt": 1246, "card": true, "urlFrom": 0.7}
+ ]
+}
