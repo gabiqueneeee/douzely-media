@@ -1,0 +1,25 @@
+{
+ "business": "choirbird", "format": "beats", "film": true, "blend": "neighbour", "loop": true, "endSeconds": 0,
+ "hook": "My neighbour hates|my singing",
+ "problem": "I would sing at home, but my neighbour hates it.",
+ "seen": "A huge bear breaks through the wall to shout QUIET at a singing mouse, sees that his shout makes the bird on her phone fly, tries it again as a question, puts on a bow tie and sings opera until every roof in town and the whole Earth sing along; then Saturn, the next neighbour, shouts QUIET, and the bird goes up for him too.",
+ "marks": {"hook": 9, "clear": 8, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "hush": [["opera", 1.42, 1.5], ["street", 1.22, 1.3], ["stare", 0.0, 0.2], ["inhale", 0.74, 1.0], ["wonder", 0.0, 0.42]],
+ "hookFrom": "shoot", "hookTo": "q1",
+ "end": "A free game you play|by singing. No buttons.",
+ "beats": [
+  {"id": "burst", "cut": true, "voice": "v_bear1", "gain": 4.4, "from": 0.12, "to": 0.8, "before": 0.02, "after": 0.35, "big": "QUIET!", "bigAt": 338, "bigSub": "My neighbour hates|my singing", "say": "QUIET!", "quiet": true},
+  {"id": "shoot", "cut": true, "sec": 1.0, "notes": [{"text": "+3 m", "at": 0.34, "y": 490, "size": 110, "tilt": -4}]},
+  {"id": "stare", "cut": true, "sec": 0.85},
+  {"id": "q1", "cut": true, "voice": "v_bear1", "gain": 2.8, "from": 2.22, "to": 2.88, "before": 0.06, "after": 0.22, "say": "Quiet?", "sayAt": 1246},
+  {"id": "q2", "cut": true, "voice": "v_bearask", "gain": 3.0, "from": 0.0, "to": 1.24, "before": 0.02, "after": 0.24, "say": "Quieeeeet?", "sayAt": 1246, "notes": [{"text": "+6 m", "at": 0.7, "y": 330, "size": 124, "tilt": -4}]},
+  {"id": "tie", "cut": true, "sec": 1.05},
+  {"id": "inhale", "cut": true, "sec": 1.0},
+  {"id": "opera", "cut": true, "sec": 1.5, "yell": "QUIIIIIET", "yellAt": 400, "impact": 3},
+  {"id": "street", "cut": true, "sec": 1.3},
+  {"id": "world", "cut": true, "sec": 1.35, "notes": [{"text": "+400 km", "at": 0.1, "y": 330, "size": 124, "tilt": -4}]},
+  {"id": "saturn", "cut": true, "voice": "v_saturn1", "gain": 4.6, "from": 0.12, "to": 0.82, "before": 0.02, "after": 0.12, "yell": "QUIET!", "yellAt": 440, "say": "QUIET!", "quiet": true},
+  {"id": "wonder", "cut": true, "voice": "v_saturn1", "gain": 3.2, "from": 2.36, "to": 2.96, "before": 0.62, "after": 0.32, "say": "Quiet?", "sayAt": 1246},
+  {"id": "end", "cut": true, "voice": "v_bearlull", "gain": 2.6, "from": 0.0, "to": 1.48, "before": 0.3, "after": 0.85, "card": true}
+ ]
+}

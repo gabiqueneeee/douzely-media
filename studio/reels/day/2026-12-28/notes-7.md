@@ -18,3 +18,7 @@
 - A long sung note hides every hit from the sound check: 0.1 s of `hush` just before the bang helps, and it sounds better.
 - "ALONE?" is too wide for "big", and nothing "big" may stand higher than y 330.
 - The two brows of a planet: turning them the wrong way makes an angry face sad.
+
+**Where it stopped (day paused at 17:09)**: both scenes are finished and `node check.mjs` says "all good" for both.
+- bird-note: its drawing was already started on GitHub before the pause was seen. The finished film was not looked at, and `done` was not run.
+- bird-neighbour: not drawn. To finish it: `python3 day.py draw bird-neighbour`, look at the film, then `done`.
