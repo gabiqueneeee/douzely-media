@@ -1,0 +1,27 @@
+{
+ "business": "choirbird", "format": "beats", "film": true, "blend": "birdnote", "loop": true, "endSeconds": 0,
+ "hook": "I only sing when|nobody is home",
+ "problem": "I only sing when nobody is home, because it is embarrassing.",
+ "seen": "A mouse makes everybody in the room turn away, even the camera, then sings one tiny note; the bird on her phone rises with it, through the roof, past a rocket, until it greets the Earth; she runs out of breath and the bird falls all the way down into her tea.",
+ "marks": {"hook": 8, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "hush": [["up", 0.0, 0.1], ["red", 0.42, 0.5], ["oh", 0.0, 0.42], ["saw", 0.0, 0.16]],
+ "cuts": [2.87, 3.0, 3.07, 11.2],
+ "hookFrom": "check", "hookTo": "peek",
+ "end": "Your voice flies the bird.|Free, in your browser.",
+ "beats": [
+  {"id": "home", "cut": true, "voice": "v_mouse1", "gain": 3.2, "from": 0.12, "to": 0.98, "before": 0.12, "after": 0.12, "big": "SHHH!", "bigAt": 338, "bigSub": "I only sing when|nobody is home", "say": "Hello?", "sayAt": 1246},
+  {"id": "check", "cut": true, "voice": "v_mouse1", "gain": 3.4, "from": 1.95, "to": 3.24, "before": 0.02, "after": 0.04, "say": "Is anybody home?", "sayAt": 1246},
+  {"id": "turn", "cut": true, "sec": 0.75},
+  {"id": "peek", "sec": 0.9},
+  {"id": "hum", "cut": true, "sec": 1.2, "notes": [{"text": "mmm", "at": 0.02, "to": 0.55, "y": 360, "size": 90, "tilt": -4}, {"text": "+2 cm", "at": 0.62, "y": 330, "size": 124, "tilt": -4}]},
+  {"id": "up", "cut": true, "sec": 1.85, "yell": "AAAAAAH", "yellAt": 1190, "impact": 0},
+  {"id": "red", "cut": true, "sec": 0.5, "lines": true},
+  {"id": "earth", "cut": true, "sec": 1.35, "notes": [{"text": "“Good evening.”", "at": 0.14, "y": 340, "size": 76, "tilt": -2}]},
+  {"id": "air", "cut": true, "sec": 0.72},
+  {"id": "oh", "cut": true, "sec": 1.0},
+  {"id": "fall", "cut": true, "sec": 1.05, "lines": true},
+  {"id": "plop", "cut": true, "sec": 0.95},
+  {"id": "saw", "cut": true, "voice": "v_mouse1", "gain": 2.8, "from": 9.46, "to": 10.77, "before": 0.24, "after": 0.12, "say": "You saw nothing.", "sayAt": 1246},
+  {"id": "end", "cut": true, "sec": 2.6, "card": true}
+ ]
+}
