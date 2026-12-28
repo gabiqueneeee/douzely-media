@@ -1,0 +1,25 @@
+{
+ "business": "lightershop", "format": "beats", "film": true, "blend": "sink", "loop": true, "endSeconds": 0,
+ "hook": "I have so many apps that|I forgot what they do",
+ "problem": "I have so many apps in my shop that I don't know what they do any more.",
+ "seen": "A little smiling shop already carries a tower of apps; a charming gloved hand adds one tiny box and the shop falls through the street, a metro full of bored sheep, a dinosaur's bed and the lava to the centre of the Earth, where a mole is having tea and the hand asks: one more?",
+ "marks": {"hook": 9, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "shoutPlanned": true,
+ "sfx": [["lava", 0.1, "bomba", {"to": 1.0, "gain": 2.1, "out": 0.01}]],
+ "hush": [["tiny", 1.02, 1.3], ["tea", 0.0, 0.34], ["ask", 0.0, 0.2]],
+ "hookFrom": "tiny", "hookTo": "floor",
+ "end": "We take out what your shop|doesn’t need. Weigh it first, free.",
+ "beats": [
+  {"id": "tower", "cut": true, "voice": "v_onemore1", "gain": 2.6, "from": 0.1, "to": 1.02, "before": 0.16, "after": 0.04, "big": "+1 APP", "bigSub": "for my little shop", "say": "Just one...", "sayAt": 1246},
+  {"id": "tiny", "cut": true, "voice": "v_onemore1", "gain": 2.6, "from": 1.06, "to": 2.02, "before": 0.0, "after": 0.34, "say": "tiny app!", "sayAt": 1246},
+  {"id": "face", "cut": true, "sec": 0.75},
+  {"id": "floor", "cut": true, "sec": 1.0, "impact": 3},
+  {"id": "metro", "cut": true, "voice": "v_onemore1", "gain": 2.6, "from": 2.9, "to": 3.62, "before": 0.5, "after": 0.48, "say": "One more!", "sayAt": 960},
+  {"id": "dino", "cut": true, "voice": "v_onemore1", "gain": 2.8, "from": 4.25, "to": 4.81, "before": 0.45, "after": 0.5, "say": "One more!", "sayAt": 1246},
+  {"id": "slice", "cut": true, "sec": 1.45},
+  {"id": "lava", "cut": true, "sec": 1.15, "lines": true},
+  {"id": "tea", "cut": true, "sec": 1.95},
+  {"id": "ask", "cut": true, "voice": "v_onemore1", "gain": 3.4, "from": 5.6, "to": 6.2, "before": 0.42, "after": 0.14, "say": "One more?", "sayAt": 330},
+  {"id": "end", "cut": true, "voice": "v_shop1", "gain": 2.4, "from": 0.08, "to": 0.94, "before": 0.12, "after": 1.65, "say": "Okay!", "sayAt": 1010, "card": true}
+ ]
+}
