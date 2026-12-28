@@ -1,0 +1,156 @@
+{
+ "business": "fivedaysite",
+ "format": "beats",
+ "film": true,
+ "blend": "curtain",
+ "loop": true,
+ "endSeconds": 0,
+ "hook": "Our website has said|“coming soon” for a while",
+ "problem": "Our website has said 'coming soon' for years.",
+ "seen": "Bearded snails have waited six years in front of a giant curtain that says COMING SOON; it opens on another curtain, and another, under the sea, in lava, in space, until the last one is a shower curtain and the sloth is in the bath: you're early.",
+ "marks": {
+  "hook": 9,
+  "clear": 9,
+  "funny": 9,
+  "wow": 9,
+  "sound": 8,
+  "moves": 8
+ },
+ "hush": [
+  [
+   "again",
+   0.08,
+   0.32
+  ],
+  [
+   "stop",
+   0.0,
+   0.5
+  ],
+  [
+   "early",
+   0.5,
+   0.78
+  ]
+ ],
+ "hookFrom": "crowd",
+ "hookTo": "site",
+ "end": "Five working days. One fixed price.|You pay only when it’s live.",
+ "beats": [
+  {
+   "id": "show",
+   "cut": true,
+   "voice": "v_curtain1",
+   "gain": 2.6,
+   "from": 0.1,
+   "to": 1.24,
+   "before": 0.06,
+   "after": 0.0,
+   "big": "YEAR 6",
+   "notes": [
+    {
+     "text": "our website",
+     "at": 0.02,
+     "y": 950,
+     "size": 92,
+     "tilt": -2
+    }
+   ]
+  },
+  {
+   "id": "crowd",
+   "cut": true,
+   "voice": "v_curtain1",
+   "gain": 2.6,
+   "from": 1.26,
+   "to": 2.22,
+   "before": 0.0,
+   "after": 0.12,
+   "say": "...gentlemen!",
+   "sayAt": 1246
+  },
+  {
+   "id": "our",
+   "cut": true,
+   "voice": "v_curtain1",
+   "gain": 2.6,
+   "from": 2.92,
+   "to": 3.62,
+   "before": 0.04,
+   "after": 0.12,
+   "say": "Our...",
+   "sayAt": 1246
+  },
+  {
+   "id": "site",
+   "cut": true,
+   "voice": "v_curtain1",
+   "gain": 2.8,
+   "from": 3.86,
+   "to": 4.95,
+   "before": 0.0,
+   "after": 0.04,
+   "say": "WEBSITE!",
+   "sayAt": 1246
+  },
+  {
+   "id": "again",
+   "cut": true,
+   "sec": 0.8
+  },
+  {
+   "id": "run",
+   "cut": true,
+   "sec": 1.7
+  },
+  {
+   "id": "sea",
+   "cut": true,
+   "sec": 0.68
+  },
+  {
+   "id": "lava",
+   "cut": true,
+   "sec": 0.74
+  },
+  {
+   "id": "space",
+   "cut": true,
+   "sec": 0.78
+  },
+  {
+   "id": "tunnel",
+   "cut": true,
+   "sec": 1.1,
+   "lines": true
+  },
+  {
+   "id": "stop",
+   "cut": true,
+   "sec": 0.85
+  },
+  {
+   "id": "pull",
+   "cut": true,
+   "sec": 0.78
+  },
+  {
+   "id": "early",
+   "cut": true,
+   "voice": "v_sloth4",
+   "gain": 2.4,
+   "from": 12.44,
+   "to": 14.64,
+   "before": 0.06,
+   "after": 0.12,
+   "say": "Oh. You’re... early.",
+   "sayAt": 1246
+  },
+  {
+   "id": "end",
+   "cut": true,
+   "sec": 2.8,
+   "card": true
+  }
+ ]
+}
