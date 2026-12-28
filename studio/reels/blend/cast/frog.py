@@ -1,6 +1,13 @@
 # The customer. A very well-mannered frog with endless patience. make('bride'), make('kid'), make('stone'): his whole family, and what becomes of him.
 from cast.toy import *
-SKINS = {'gent': ('#4fae35', '#e3efb4', '#e9a51f', '#c23a2e', '#3c8a2b'), 'bride': ('#7cc24a', '#f1f3c8', '#fff8f2', '#ff8fb4', '#62a53a'), 'kid': ('#74c93f', '#f0f5c0', '#3f8fe8', '#ffd23a', '#58a832'), 'stone': ('#aaa69c', '#b9b5aa', '#a19d93', '#aaa69c', '#9b978d')}
+SKINS = {'gent': ('#4fae35', '#e3efb4', '#e9a51f', '#c23a2e', '#3c8a2b'), 'bride': ('#7cc24a', '#f1f3c8', '#fff8f2', '#ff8fb4', '#62a53a'), 'kid': ('#74c93f', '#f0f5c0', '#3f8fe8', '#ffd23a', '#58a832'), 'stone': ('#8f8b82', '#98948a', '#858177', '#8f8b82', '#827e75')}
+_B = {}
+_blob = blob
+def blob(name, parts, m, voxel=.04, soft=10):  # the whole family has the same bones: each piece is melted once, the others get a copy
+    k = repr((parts, voxel, soft))
+    try: me = _B[k]; me.name
+    except (KeyError, ReferenceError): o = _blob(name, parts, m, voxel, soft); _B[k] = o.data.copy(); _B[k].use_fake_user = True; return o
+    me = me.copy(); me.materials.clear(); me.materials.append(m); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); return o
 class Frog(Biped):
     SEED = 11; SKULL = (0, -.02, .36); LEG = .26; ARM = 1.25; NECK = (0, -.04, 1.0); SHO = (.33, -.02, .8); HIP = .22; KEEP = .6; W = .86; ARMR, LEGR = (.135, .11, .1), (.15, .13)
     MOUTH = dict(Toy.MOUTH, z=-.1, w=.44, h=.26, curl=.12, line=.013, deep=.14, dark='#5a1a22', tongue='#ff8f86', lip='#2f5f1e')
@@ -11,7 +18,7 @@ class Frog(Biped):
         if not st: [s.patch('#ff9a8a', o(.56 * d, -.08, .085, .055), .6, 14) for d in (-1, 1)]; [s.patch(LID, o(x, z, r, r * .8), .8, 3) for x, z, r in ((-.12, .3, .04), (.07, .34, .055), (.2, .27, .03))]
         s.skin(hang(blob('skull', [('b', (0, 0, 0), (.8, .62, .44)), ('b', (0, -.1, -.12), (.76, .58, .34))] + [('b', (.36 * d, -.1, .36), (.27, .27, .27)) for d in (-1, 1)], skin, .03, 9), s.head))
         [hang(ball(.018, (.055 * d, -.605, .1), mat(LID if st else '#2f5f1e', .5)), s.head) for d in (-1, 1)]
-        kw = dict(white='#bdb9ae', pupil='#8a867c', iris='#a09c92') if st else dict(iris='#e8a21a'); s.eyes = [Eye(s.head, (.36 * d, -.22, .4), .235, LID, turn=.1 * d, size=.58, **kw) for d in (-1, 1)]
+        kw = dict(white='#a39f94', pupil='#6f6b62', iris='#87837a') if st else dict(iris='#e8a21a'); s.eyes = [Eye(s.head, (.36 * d, -.22, .4), .235, LID, turn=.1 * d, size=.58, **kw) for d in (-1, 1)]
         if st: [setattr(e.g, 'hide_render', True) or setattr(e.g2, 'hide_render', True) for e in s.eyes]
         s.brows = []; M = mat(JUMP, .9 if st else .8); hang(blob('torso', [('b', (0, 0, .4), (.54, .47, .47)), ('b', (0, -.01, .74), (.42, .36, .33)), ('s', (-.26, 0, .8), (.26, 0, .8), .19, .19)], M, .035, 11), s.body)
         c = blob('scarf', [('s', (.27 * math.sin(a), -.03 - .25 * math.cos(a), .98), (.27 * math.sin(a + .4), -.03 - .25 * math.cos(a + .4), .98), .1, .1) for a in [i * .4 for i in range(16)]], mat(SCARF, .85), .03, 5); hang(c, s.body)
@@ -31,7 +38,7 @@ class Frog(Biped):
                 for j in range(3): q = hose('lash', mat('#2a2a20', .5), 4, s.head); x = d * (.36 + .07 + .08 * j); lay(q, [(x, -.36, .58 - .03 * j), (x + d * (.05 + .02 * j), -.43, .66 - .035 * j)], (.014, .004))
         s.old = []
         if kind in ('gent', 'stone'):  # what time does to him: a moustache and brows like brushes
-            B = mat('#f6f2ea' if not st else '#b4b0a5', .95)
+            B = mat('#f6f2ea' if not st else '#a19d92', .95)
             for d in (-1, 1): s.old.append(hang(blob('moustache', [('s', (.03 * d, -.63, -.02), (.3 * d, -.6, -.08), .085, .07), ('s', (.3 * d, -.6, -.08), (.52 * d, -.5, .0), .07, .025)], B, .022, 3), s.head)); s.old.append(hang(blob('brush', [('s', (.2 * d, -.36, .68), (.5 * d, -.3, .66), .06, .05), ('s', (.5 * d, -.3, .66), (.68 * d, -.22, .55), .05, .015)], B, .018, 3), s.head))
     TIP = (0, .34, -.02)
     def reach(s, tip, way, up=(0, 0, 1)): return dict(at=V(tip) - aim((0, 0, 0), way, up).to_3x3() @ V(s.TIP), way=way, up=up)

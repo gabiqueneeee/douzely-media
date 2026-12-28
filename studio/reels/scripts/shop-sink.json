@@ -10,7 +10,7 @@
  "hookFrom": "tiny", "hookTo": "floor",
  "end": "We take out what your shop|doesn’t need. Weigh it first, free.",
  "beats": [
-  {"id": "tower", "cut": true, "voice": "v_onemore1", "gain": 2.6, "from": 0.1, "to": 1.02, "before": 0.16, "after": 0.04, "big": "+1 APP", "bigSub": "for my little shop", "say": "Just one...", "sayAt": 1246},
+  {"id": "tower", "cut": true, "voice": "v_onemore1", "gain": 2.6, "from": 0.1, "to": 1.02, "before": 0.16, "after": 0.04, "big": "+1 APP", "bigSub": "for my little shop", "say": "Just one...", "sayAt": 1040},
   {"id": "tiny", "cut": true, "voice": "v_onemore1", "gain": 2.6, "from": 1.06, "to": 2.02, "before": 0.0, "after": 0.34, "say": "tiny app!", "sayAt": 1246},
   {"id": "face", "cut": true, "sec": 0.75},
   {"id": "floor", "cut": true, "sec": 1.0, "impact": 3},
