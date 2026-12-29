@@ -22,3 +22,9 @@
 
 ## From the day of twelve reels, 28 December 2026
 Read `day/2026-12-28/notes-1.md` to `notes-6.md` before you build: every trap, prop and sound of that day is there, with what happened to each character.
+
+## 29 December 2026
+- A small character hanging in front of a big face, seen from the front, is a dark tangle at phone size. Put the camera at the side, so that the two shapes stand apart against the wall, and give the small one its own lamp, switched on and off on the cuts (`lm` in `blend/neighbour.py`).
+- Somebody small who watches with her back to us hides exactly what she looks at (the bow tie). Move her a whole head to the side.
+- The checker said "all good" for both of these. Look at every shot with somebody small in it at 540 wide (`still.sh`), not only at the strips.
+- A film that was drawn after a stop is not finished: look at the finished file and put it in the queue, or it is forgotten.

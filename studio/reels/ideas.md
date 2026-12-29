@@ -60,7 +60,8 @@ Each business has one running character, so people recognise the next one. Use a
 - Real screen: paste a page in the test, red marks appear one by one, she sighs at each.
 - In French with English captions: she tries to order politely from a badly translated shop.
 
-## Choirbird: the singer and the neighbour (real gameplay)
+## Choirbird: the mouse who sings, the bear next door, the bird (3D films and real gameplay)
+Voices: the bear is "Bear" `yU0EHuTjuZhsJiFqbAVB`, the mouse is Georgia K `SnONAtavs5NAyREX85gC`, Saturn is Grimblewood `ouL9IsyrSnUkCmfnD02u`. Any of our recordings can sing without credits: `day/2026-12-28/singvoice.py`.
 - This game has no buttons. You have to sing. Minute 2: the neighbour. (made 2026-12-26)
 - My neighbour plays too now: two voices, the bird does not know who to follow.
 - "I can't sing." Try 1, try 2, try 9: rings missed, rings hit. Real progress, sample singer.

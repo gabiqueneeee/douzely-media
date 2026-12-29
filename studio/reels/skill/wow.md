@@ -16,6 +16,8 @@ One big and at most two small ones in a reel. They land **on** the joke, never b
 | Impact picture | beat `"impact": 3` | first picture reversed, two in hard black and white |
 | Speed lines | beat `"lines": true`, `"linesTo": .13` | while he screams, or for the four pictures of a crash zoom |
 | Giant word, shaking scream | beat `"big"`, `"bigSub"`, `"yell"` | "big" for one or two words |
+| He breathes in the whole room | `LV` and the shot "inhale" in `neighbour.py`, `carry(M, matrix)` | papers fly on curves into the mouth in 0.74 s, somebody small hangs sideways on the nearest thing, camera from the side, then 0.25 s of nothing before the scream |
+| Roofs pop off a whole street | `RFS`, `P['pop']` in `neighbour.py` | one every 0.19 s, each a tone higher, somebody sings under every roof |
 
 Still to build, one each week: the video tears in two · a year in one second · the camera is knocked over and lies on its side · someone grabs the edge of the screen · seen from inside a fridge or a letter box.
 

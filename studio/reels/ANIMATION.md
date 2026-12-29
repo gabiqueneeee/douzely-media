@@ -11,7 +11,7 @@ Every reel is a real 3D animation made in Blender, one toy world, like a small a
 | SecondOrder | the mug left behind | it hops after a shopper, all the way home |
 | LighterShop | the little shop (pile.py exists) | app boxes crash onto it until it bends |
 | BienDit | the serious label tester, any toy animal | a phone case under a running tap, because the label says it does not drip |
-| Choirbird | the bird | real gameplay |
+| Choirbird | the bird, the mouse, the bear next door | real gameplay, and since 28 December 3D films too |
 
 Each character can: blink and look around, open its mouth with the voice (use the loudness curve in the time file), nod, shake its head, point or hold, walk or hop, look surprised, and never stands still: breathing, small weight shifts, ears or tail following late. Moves are functions that take a time, so they can be combined and every picture can be drawn on its own.
 
@@ -23,8 +23,8 @@ Since 27 December, evening, every film follows `skill/SKILL.md` (wild, several s
 1. [x] 2026-12-27. Engine: one Blender timeline behind all the beats of a script (today "@blend" only covers one beat), the voice curve passed to the scene, a quick small preview film, and a motion check in check.mjs: a reel where nothing but the captions moves for one second is refused (the last card is the exception).
 2. [x] 2026-12-27. The sloth (and a snail), and one finished reel, sloth-key. Send it to him.
 2b. [x] 2026-12-27. The skill, 60 own sounds (`sfx.py`), the wow moments (`blend/wow.py`), a stricter checker, and the proof: sloth-lunch.
-3. [ ] Raccoon and goose, one reel each, by the skill. The raccoon first: nine locks, no wall.
-4. [ ] Mug, label tester, a better little shop, one reel each.
+3. [x] 2026-12-28. Raccoon and goose, one reel each, by the skill. The raccoon first: nine locks, no wall.
+4. [x] 2026-12-28. Mug, label tester, a better little shop, one reel each.
 5. [ ] All six exist: 1 reel a day for each business.
 6. [ ] Three days in a row with nothing dropped and drawing under two hours: 2 reels a day for each business, which is what he asked for.
 Tick a line with its date when it is really done.
@@ -37,5 +37,5 @@ Tick a line with its date when it is really done.
 - Next: raccoon and goose, each as a small file on top of `Biped`, model sheet first (`cast.py`).
 
 ## 28 December 2026: the cast is complete
-Twelve reels made in one day (names in `queue.json`). Characters ready in `blend/cast/`: sloth, snail, raccoon, goose, mole, mug, rabbit, shop, frog, cat, penguin; bird, mouse and bear are built but have no film yet. He then paused the day at 12 of 20.
-Next for the daily reel, jokes ready in `day/2026-12-28/PLAN.md`: bird-note, bird-neighbour (Choirbird has no reel of this kind yet, so it goes first), raccoon-cake, goose-escape, mug-stadium, shop-walls, snail-race, lion-hair. The file PAUSED only stops `day.py` for that day.
+Twelve reels made in one day (names in `queue.json`). Characters ready in `blend/cast/`: sloth, snail, raccoon, goose, mole, mug, rabbit, shop, frog, cat, penguin; bird, mouse and bear (films: bird-note, bird-neighbour). He then paused the day at 12 of 20.
+Next for the daily reel, jokes ready in `day/2026-12-28/PLAN.md`: ~~bird-note~~ (2026-12-28), ~~bird-neighbour~~ (2026-12-29), **next: raccoon-cake**, then goose-escape, mug-stadium, shop-walls, snail-race, lion-hair. The file PAUSED only stops `day.py` for that day.

@@ -24,6 +24,27 @@
    }
   },
   {
+   "reel": "bird-neighbour",
+   "file": "m/reels/bird-neighbour-1.mp4",
+   "made": "2026-12-29",
+   "business": "choirbird",
+   "hook": "My neighbour hates|my singing",
+   "title": "My neighbour hates my singing",
+   "text": "He came through the wall to shout “QUIET!” The bird went up. He tried it again, just to be sure.\n\nThere are no roofs left in our street.\n\nChoirbird is a free game you play by singing: higher voice, higher bird. It runs in your browser, in Chrome or Safari, with the microphone.\n\nWho would come through your wall first?",
+   "link": "https://choirbird.douzely.com",
+   "tags": "#indiegame #singing #browsergame #3danimation",
+   "ai_pictures": false,
+   "posted": {},
+   "marks": {
+    "hook": 9,
+    "clear": 8,
+    "funny": 9,
+    "wow": 9,
+    "sound": 8,
+    "moves": 9
+   }
+  },
+  {
    "reel": "shop-sink",
    "file": "m/reels/shop-sink-3.mp4",
    "made": "2026-12-28",
@@ -59,6 +80,27 @@
    "posted": {},
    "marks": {
     "hook": 9,
+    "clear": 9,
+    "funny": 9,
+    "wow": 9,
+    "sound": 8,
+    "moves": 9
+   }
+  },
+  {
+   "reel": "bird-note",
+   "file": "m/reels/bird-note-1.mp4",
+   "made": "2026-12-28",
+   "business": "choirbird",
+   "hook": "I only sing when|nobody is home",
+   "title": "I only sing when nobody is home",
+   "text": "She asked the cactus, the clock and the camera to look away. Then she sang one tiny note.\n\nThe bird goes up with your voice and comes down when you run out of air. Free, in your browser, no buttons.\n\nWhere do you sing when nobody is listening?",
+   "link": "https://choirbird.douzely.com",
+   "tags": "#indiegame #singing #browsergame #3danimation",
+   "ai_pictures": false,
+   "posted": {},
+   "marks": {
+    "hook": 8,
     "clear": 9,
     "funny": 9,
     "wow": 9,
