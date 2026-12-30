@@ -12,7 +12,7 @@ jobs:
         with: { pattern: "vz-*", path: vz, merge-multiple: true, run-id: "52743548630", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
         continue-on-error: true
-        with: { pattern: "vz-*", path: vz, merge-multiple: true, run-id: "52750375616", github-token: "${{ github.token }}" }
+        with: { pattern: "vz-*", path: vz, merge-multiple: true, run-id: "52752204526", github-token: "${{ github.token }}" }
       - env: { T: "${{ github.token }}" }
         run: |
           rm -f vz/*-v.jpg vz/*-vj.jpg; ls vz | wc -l; git init -q r && cd r && git checkout -q -b vita-part && mv ../vz . && git config user.name vita && git config user.email vita@users.noreply.github.com && git add -A && git commit -qm "Images Vita (partiel)" && git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" vita-part
