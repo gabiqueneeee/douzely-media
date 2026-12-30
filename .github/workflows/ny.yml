@@ -1,0 +1,57 @@
+# New York en 3D, panorama complet, dessiné par tranches.
+name: New York Vita
+on: { push: { branches: [vita-rendus], paths: ["ny/GO"] } }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { t: "${{ steps.p.outputs.t }}", m: "${{ steps.p.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json
+          L=[l.split() for l in open('ny/GO') if l.strip()]
+          print('t='+json.dumps([f'{m} {w} {s} {p} {k}' for m,w,s,p in L for k in range(int(p))]));print('m='+json.dumps([' '.join(x) for x in L]))
+          P
+  tranche:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 19, matrix: { t: "${{ fromJson(needs.plan.outputs.t) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - env: { L: "${{ matrix.t }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q bpy==5.3.1 numpy --extra-index-url https://download.blender.org/pypi/
+          cd ny && gunzip *.gz; read m w s p k <<< "$L"; [ $m = aube ] && AU=aube=1 || AU=nuit=1; python3 ville.py $AU w=$w spp=$s parts=$p part=$k lon=-180,180 lat=-62,14 out=$PWD/ex/$m-$k.exr | grep "RENDU\|Error"; echo "nom=$m-$k" >> $GITHUB_ENV; ls -la ex
+      - uses: actions/upload-artifact@v4
+        with: { name: "ny-${{ env.nom }}", path: ny/ex, retention-days: 1, if-no-files-found: error, compression-level: 0 }
+  image:
+    needs: [plan, tranche]
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { m: "${{ fromJson(needs.plan.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "ny-*", path: ex, merge-multiple: true }
+      - env: { L: "${{ matrix.m }}" }
+        run: |
+          pip install -q numpy OpenEXR==3.5.5 pillow pyoidn==2.5.1.0 opencv-python-headless; read m w s p <<< "$L"; cd ny; python3 pano.py $m ../ex ../vn $w $p; ls -la ../vn; echo "nom=$m" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with: { name: "vn-${{ env.nom }}", path: vn, retention-days: 2, if-no-files-found: error, compression-level: 0 }
+  livre:
+    needs: image
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "vn-*", path: vn, merge-multiple: true }
+      - env: { T: "${{ github.token }}" }
+        run: git init -q r && cd r && git checkout -q -b vita-ny && mv ../vn . && git config user.name vita && git config user.email vita@users.noreply.github.com && git add -A && git commit -qm "New York Vita" && git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" vita-ny
