@@ -198,7 +198,7 @@ def club():
     for x in(-8,-6.4,-4.8,-3.2):box('led-gym',x-.02,x+.02,cy1+.5,y1-.4,H-.02,H-.008,LG3);area('b-gl',(x,2.2,H-.05),(0,0,0),.05,4.6,34)
     # ---- grand salon de jeux : poker, bornes, juke-box, flipper de table, baby-foot, fléchettes
     TA=fin('floor.carpet-wool',.9,tint=(.10,.16,.15),sat=.7,nor=2.2);poker(2.9,2.0);box('b-tapis',.8,5.0,.5,3.5,0,.012,TA,.004)
-    for a in(.45,1.65,2.6,3.75,4.7,5.85):put('chair.lounge-midcentury' if 0 else 'chair.arm-classic',2.9+1.72*math.cos(a),2.0+1.30*math.sin(a),.012,a+pi/2+pi if 0 else a-pi/2,.95)
+    for a in(.45,1.65,2.6,3.75,4.7,5.85):put('chair.lounge-midcentury' if 0 else 'chair.arm-classic',2.9+1.72*math.cos(a),2.0+1.30*math.sin(a),.012,a+pi/2,.95)
     lathe('b-abat',[(.10,.30),(.42,.0),(.41,.0),(.09,.29)],mat('abat-v',(.012,.075,.045),.25,coat=.6),(2.9,2.0,1.85),64);lathe('b-abat-i',[(.09,.285),(.405,.002)],mat('abat-w',(.8,.72,.55),.6),(2.9,2.0,1.85),64);tub((2.9,2.0,2.15),(2.9,2.0,H),.006,BRS,8);lathe('b-amp',[(.05*math.sin(k*pi/12),-.05*math.cos(k*pi/12)) for k in range(13)],mat('b-ampm',(0,0,0),1,emit=(1,.85,.62),es=20),(2.9,2.0,1.99),20);spot('b-pk',(2.9,2.0,1.95),(2.9,2.0,0),150,115,.05)
     borne(.42-.0,-4.55,pi,(1,.24,.10),'ESCADRILLE','0') if 0 else borne(xc+.42,.05,pi/2,(1,.24,.10),'ESCADRILLE','0');borne(xc+.42,-.80,pi/2,(.15,.65,1),'BRIQUES','1');jukebox(xc+.36,3.1,pi/2)
     babyfoot(7.4,.2,pi/2);hav('dartboard',7.6,y0+4.0 if 0 else -3.075,1.73,pi,1.) if 0 else None
@@ -342,6 +342,37 @@ def hotel():
     for x in(-1.0,1.0):lathe('spot-b',[(.040,-.008),(.050,-.008),(.050,0),(0,0)],BRS,(x,-1.9,H),20);spot('h2-sp',(x,-1.9,H-.02),(x*.6,-2.9,1.0),46,80);spot('h2-sp',(x,.2,H-.02),(x*.5,w,1.2),36,70)
     globals().setdefault('SITE',{})['portes']=[[p[0],p[1],p[2]+ZHO,p[3]] for p in SITE_P]
 # =============================================================== le hall et la rue
+def tableau_(n,x,y,z,w,h,s_,k):
+    # grandes toiles abstraites du hall : aplats, arcs dorés, un peu de matière
+    W,H=int(700*w/max(w,h)),int(700*h/max(w,h));R_=random.Random(30+k);im=PI.new('RGB',(W,H),((214,202,180),(24,34,52),(206,196,178))[k]);q=PD.Draw(im)
+    C=(((26,38,58),(172,84,44),(196,152,78),(60,66,62)),((196,152,78),(150,52,34),(222,206,178),(70,96,110)),((38,52,46),(196,152,78),(120,40,32),(24,28,34)))[k]
+    for i in range(5):a,b=R_.uniform(-.1,.7)*W,R_.uniform(-.1,.7)*H;q.rectangle((a,b,a+R_.uniform(.25,.7)*W,b+R_.uniform(.2,.6)*H),fill=C[i%4])
+    for i in range(3):r_=R_.uniform(.18,.42)*H;cx,cy=R_.uniform(.2,.8)*W,R_.uniform(.25,.8)*H;q.pieslice((cx-r_,cy-r_,cx+r_,cy+r_),R_.choice((0,90,180,270)),R_.choice((360,450,540)),fill=C[(i+1)%4])
+    for i in range(7):r_=(.16+.045*i)*H;q.arc((W*.62-r_,H*.42-r_,W*.62+r_,H*.42+r_),20,250,fill=(206,164,92),width=3)
+    a=np.asarray(im).astype(np.float32);g=np.random.default_rng(k);n1=g.normal(0,1,(H//6+1,W//6+1));n1=np.kron(n1,np.ones((6,6)))[:H,:W];a+=(n1*3.4+g.normal(0,4,(H,W))+4*np.sin(np.arange(W)*.9+n1))[...,None];im=PI.fromarray(np.clip(a,0,255).astype(np.uint8))
+    m=imat(n,image(n,im),.75);X=x+s_*.035;P_=[(X,y+s_*w/2,z-h/2),(X,y-s_*w/2,z-h/2),(X,y-s_*w/2,z+h/2),(X,y+s_*w/2,z+h/2)];quad(n,P_,m)
+    box(n+'-c',min(x,X-s_*.004),max(x,X-s_*.004),y-w/2-.02,y+w/2+.02,z-h/2-.02,z+h/2+.02,BRS)
+def devanture(xx,i):
+    # une vraie vitrine de rue : la salle, le comptoir, les lampes, dessinés puis éclairés
+    W,H=1100,700;im=PI.new('RGB',(W,H),(60,34,18));q=PD.Draw(im);R_=random.Random(5+i)
+    for y in range(H):k=1-abs(y-210)/560;q.line((0,y,W,y),fill=tuple(int(max(0,v*k)) for v in((150,84,36),(168,106,54),(140,112,78))[(0 if i==0 else 1 if i==1 else 2)]) if i else tuple(int(max(0,v*k)) for v in(120,30,34)))
+    if i==1:
+        for e in range(3):
+            y=170+e*92;q.rectangle((90,y+62,1010,y+70),fill=(46,24,12))
+            for k in range(26):
+                if R_.random()<.8:h=R_.randint(26,56);x=104+k*35;c=R_.choice(((40,70,40),(140,60,24),(210,180,130),(90,30,24),(200,140,60)));q.rectangle((x,y+62-h,x+15,y+62),fill=c);q.rectangle((x+5,y+50-h,x+10,y+62-h),fill=c)
+        q.rectangle((60,500,1040,H),fill=(52,26,13));q.rectangle((60,488,1040,502),fill=(196,150,86))
+    elif i==0:
+        q.polygon([(380,0),(720,0),(900,560),(200,560)],fill=(168,52,44));q.rectangle((0,560,W,H),fill=(36,12,14));q.rectangle((640,360,860,560),fill=(16,8,10));q.polygon([(640,360),(860,300),(880,330),(860,362)],fill=(16,8,10));q.ellipse((500,300,548,352),fill=(14,8,10));q.rounded_rectangle((484,350,566,520),18,fill=(14,8,10));q.line((548,400,640,470),fill=(14,8,10),width=16);q.line((430,250,430,560),fill=(20,12,12),width=6);q.ellipse((420,236,442,262),fill=(20,12,12))
+    else:
+        q.rectangle((0,520,W,H),fill=(60,40,30));q.rectangle((640,360,1010,540),fill=(52,30,18));q.rectangle((640,350,1010,364),fill=(200,160,100));q.rectangle((120,240,330,560),fill=(70,48,34));q.rectangle((136,256,314,560),fill=(210,170,110));q.rectangle((222,256,228,560),fill=(70,48,34));[q.rectangle((680+k*54,200,712+k*54,240),fill=(80,56,40)) for k in range(6)]
+    for x in((220,440,660,880) if i==1 else (150,950) if i==0 else (480,820)):
+        q.line((x,0,x,96),fill=(20,12,8),width=4)
+        for r in range(70,0,-4):f=(1-r/70)**1.6;q.ellipse((x-r,120-r,x+r,120+r),fill=tuple(int(a*(1-f)+b*f) for a,b in zip(im.getpixel((min(W-1,x+72),120)),(255,232,180))))
+    m=imat('devant%d'%i,image('devant%d'%i,im),.4);N=m.node_tree;P=N.nodes['Principled BSDF'];t=next(n for n in N.nodes if n.type=='TEX_IMAGE');N.links.new(t.outputs[0],P.inputs['Emission Color']);P.inputs['Emission Strength'].default_value=1.15;m['gardec']=1
+    quad('s-vit',[(xx-1.8,23.96,.35),(xx+1.8,23.96,.35),(xx+1.8,23.96,2.6),(xx-1.8,23.96,2.6)],m)
+    for a in(-1.86,-.62,.58,1.80):box('s-vitm',xx+a,xx+a+.06,23.88,23.97,.05,2.66,BLK)
+    box('s-vitm',xx-1.86,xx+1.86,23.86,23.97,0,.35,BLK);box('s-vitm',xx-1.86,xx+1.86,23.88,23.97,2.60,2.70,BLK)
 def hall():
     av=tout();x0,x1,y0,y1,H=-8.,8.,-7.,7.,5.0;globals()['ZC']=H;SM=cmarble('hall-clair',(.52,.47,.40),(.24,.18,.12),.8,4.2,.12);SN=cmarble('hall-noir',(.022,.018,.016),(.42,.30,.17),.75,3.1,.12);VR=fin('fabric.velvet',.6,tint=(.07,.14,.13),sat=.8);TAP=fin('floor.carpet-wool',.9,tint=(.40,.04,.04),sat=.95,nor=1.6);PL2=mat('hall-pl',(.30,.265,.22),.7)
     box('l-sol',x0,x1,y0,y1,-.1,0,SM);[box('l-bande',*q,0,.003,SN) for q in((x0+.6,x1-.6,y0+.6,y0+.9),(x0+.6,x1-.6,y1-.9,y1-.6),(x0+.6,x0+.9,y0+.9,y1-.9),(x1-.9,x1-.6,y0+.9,y1-.9))];lathe('r-cercle',[(2.05,.004),(2.25,.004)],SN,(0,0,0),96);etoile_sol(0,0,1.95,.004,(SN,mat('laiton-sol',(.45,.29,.12),.28,1)))
@@ -364,7 +395,7 @@ def hall():
     texte3d('l-51','LE 51',.30,(0,y1-.36,2.55),0,mat('lettre-n',(.05,.035,.02),.4),.01);texte3d('l-51b','LE 51',.30,(0,y1+.36,2.55),pi,mat('lettre-n2',(.05,.035,.02),.4),.01)
     lathe('l-tamb',[(1.18,2.40),(1.22,2.40),(1.22,2.45),(0,2.45)],BRS,(0,y1,0),64);lathe('l-tamb',[(1.18,0),(1.22,0),(1.22,.05),(1.18,.05)],BRS,(0,y1,0),64);tub((0,y1,0),(0,y1,2.42),.035,BRS,20)
     for k in range(4):
-        a=k*pi/2+.5;c,s=math.cos(a),math.sin(a);tub((c*1.12,y1+s*1.12,.02),(c*1.12,y1+s*1.12,2.40),.016,BRS,12);tub((c*.05,y1+s*.05,1.0),(c*1.12,y1+s*1.12,1.0),.014,BRS,12);tub((c*.05,y1+s*.05,.10),(c*1.12,y1+s*1.12,.10),.02,BRS,12)
+        a=k*pi/2+.5;c,s=math.cos(a),math.sin(a);tub((c*1.12,y1+s*1.12,.02),(c*1.12,y1+s*1.12,2.40),.016,BRS,12).name='l-aile';tub((c*.05,y1+s*.05,1.0),(c*1.12,y1+s*1.12,1.0),.014,BRS,12).name='l-aile';tub((c*.05,y1+s*.05,.10),(c*1.12,y1+s*1.12,.10),.02,BRS,12).name='l-aile'
     box('l-tapis',-1.0,1.0,2.6,14.6,.003,.016,TAP,.004)
     # réception
     E=grp('recep',4.9,-.6,0,-pi/2);par(E,box('re-c',-1.9,1.9,-.40,.30,.06,1.06,WN2,.01),box('re-p',-1.98,1.98,-.50,.42,1.06,1.12,SN,.008),box('re-s',-1.86,1.86,-.36,.26,0,.06,BRS,.004),box('led-re',-1.88,1.88,-.42,-.41,1.035,1.045,LG3))
@@ -382,7 +413,7 @@ def hall():
     plaque('dir',laiton_grave(620,900,[(80,'LE 51',62,1),(190,'52   Chambre et terrasse',28,0),(240,'51   M. Gabriel Leplingard',28,1),(290,'50   Club privé',28,0),(365,'13 à 40   Hôtel',28,0),(440,'G   Garage',28,0),(490,'RDC   Hall',28,0),(610,'Le toit est réservé',24,0),(645,'aux hélicoptères',24,0),(740,'Merci de ne pas',22,0),(772,'nourrir le chat.',22,0),(815,'Il ment.',22,1)]),1.7+.0-.0,y0+.123,1.65,.40,.58,pi,.006) if 0 else plaque('dir',laiton_grave(620,900,[(80,'LE 51',62,1),(190,'52   Chambre et terrasse',28,0),(240,'51   M. Gabriel Leplingard',26,1),(290,'50   Club privé',28,0),(365,'10 à 40   Hôtel',28,0),(440,'G   Garage',28,0),(490,'RDC   Hall',28,0),(610,'Le toit est réservé',24,0),(645,'aux hélicoptères',24,0),(740,'Merci de ne pas',22,0),(772,'nourrir le chat.',22,0),(815,'Il ment.',22,1)]),1.7,y0+.123,1.60,.40,.58,pi,.006)
     # salon : canapés, table, lampes, statue, plantes
     box('l-tap2',-7.0,-3.2,-.9,3.7,.003,.014,fin('floor.carpet-wool',.9,tint=(.12,.20,.19),sat=.8,nor=2.2),.004)
-    sf=lambda x,y,r,s=1.:kh('GlamVelvetSofa',x,y,.014,r,s);sf(-6.35,1.4,pi/2,1.);put('chair.lounge-midcentury',-3.95,2.5,.014,-pi/2-.5,1.) ;put('chair.lounge-midcentury',-3.95,.35,.014,-pi/2+.4,1.);hav('coffee_table_round_01',-5.05,1.4,.014,0,1.15);journal('l',-5.15,1.25,.46+.02,.6,'IL EST|RENTRÉ','L’ascenseur du 51e aperçu en marche.',D+'une.png',.28,.38) if 0 else None;hav('decorative_book_set_01',-4.9,1.6,.5,0,1.) if os.path.exists(H_+'decorative_book_set_01/ok') else None
+    sf=lambda x,y,r,s=1.:kh('GlamVelvetSofa',x,y,.014,r,s);sf(-6.35,1.4,pi/2,1.);put('chair.lounge-midcentury',-3.80,2.45,.014,pi/2-.5,1.) ;put('chair.lounge-midcentury',-3.80,.35,.014,pi/2+.4,1.);hav('coffee_table_round_01',-5.05,1.4,.014,0,1.15);journal('l',-5.15,1.25,.46+.02,.6,'IL EST|RENTRÉ','L’ascenseur du 51e aperçu en marche.',D+'une.png',.28,.38) if 0 else None;hav('decorative_book_set_01',-4.9,1.6,.5,0,1.) if os.path.exists(H_+'decorative_book_set_01/ok') else None
     hav('horse_head',-6.9,-2.6,1.0,1.9,1.5);lathe('piedestal',[(0,0),(.26,0),(.26,.06),(.20,.10),(.20,.92),(.26,.95),(.26,1.0),(0,1.0)],SN,(-6.9,-2.6,0),40);hav('marble_bust_01',-6.9,5.1,1.0,1.9,1.35);lathe('piedestal',[(0,0),(.26,0),(.26,.06),(.20,.10),(.20,.92),(.26,.95),(.26,1.0),(0,1.0)],SN,(-6.9,5.1,0),40)
     for x,y,n in((-7.2,3.85,'pachira_aquatica_01'),(7.1,3.9,'pachira_aquatica_01'),(-7.1,-6.2,'anthurium_botany_01'),(7.1,-6.2,'anthurium_botany_01')):pot(x,y,.6,.32,NOI);hav('pachira_aquatica_01',x,y,.52,x,1.25,keep=[0])
     hav('vintage_grandfather_clock_01',7.62,2.0-.0,0,-pi/2,1.15);kh('SheenWoodLeatherSofa',6.6,5.2,0,pi+.35,1.) if 0 else None
@@ -402,7 +433,7 @@ def hall():
         for y in(-4.8,-1.6,1.6,4.8):spot('l-mur',(s_*6.6,y,H-.1),(s_*8.0,y,1.6),150,70);lathe('spot-b',[(.05,-.01),(.065,-.01),(.065,0),(0,0)],BRS,(s_*6.6,y,H),18)
     for x in(-4.6,-2.3,2.3,4.6):spot('l-mur',(x,-5.6,H-.1),(x,-7,1.7),130,70)
     for x in(-5,0,5):[area('l-amb',(x,y,H-.06),(0,0,0),3,3,70).__setattr__('visible_glossy',False) for y in(-4,4)]
-    toile('l-toile',(-7.95,-4.8,2.3),1.5,2.0,pi/2 if 0 else -pi/2,9);toile('l-toile2',(-7.95,1.6,2.4),2.2,1.5,-pi/2,5);toile('l-toile3',(7.95,4.8,2.3),1.5,2.0,pi/2,12)
+    tableau_('l-toile',-7.95,-4.8,2.3,1.5,2.0,1,0);tableau_('l-toile2',-7.95,1.6,2.4,2.2,1.5,1,1);tableau_('l-toile3',7.95,4.8,2.3,1.5,2.0,-1,2)
     # ---- la rue : marquise, cordons, trottoir, voiture, réverbères, façades d'en face
     TR=fin('floor.concrete',2.2,tint=(.17,.17,.175),rmul=.55,nor=.8);AS=fin('floor.concrete',3.,tint=(.045,.045,.050),rmul=.32,nor=1.);PB_=mat('s-blanc',(.5,.49,.46),.6)
     box('s-trot',-22,22,y1,12.2,-.12,0,TR);box('s-bord',-22,22,12.2,12.4,-.14,-.005,fin('wall.stone',1.4,tint=(.30,.29,.28)),.01);box('s-route',-22,22,12.4,21.5,-.22,-.16,AS);box('s-trot',-22,22,21.5,24,-.16,-.02,TR);[box('r-h-ligne',a,a+1.6,16.85,17.0,-.16,-.155,PB_) for a in range(-20,20,3)]
@@ -432,7 +463,7 @@ def hall():
         return m
     FA=[fac(i,c) for i,c in enumerate(((58,38,30),(44,42,42),(66,54,42),(34,36,42)))];x=-22.
     for i,(w_,h_) in enumerate(((7.2,13),(6.0,9.5),(8.4,15.5),(6.6,11),(9.6,14),(6.6,10))):box('s-fac',x,x+w_-.05,24,27,-.02,h_,FA[i%4]);box('s-corn',x-.05,x+w_,23.8,24,h_-.35,h_,FA[(i+1)%4]);x+=w_
-    for i,(xx,t,c) in enumerate(((-9.5,'JAZZ',(1,.22,.30)),(1.2,'CAFÉ DE NUIT',(1,.62,.20)),(11.5,'HÔTEL',(.25,.65,1)))):neon('s%d'%i,t,.75 if i!=1 else .60,(xx,23.95,3.1),0,c,18,.022);box('s-vit',xx-1.8,xx+1.8,23.93,23.99,.3,2.6,mat('vit%d'%i,(.02,.02,.02),.2,emit=(1,.74,.42),es=.9));area('neon-sl',(xx,23.2,2.6),(-pi/2,0,0),4,1.2,90).data.color=c
+    for i,(xx,t,c) in enumerate(((-9.5,'JAZZ',(1,.22,.30)),(1.2,'CAFÉ DE NUIT',(1,.62,.20)),(11.5,'HÔTEL',(.25,.65,1)))):neon('s%d'%i,t,.75 if i!=1 else .60,(xx,23.95,3.1),0,c,18,.022);devanture(xx,i);area('neon-sl',(xx,23.2,2.6),(-pi/2,0,0),4,1.2,90).data.color=c
     concierge(5.75,-.55,0,-pi/2);concierge(-2.3,8.0,0,pi/2+.25,'ch2')
 def cabine():
     av=tout();w,d,H=.86,.80,2.40;SN=cmarble('cab-sol',(.022,.018,.016),(.42,.30,.17),.75,3.1,.14);MI=mat('cab-mir',(.86,.87,.88),.02,1)
