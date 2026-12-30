@@ -1,9 +1,9 @@
 # sim.py graine résolution : une vraie explosion en volume (feu + fumée), simulée puis rendue image par image
 import bpy,sys,math,random,os,time;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import manfix;manfix.go()
-SD=int(sys.argv[1]);RES=int(sys.argv[2]);OUT=sys.argv[3];MODE=sys.argv[4] if len(sys.argv)>4 else 'sim';random.seed(SD);import json;V={'beta':2.6,'alpha':-.2,'burn':.42,'vel':1.6,'vor':.42,'fuel':1.7,'ts':1.1,'dis':150,'fv':.9,'fs':1.0,'nf':150,'f1':6,'temp':2.2};V.update(json.loads(os.environ.get('V','{}')));NF=int(V['nf'])
+SD=int(sys.argv[1]);RES=int(sys.argv[2]);OUT=sys.argv[3];MODE=sys.argv[4] if len(sys.argv)>4 else 'sim';random.seed(SD);import json;V={'beta':2.6,'alpha':-.2,'burn':.42,'vel':1.6,'vor':.42,'fuel':1.7,'ts':1.1,'dis':150,'fv':.9,'fs':1.0,'nf':150,'f1':6,'temp':2.2,'dom':(5.0,4.4,5.0)};V.update(json.loads(os.environ.get('V','{}')));NF=int(V['nf'])
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;S.frame_start=1;S.frame_end=NF;S.render.fps=30
 def ob(n,m):o=bpy.data.objects.new(n,m);S.collection.objects.link(o);return o
-bpy.ops.mesh.primitive_cube_add(size=1,location=(0,0,2.45));D=bpy.context.object;D.scale=(5.0,4.4,5.0);bpy.ops.object.transform_apply(location=False,scale=True)
+bpy.ops.mesh.primitive_cube_add(size=1,location=(0,0,V['dom'][2]/2-.05));D=bpy.context.object;D.scale=V['dom'];bpy.ops.object.transform_apply(location=False,scale=True)
 m=D.modifiers.new('f','FLUID');m.fluid_type='DOMAIN';d=m.domain_settings;d.domain_type='GAS';d.resolution_max=RES;d.use_adaptive_domain=True;d.adapt_margin=6;d.use_noise=True;d.noise_scale=2;d.noise_strength=1.6;d.noise_pos_scale=1.8;d.vorticity=V['vor'];d.alpha=V['alpha'];d.beta=V['beta'];d.use_dissolve_smoke=True;d.dissolve_speed=int(V['dis']);d.use_dissolve_smoke_log=False;d.burning_rate=V['burn'];d.flame_smoke=V['fs'];d.flame_vorticity=V['fv'];d.flame_max_temp=3.4;d.flame_ignition=1.5;d.flame_smoke_color=(.05,.045,.04);d.cfl_condition=3;d.time_scale=V['ts']
 d.use_collision_border_bottom=True
 for k in('front','back','left','right','top'):setattr(d,f'use_collision_border_{k}',False)

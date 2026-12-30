@@ -1,5 +1,6 @@
 # rendu.py dossier frames(ex 5,20,60|a:b:n) taille spp sortie
 import bpy,sys,math,os,time
+import json;V={'E':26,'p':2.2,'K':13,'A':6,'T0':1050,'T1':1500,'tp':.9,'alb':.30,'cx':0,'larg':2.2,'dom':(5.0,4.4,5.0),'cz':1.7};V.update(json.loads(os.environ.get('V','{}')))
 OUT,FR,SZ,SPP,DST=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5];os.makedirs(DST,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;import glob
 # on lit les volumes simulés directement (fumée et flamme affinées, température de la grille de base)
@@ -15,15 +16,15 @@ def ma(op,a,b=None,cl=False):
         else:L.new(v,x.inputs[i])
     return x.outputs[0]
 de,fl,te=at('density_noise').outputs['Fac'],at('flame_noise').outputs['Fac'],None
-sc=N.nodes.new('ShaderNodeVolumeScatter');sc.inputs['Color'].default_value=(.30,.27,.25,1);sc.inputs['Anisotropy'].default_value=.25;L.new(ma('MULTIPLY',ma('POWER',ma('MAXIMUM',de,0.),1.15),13),sc.inputs['Density'])
-ab=N.nodes.new('ShaderNodeVolumeAbsorption');ab.inputs['Color'].default_value=(.20,.17,.15,1);L.new(ma('MULTIPLY',de,6),ab.inputs['Density'])
+sc=N.nodes.new('ShaderNodeVolumeScatter');sc.inputs['Color'].default_value=(V['alb'],V['alb']*.9,V['alb']*.83,1);sc.inputs['Anisotropy'].default_value=.25;L.new(ma('MULTIPLY',ma('POWER',ma('MAXIMUM',de,0.),1.15),V['K']),sc.inputs['Density'])
+ab=N.nodes.new('ShaderNodeVolumeAbsorption');ab.inputs['Color'].default_value=(.20,.17,.15,1);L.new(ma('MULTIPLY',de,V['A']),ab.inputs['Density'])
 # la flamme : du blanc au cœur au rouge sombre sur les bords
-f=ma('MULTIPLY',fl,1.,True);T=ma('ADD',ma('MULTIPLY',ma('POWER',f,.9),1500),1050);bb=N.nodes.new('ShaderNodeBlackbody');L.new(T,bb.inputs[0]);em=N.nodes.new('ShaderNodeEmission');L.new(bb.outputs[0],em.inputs['Color']);L.new(ma('MULTIPLY',ma('POWER',f,2.2),26),em.inputs['Strength'])
+f=ma('MULTIPLY',fl,1.,True);T=ma('ADD',ma('MULTIPLY',ma('POWER',f,V['tp']),V['T1']),V['T0']);bb=N.nodes.new('ShaderNodeBlackbody');L.new(T,bb.inputs[0]);em=N.nodes.new('ShaderNodeEmission');L.new(bb.outputs[0],em.inputs['Color']);L.new(ma('MULTIPLY',ma('POWER',f,V['p']),V['E']),em.inputs['Strength'])
 a1=N.nodes.new('ShaderNodeAddShader');a2=N.nodes.new('ShaderNodeAddShader');L.new(sc.outputs[0],a1.inputs[0]);L.new(ab.outputs[0],a1.inputs[1]);L.new(a1.outputs[0],a2.inputs[0]);L.new(em.outputs[0],a2.inputs[1]);L.new(a2.outputs[0],out.inputs['Volume'])
-c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);S.collection.objects.link(co);S.camera=co;co.location=(0,-26,1.7);co.rotation_euler=(math.pi/2+.0145,0,0);c.sensor_fit='HORIZONTAL';c.angle=2*math.atan(2.2/26)
+c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);S.collection.objects.link(co);S.camera=co;co.location=(0,-26,V['larg']-.18);co.rotation_euler=(math.pi/2,0,0);c.sensor_fit='HORIZONTAL';c.angle=2*math.atan(V['larg']/26)
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.20,.28,.48,1);w.node_tree.nodes['Background'].inputs[1].default_value=.05
 l=bpy.data.lights.new('sol','AREA');l.size=5;l.energy=60;l.color=(1,.62,.32);o=bpy.data.objects.new('sol',l);S.collection.objects.link(o);o.location=(0,0,-1.6);o.rotation_euler=(math.pi,0,0);o.visible_camera=False
-CTR=(-2.5,-2.2,0)
+CTR=(-V['dom'][0]/2,-V['dom'][1]/2,0)
 S.render.engine='CYCLES';Y=S.cycles;Y.samples=SPP;Y.use_adaptive_sampling=False;Y.use_denoising=False;Y.volume_bounces=3;Y.max_bounces=4;Y.volume_step_rate=1.4;Y.volume_max_steps=256;S.render.film_transparent=True;S.render.resolution_x=SZ;S.render.resolution_y=SZ;S.render.resolution_percentage=100;S.view_settings.view_transform='Standard'
 im=S.render.image_settings;im.file_format='OPEN_EXR';im.color_mode='RGBA';im.color_depth='16'
 F=[round(int(FR.split(':')[0])*(int(FR.split(':')[1])/int(FR.split(':')[0]))**(i/(int(FR.split(':')[2])-1))) for i in range(int(FR.split(':')[2]))] if ':' in FR else [int(x) for x in FR.split(',')]
