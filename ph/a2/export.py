@@ -1,6 +1,6 @@
 # export.py : la géométrie allégée de l'appartement (pour marcher dedans), export=chemin.npz
 import meshoptimizer as MO
-SAUTE=('vitre','franges','cable','fil','poil','cheveux','herbes','haie','vin-b','vin-c','aq-algues','led-','bi-point','bi-lit-','galet','touche','ligne','index','jac-mousse','mousse','glace','coupe-v','culot','ampoule','filet','joint','r-cercle','r-h','lame-m','vinyl','abat-e','bi-trou','oeil','truffe','fond-e','case','cadre-e','terreau','v-parf','mo-','jac-latte','potted_plant_01_pebbles','potted_plant_02_dirt','bouchon')
+SAUTE=('po-tas-x','pop','jeton','b-et','neon-et','lingot-x','bo-n','cb-bti','h2-moulure','vitre','franges','poil','cheveux','herbes','haie','vin-b','vin-c','aq-algues','led-','bi-point','bi-lit-','galet','touche','ligne','index','jac-mousse','mousse','glace','coupe-v','culot','filet','joint','r-cercle','r-h','lame-m','vinyl','abat-e','bi-trou','oeil','truffe','fond-e','case','cadre-e','terreau','v-parf','mo-','jac-latte','potted_plant_01_pebbles','potted_plant_02_dirt','bouchon')
 GARDE=('haie-c','led-marche-x','filet-x')
 TAG=dict(femme=1,chat=2,disque=3,bras=4,rideau=5,plante=6,bassin=7,jac=8,bain=9,miroir=10,porteg=11,ported=12,pale=13,clavier=14)
 def tag(o):
@@ -15,7 +15,15 @@ def tag(o):
     if n in('miroir-b','v-miroir'):return 10
     if n=='he-pale':return 13
     if n=='touches':return 14
+    if n=='cab-portg':return 24
+    if n=='cab-portd':return 25
+    if n=='sac-frappe' or n=='sac-frappe-l':return 26
+    if o.get('secret'):return 27
     return 0
+bpy.context.view_layer.update();FX_=[]
+for o in bpy.data.objects:
+    k=o.name.split('.')[0]
+    if o.type=='MESH' and k in('bougie','cierge'):b=[o.matrix_world@Vector(c) for c in o.bound_box];FX_.append([round(sum(p.x for p in b)/8,3),round(sum(p.y for p in b)/8,3),round(max(p.z for p in b),3)])
 dg=bpy.context.evaluated_depsgraph_get();OV=[];OI=[];OC=[];nv=0;t0=time.time();brut=0
 def ajoute(P,T,nom,tg,err=None,plein=False):
     global nv,brut
@@ -23,7 +31,8 @@ def ajoute(P,T,nom,tg,err=None,plein=False):
     brut+=len(T);K=np.round(P/2e-4).astype(np.int64);_,i,inv=np.unique(K,axis=0,return_index=True,return_inverse=True);P=P[i].astype(np.float32);T=inv.reshape(-1)[T];T=T[(T[:,0]!=T[:,1])&(T[:,1]!=T[:,2])&(T[:,0]!=T[:,2])]
     if not len(T):return
     dim=(P.max(0)-P.min(0));D_=float(dim.max())
-    if D_<.022:return
+    if D_<.022 and nom not in('fil','cable'):return
+    if nom.startswith('gens-'):err=.0035
     if len(T)>12 and not plein:
         P=np.ascontiguousarray(P-P.min(0)*0);I=np.ascontiguousarray(T.reshape(-1).astype(np.uint32));out=np.zeros(len(I),np.uint32);e=err or min(.0045,max(.0014,D_*.0045));sc=1.;k=MO.simplify(out,I,P,target_index_count=12,target_error=e,options=MO.SIMPLIFY_ERROR_ABSOLUTE|MO.SIMPLIFY_PRUNE);T=out[:k].reshape(-1,3)
         if not len(T):return
@@ -49,7 +58,7 @@ if 'rez' in BLOCS:
     wx=4.35;P=np.array([(wx-.33,-12,.10),(wx-.33,-9.1,.10),(wx-.33,-9.1,2.85),(wx-.33,-12,2.85)]);ajoute(P,np.array([(0,1,2),(0,2,3)]),'vin',0,plein=True)
 for e in ECR:ajoute(np.array(e['P']),np.array([(0,1,2),(0,2,3)]),e['n'],20,plein=True)
 V=np.concatenate(OV);I=np.concatenate(OI);print('GEO',len(V),'sommets',len(I),'triangles, avant',brut,'%.0fs'%(time.time()-t0))
-np.savez_compressed(A0['export'],V=V,I=I,C=np.array(OC,dtype=object),vitres=np.array(json.dumps(VITR)),ecrans=np.array(json.dumps(ECR)),site=np.array(json.dumps(dict(globals().get('SITE',{}),aqu=globals().get('AQU'),hx=HX,zu=ZU))))
+np.savez_compressed(A0['export'],V=V,I=I,C=np.array(OC,dtype=object),vitres=np.array(json.dumps(VITR)),ecrans=np.array(json.dumps(ECR)),site=np.array(json.dumps(dict(globals().get('SITE',{}),aqu=globals().get('AQU'),feux=FX_,hx=HX,zu=ZU))))
 import collections;k=collections.Counter()
 for n,a,b,t in OC:k[n]+=b
 print(k.most_common(24))

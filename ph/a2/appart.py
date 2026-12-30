@@ -9,7 +9,13 @@ if 'rez' in BLOCS:
     VITR+=[dict(o=(WL,YW,0),u=(XW-WL,0,0),v=(0,0,ZC)),dict(o=(-11.7,-5.35,0),u=(0,5.2,0),v=(0,0,ZC))]
 ORZ=tout()
 if 'haut' in BLOCS:exec(open(D+'haut.py').read())
-if 'garage' in BLOCS or 'toit' in BLOCS:exec(open(D+'autres.py').read())
+if set(BLOCS)&{'garage','toit','club','hotel','hall','cabine'}:exec(open(D+'autres.py').read())
+if set(BLOCS)&{'club','hotel','hall','cabine'}:exec(open(D+'sous.py').read())
+O51=tout()
+if set(BLOCS)&{'rez','haut','garage'}:exec(open(D+'chezmoi.py').read())
+if 'hall' in BLOCS:
+    if 'immat' not in globals():s_=open(D+'chezmoi.py').read();exec(s_[s_.index('def immat'):s_.index('def enveloppe')])
+    immat(next(o for o in bpy.data.objects if o.type=='EMPTY' and o.name.startswith('voiture') and not o.parent))
 def sup(f):
     for o in list(bpy.data.objects):
         if f(o):bpy.data.objects.remove(o,do_unlink=True)
@@ -18,15 +24,15 @@ if 'elague' in A0:
     bpy.context.view_layer.update();nb=len(bpy.data.objects)
     for o in list(bpy.data.objects):
         if o.type=='EMPTY':continue
-        b=[o.matrix_world@Vector(c) for c in o.bound_box];cx0,cx1=min(p.x for p in b),max(p.x for p in b);cy0,cy1=min(p.y for p in b),max(p.y for p in b)
-        if A0['elague']=='haut' and o not in ORZ and (cx0>5.35 or cx1<1.55 or cy1<-7.4) or A0['elague']=='rez' and o in ORZ and (cx1<-5.0 or cy1<-7.25):bpy.data.objects.remove(o,do_unlink=True)
+        b=[o.matrix_world@Vector(c) for c in o.bound_box];cx0,cx1=min(p.x for p in b),max(p.x for p in b);cy0,cy1=min(p.y for p in b),max(p.y for p in b);cz0=min(p.z for p in b)
+        if A0['elague']=='haut' and o not in ORZ and cz0>3.7 and (cx0>5.35 or cx1<1.55 or cy1<-7.4) or A0['elague']=='rez' and (o in ORZ or cz0<3.0) and (cx1<-5.0 or cy1<-7.25):bpy.data.objects.remove(o,do_unlink=True)
     bpy.ops.outliner.orphans_purge(do_local_ids=True,do_linked_ids=True,do_recursive=True);print('élagué',nb,len(bpy.data.objects))
 # les vitres sont dessinées en direct ; la ville éclaire vraiment
 sup(lambda o:o.name.startswith(('vitre','garde-v','ville','eau')) and o.type in('MESH','LIGHT') and not o.name.startswith('eau-'))
 sup(lambda o:o.name=='garde' or o.name.startswith('garde.'))
-w=bpy.data.worlds.new('w2');S.world=w;w.use_nodes=True;NW=w.node_tree.nodes;LW=w.node_tree.links;bg=NW['Background'];tcw=NW.new('ShaderNodeTexCoord');mpw=NW.new('ShaderNodeMapping');env=NW.new('ShaderNodeTexEnvironment');pe=D+('env-aube.exr' if AUBE else 'env-nuit.exr');env.image=bpy.data.images.load(pe);LW.new(tcw.outputs['Generated'],mpw.inputs[0]);LW.new(mpw.outputs[0],env.inputs[0]);LW.new(env.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=1.
+w=bpy.data.worlds.new('w2');S.world=w;w.use_nodes=True;NW=w.node_tree.nodes;LW=w.node_tree.links;bg=NW['Background'];tcw=NW.new('ShaderNodeTexCoord');mpw=NW.new('ShaderNodeMapping');env=NW.new('ShaderNodeTexEnvironment');pe=D+('env-aube.exr' if AUBE else 'env-nuit2.exr');env.image=bpy.data.images.load(pe);LW.new(tcw.outputs['Generated'],mpw.inputs[0]);LW.new(mpw.outputs[0],env.inputs[0]);LW.new(env.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=1.
 # le panorama a l'est au centre (+x) et tourne avec le cap ; ici +y regarde AZ0
-mpw.inputs['Rotation'].default_value=(0,0,math.radians(-(170. if AUBE else AZ0)));w.cycles.sampling_method='MANUAL';w.cycles.sample_map_resolution=1024
+mpw.inputs['Rotation'].default_value=(0,0,math.radians(-(170. if AUBE else 0.)));w.cycles.sampling_method='MANUAL';w.cycles.sample_map_resolution=1024
 vl=bpy.context.view_layer
 for g in('L','F','N'):vl.lightgroups.add(name=g)
 w.lightgroup='N';FEU=('feu','fl','buche','foyer','bougie','cierge','braise','flamme')
@@ -96,6 +102,7 @@ if 'complet' in A0:
         L=[math.degrees(math.atan2(p.x,p.y)) for p in P];B=[math.degrees(math.atan2(p.z,math.hypot(p.x,p.y))) for p in P];m=sum(L)/len(L);L=[(q-L[0]+180)%360-180+L[0] for q in L];k=W_/360;x0,x1=math.floor(((min(L)-7+180)*k)/16)*16,math.ceil(((max(L)+7+180)*k)/16)*16;y0,y1=max(0,math.floor((66-max(B)-4)*k/16)*16),min(Hp,math.ceil((66-min(B)+9)*k/16)*16)
         c.longitude_min,c.longitude_max=math.radians(x0/k-180),math.radians(x1/k-180);c.latitude_max,c.latitude_min=math.radians(66-y0/k),math.radians(66-y1/k);S.render.resolution_x=x1-x0;S.render.resolution_y=y1-y0;S.render.filepath=O_+'/%s-e.exr'%n;t=time.time();bpy.ops.render.render(write_still=True);json.dump([x0,y0,x1-x0,y1-y0],open(O_+'/%s-e.json'%n,'w'));print('RENDU avec elle',x0,y0,x1-x0,y1-y0,'%.0fs'%(time.time()-t),flush=True)
         for o in fem:o.hide_render=True
+    if n[0] in 'XY' or n in('Z6','Z7','ZB','ZA'):sys.exit()
     aube();c,Hp=camera(loc);S.render.resolution_x=W_*2//3;S.render.resolution_y=round(W_*2//3*144/360);S.cycles.samples=max(16,int(A0.get('spp',44))*3//4);S.render.filepath=O_+'/%s-j.exr'%n;t=time.time();bpy.ops.render.render(write_still=True);print('RENDU aube','%.0fs'%(time.time()-t),flush=True);sys.exit()
 loc=tuple(float(q) for q in A0['loc'].split(',')) if 'loc' in A0 else NN[A0['node']][:3];P_=tuple(float(q) for q in A0['persp'].split(',')) if 'persp' in A0 else None;c,Hp=camera(loc,P_);Wp=int(A0.get('w',800));SPP=int(A0.get('spp',24))
 S.render.resolution_y=Hp

@@ -39,7 +39,7 @@ def garage():
     for i in range(1,4):box('g-ep',gx0+.70,gx0+.712,-3.55+i*.625-.004,-3.55+i*.625+.004,.12,.84,BRS)
     baskets(gx0+.40,-1.45,.92,.3);hav('football',-5.6,3.4,0,0,1);hav('vintage_suitcase',gx0+.40,-2.2,.92,1.4,.9);champagne(gx0+.42,-3.0,.92,1.)
     cu=bpy.data.curves.new('neon-v','FONT');cu.body='VITA';cu.font=bpy.data.fonts.load('/root/ph/fonts/DejaVuSans.ttf');cu.size=1.15;cu.fill_mode='NONE';cu.bevel_depth=.016;cu.align_x='CENTER';NV=mat('neon-v',(0,0,0),1,emit=(1,.42,.20),es=16);NV['gardec']=1;cu.materials.append(NV);o=obj('neon-txt',cu);o.location=(-1.2,gy0+.11,1.42);o.rotation_euler=(pi/2,0,pi);o.data.space_character=1.25;bpy.context.view_layer.update();me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));me.materials.clear();me.materials.append(NV);n=obj('neon-vita',me);n.matrix_world=o.matrix_world.copy();bpy.data.objects.remove(o)
-    area('neon-vl',(-1.2,gy0+.25,1.8),(-pi/2,0,0),4,.7,22).data.color=(1,.42,.20);kh('SheenWoodLeatherSofa',0,0,0) if 0 else None;put('chair.lounge-midcentury',5.4,2.6,0,-2.3+pi);hav('modern_coffee_table_01',4.6,3.3,0,.4,.8);journal('g',4.6,3.3,.32,.6,'LE PONT|TIENT TOUJOURS','La circulation reprend sur Brooklyn Bridge.',D+'une.png',.28,.38);pot(6.4,3.8,.5,.24,NOI);hav('pachira_aquatica_01',6.4,3.8,.42,.3,1.1,keep=[3])
+    area('neon-vl',(-1.2,gy0+.25,1.8),(-pi/2,0,0),4,.7,22).data.color=(1,.42,.20);kh('SheenWoodLeatherSofa',0,0,0) if 0 else None;put('chair.lounge-midcentury',5.4,2.6,0,-2.3+pi);hav('modern_coffee_table_01',4.6,3.3,0,.4,.8);journal('g',4.6,3.3,.32,.6,'LE PONT|TIENT TOUJOURS','La circulation reprend sur Brooklyn Bridge.',D+'une.png',.28,.38);pot(6.4,3.8,.5,.24,NOI);hav('pachira_aquatica_01',6.4,3.8,.42,.3,1.05,keep=[0])
     for o in tout()-av:
         if o.parent is None:o.location.z+=Z
 def helico(x,y,z,rz):
@@ -81,7 +81,7 @@ def toit():
     # manche à air, mât aux feux rouges, deux fauteuils et une table devant la ville
     lathe('r-mat',[(.05,-.34),(.035,4.6),(0,4.6)],CHR,(-8.6,4.6,0),16);surf('r-manche',lambda i,j:(-8.6-.12-1.5*j,4.6+(.20-.10*j)*math.cos(2*pi*i),4.35-.25*j*j+(.20-.10*j)*math.sin(2*pi*i)),24,12,mat('manche',(.70,.16,.03),.7),cu=True);lathe('neon-ro',[(0,0),(.06,.02),(.06,.10),(0,.13)],mat('nav-r',(0,0,0),1,emit=(1,.03,.02),es=30),(-8.6,4.6,4.62),20)
     put('chair.lounge-midcentury',5.0,3.4,-.34,pi+.5);put('chair.lounge-midcentury',6.4,3.7,-.34,pi-.3);lathe('gueridon',[(0,0),(.17,0),(.17,.02),(.045,.05),(.035,.40),(.05,.43),(0,.43)],BRS,(5.75,4.2,-.34),40);lathe('gueridon-d',[(0,.43),(.30,.43),(.31,.445),(.30,.46),(0,.46)],MAR,(5.75,4.2,-.34),72);coupe(5.68,4.15,.12);coupe(5.85,4.26,.12);hav('binoculars',5.6,4.32,.12,.6,.9)
-    for x,yy in((-9.0,-10.1),(7.1,-10.1),(7.1,1.0),(-9.0,-3)):pot(x,yy,.6,.32,NOI,-.34);put('plant.floor-tall',x,yy,.10,x,1.6,tint=(.36,.42,.33),sat=.62) if 0 else hav('pachira_aquatica_01',x,yy,.18,x,1.2,keep=[3])
+    for x,yy in((-9.0,-10.1),(7.1,-10.1),(7.1,1.0),(-9.0,-3)):pot(x,yy,.6,.32,NOI,-.34);put('plant.floor-tall',x,yy,.10,x,1.6,tint=(.36,.42,.33),sat=.62) if 0 else hav('pachira_aquatica_01',x,yy,.18,x,1.1,keep=[0])
     for a in(.6,2.2,3.9,5.5):spot('r-proj',(cx_+7.0*math.cos(a),cy_+7.0*math.sin(a),.25),(cx_,cy_,1.0),190,60).data.color=(1,.88,.72)
     area('r-amb',(5.7,3.2,3.2),(0,0,0),1.4,1.4,26).visible_glossy=False
     for o in tout()-av:
