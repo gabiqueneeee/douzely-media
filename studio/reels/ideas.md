@@ -13,6 +13,7 @@ Each business has one running character, so people recognise the next one. Use a
 
 ## MendMyApp: the polite raccoon (voice Dan `XA3P1cj7XJexe6Zq0ATX`)
 - This raccoon has your app's customer list. Thanks, Theo. (made 2026-12-26)
+- He knows every user's birthday: row 214, row 215, row 1 is the Earth. (raccoon-cake, 3D, made 2026-12-30)
 - He leaves a one-star review of your security. "Too easy. Would not break in again. Did not need to."
 - Raccoon job interview: "Experience?" "I read other people's invoices." "How did you get in?" "The door asked me to."
 - Your app has a login page. He walks around it. (Blender: a garden gate with no fence, seven locks on the gate)
@@ -69,6 +70,9 @@ Voices: the bear is "Bear" `yU0EHuTjuZhsJiFqbAVB`, the mouse is Georgia K `SnONA
 - Chat with the neighbour: complaint, complaint, "what level are you on?"
 - One breath: how far can it fly? The note goes on, the captions get worried about you.
 - Singing in the car, in the lift, in the library: the bird sinks as you whisper.
+
+## Voices added later
+The frog is Tarquin `7cOBG34AiHrAzs842Rdi`, the Earth is Cornelius `6sFKzaJr574YWVu4UuJF`, slowed to 86% so that she sounds as big as she is.
 
 ## Pictures that exist (img/)
 goose, goose-talk · raccoon, raccoon-talk, raccoon-sip · sloth, sloth-talk, sloth-year · jar, case, bank (labels) · mug-night (background for a chat)

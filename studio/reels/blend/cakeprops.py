@@ -1,4 +1,4 @@
-# Birthday things: a cake with three floors that can land, splash and be blown out, a parachute, party hats, a bath, a duck who does not care, cream on the lens, a Sun that has gone out.
+# Birthday things: a cake with three floors that can land, splash and be blown out, a parachute, party hats, a bath, a duck who does not care, a Sun that has gone out. The cream on the lens and the camera that falls over are in wow.py.
 from birdprops import *
 from testlab import Drops
 from wow import *
@@ -71,20 +71,6 @@ class Duck:  # a rubber duck. It has seen worse
     def __init__(s, k=.42):
         s.k = k; s.e = empty('duck'); Y = mat('#ffc81e', .25); o = [blob('db', [('b', (0, .1, .3), (.5, .62, .36)), ('b', (0, .62, .46), (.2, .26, .16)), ('b', (0, -.25, .55), (.3, .28, .3))], Y, .03, 8)]; s.h = empty('dh', s.e, (0, -.28, .95)); o2 = [ball(.42, (0, 0, 0), Y), blob('beak', [('b', (0, -.44, -.08), (.21, .2, .06)), ('b', (0, -.4, -.13), (.17, .15, .05))], mat('#f2651a', .3), .02, 4)]; [hang(q, s.e) for q in o]; [hang(q, s.h) for q in o2]; s.eyes = [Eye(s.h, (.2 * d, -.32, .12), .13, '#ffc81e', turn=.25 * d, size=.6) for d in (-1, 1)]; s.o = o + o2 + [x for q in s.eyes for x in q.o.children_recursive if x.type != 'EMPTY']
     def set(s, t, at, turn=0, roll=0, pitch=0, look=(0, 0), lids=.6, on=True): vis(s.o, on); s.e.location = at; s.e.rotation_euler = (pitch, roll, turn); s.e.scale = (s.k,) * 3; [q.set(*look, lids * (1 - blink(t, 2.1, 8))) for q in s.eyes]
-class Splat:  # cream on the glass of the camera. It moves with the camera, whatever the camera does
-    def __init__(s, cam, seed=3):
-        s.cam = cam; s.e = empty('splat'); m = mat('#fff4e6', .5, 0, .22); p = mat('#ff5f93', .4, 0, .15); s.o = []; r = lambda i: rnd(seed * 17 + i)
-        for i in range(22):  # a ring of lumps, free in the middle
-            a = i * 2.399; q = .84 + .32 * r(i); x, z = .54 * q * math.cos(a), .95 * q * math.sin(a); k = .06 + .08 * r(i + 40); o = blob('sp', [('b', (0, 0, 0), (k, .02, k * .8)), ('b', (k * .8, 0, -k * .5), (k * .55, .018, k * .5)), ('b', (-k * .7, 0, k * .4), (k * .5, .018, k * .6)), ('s', (0, 0, 0), (.02, 0, -k * (1.0 + 1.3 * r(i + 9))), k * .32, k * .2)], (m, m, p)[i % 3], .012, 3); hang(o, s.e); s.o.append((o, x, z))
-        o = ball(.09, (0, 0, 0), mat('#d3122a', .15, 0, .1)); hang(o, s.e); s.o.append((o, .3, .52)); s.all = [q for q, _, _ in s.o]; [setattr(q, 'visible_shadow', False) for q in s.all]
-    def set(s, u):  # u: seconds since it hit. The first pictures are covered, then it slides away from the middle
-        vis(s.all, u >= 0)
-        if u < 0: return
-        d = .5; H = 36 / s.cam.c.lens * d; g = min(1, .55 + u * 6); s.e.matrix_world = s.cam.o.matrix_world @ Matrix.Translation((0, 0, -d)) @ Matrix.Rotation(-math.pi / 2, 4, 'X') @ Matrix.Diagonal((H * .5, H * .5, H * .5, 1)); o_ = cl(u / .1)
-        for i, (o, x, z) in enumerate(s.o): c = mix(.3, 1, 1 - (1 - o_) ** 2); f = 1 + 1.3 * (1 - o_); o.location = (x * c, 0, z * c - .06 * u * rnd(i)); o.scale = (g * f, 1, g * f)
-def knock(u, back=.9):  # the camera is hit and falls on its side: how far it has rolled (0 to 1), its height (1 to 0). u: seconds since the hit
-    if u <= 0: return 0., 1.
-    a = cl((u - .06) / .34); h = 1 - a * a; r = a * a; b = u - .4; return r + (0 if b < 0 else .1 * math.exp(-b * 7) * -abs(math.sin(b * 16))), h + (0 if b < 0 else .16 * math.exp(-b * 6) * abs(math.sin(b * 16)))
 class Coal:  # the Sun, after somebody has blown her out
     def __init__(s, sun):
         m = mat('#4a4650', .9); s.o = [hang(ball(1, (0, 0, 0), m), sun.e)]; R = blob('ray', [('s', (0, 0, 1.12), (0, 0, 1.38), .16, .04)], mat('#35323c', .95), .03, 4); hang(R, sun.r); s.o.append(R)

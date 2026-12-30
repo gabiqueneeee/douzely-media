@@ -18,7 +18,10 @@ One big and at most two small ones in a reel. They land **on** the joke, never b
 | Giant word, shaking scream | beat `"big"`, `"bigSub"`, `"yell"` | "big" for one or two words |
 | He breathes in the whole room | `LV` and the shot "inhale" in `neighbour.py`, `carry(M, matrix)` | papers fly on curves into the mouth in 0.74 s, somebody small hangs sideways on the nearest thing, camera from the side, then 0.25 s of nothing before the scream |
 | Roofs pop off a whole street | `RFS`, `P['pop']` in `neighbour.py` | one every 0.19 s, each a tone higher, somebody sings under every roof |
+| The camera is knocked over | `knock(u)` and `Splat(cam)` in `wow.py`, `c_rain` in `cake.py` | a thing flies at the lens for 0.7 s, slap and cream, 0.4 s of falling, then the world lies on its side and somebody looks in, chewing. Lens from 24 to 52 while it falls |
+| The light goes out | `dark` in `cake.py`: every lamp off, the white of the eyes shines a little (`Emission Strength` .75) | 0.4 s of silence with nothing but two pairs of eyes, a tiny one and a giant one, blinking one after the other. Then one match |
+| The Sun is blown out like a candle | `Coal` in `cakeprops.py`, `blow` in `cake.py` | 0.35 s of breathing in, 0.7 s of blowing, black on the cut. Afterwards she is grey, she smokes, she wears the party hat |
 
-Still to build, one each week: the video tears in two · a year in one second · the camera is knocked over and lies on its side · someone grabs the edge of the screen · seen from inside a fridge or a letter box.
+Still to build, one each week: a year in one second · someone grabs the edge of the screen · seen from inside a fridge or a letter box.
 
 Drawing time: about 3 s a picture at 62% on this machine for `lunch`, plus a minute to build the scene. Stay under 12 s.

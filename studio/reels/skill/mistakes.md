@@ -28,3 +28,13 @@ Read `day/2026-12-28/notes-1.md` to `notes-6.md` before you build: every trap, p
 - Somebody small who watches with her back to us hides exactly what she looks at (the bow tie). Move her a whole head to the side.
 - The checker said "all good" for both of these. Look at every shot with somebody small in it at 540 wide (`still.sh`), not only at the strips.
 - A film that was drawn after a stop is not finished: look at the finished file and put it in the queue, or it is forgotten.
+
+## 30 December 2026
+- A film took ten minutes to build because `blob` asked Blender for every ball anew: 37 s for one collar. Since today it copies numbers (`_ball` in `toy.py`): a raccoon is built in 3 s instead of 53. If building is slow again, measure each `make()` first.
+- Something enormous looks ordinary when it stands alone. The giant cake became giant when small houses with frightened eyes stood in front of it.
+- A face that looks up needs a **negative** x turn of `E.face`; plus makes the planet blow at its own feet.
+- A list from `new(...)` has no fixed order: never write `L[1]` for one special thing in it, keep the thing itself (a flame stayed one metre wide and hid the raccoon's head).
+- Things that are only posed in one place stand at the origin in all other shots: the sheep's legs came out of the bathtub. Hide first, for every shot, then show.
+- Blinks come from the clock: at the one picture where somebody must be horrified, pass `lids` over 2.
+- Real hits (a landing, the lens, the match) are not faults: name their seconds in `"cuts"` of the script.
+- The caption lay on the sheep's face in the finished film. A caption at 1246 is only right when nobody is there: check every spoken shot with `node draw.mjs NAME stills ...` before drawing, and move `sayAt` into the sky.

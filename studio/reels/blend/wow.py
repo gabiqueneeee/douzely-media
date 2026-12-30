@@ -100,5 +100,19 @@ class Planet:  # the whole Earth, for something that happened to one finger. It 
         for e in s.eyes: e.set(gx, .35 * cl(gx * 2.5), op, 0, 0, 1.25 - .75 * cl(u * 7))
         s.lips.hide_render = bool(wk); s.gob.hide_render = not wk; lay(s.lips, [(.34 * math.sin(q), -2.63 + .1 * abs(q), -.62 - .07 * math.cos(q * 1.3)) for q in [-1 + i * .2 for i in range(11)]], (.03,)); z = .42 * cl(u * 9); s.gob.location = (0, -2.1, -.75); s.gob.scale = (max(.01, z * .8), .62, max(.01, z * 1.1))
         h = u - .3; p = s.at + V(2.05, -1.5, 3.1); s.moon.location = p if h < 0 else p + V(9 * h, -3.5 * h, 5.5 * h); z = .62 * (1 + (0 if h < 0 else -.35 * math.exp(-h * 9) * math.cos(h * 40))); s.moon.scale = (z, z, z); s.moon.rotation_euler = (.1, 0, -.25) if h < 0 else (.1, 9 * h, -.25); s.ring.set(u - .02, s.at, 9.5, 1.15)
+class Splat:  # cream on the glass of the camera. It moves with the camera, whatever the camera does
+    def __init__(s, cam, seed=3):
+        s.cam = cam; s.e = empty('splat'); m = mat('#fff4e6', .5, 0, .22); p = mat('#ff5f93', .4, 0, .15); s.o = []; r = lambda i: rnd(seed * 17 + i)
+        for i in range(22):  # a ring of lumps, free in the middle
+            a = i * 2.399; q = .84 + .32 * r(i); x, z = .54 * q * math.cos(a), .95 * q * math.sin(a); k = .06 + .08 * r(i + 40); o = blob('sp', [('b', (0, 0, 0), (k, .02, k * .8)), ('b', (k * .8, 0, -k * .5), (k * .55, .018, k * .5)), ('b', (-k * .7, 0, k * .4), (k * .5, .018, k * .6)), ('s', (0, 0, 0), (.02, 0, -k * (1.0 + 1.3 * r(i + 9))), k * .32, k * .2)], (m, m, p)[i % 3], .012, 3); hang(o, s.e); s.o.append((o, x, z))
+        o = ball(.09, (0, 0, 0), mat('#d3122a', .15, 0, .1)); hang(o, s.e); s.o.append((o, .3, .52)); s.all = [q for q, _, _ in s.o]; [setattr(q, 'visible_shadow', False) for q in s.all]
+    def set(s, u):  # u: seconds since it hit. The first pictures are covered, then it slides away from the middle
+        [setattr(o, 'hide_render', u < 0) for o in s.all]
+        if u < 0: return
+        d = .5; H = 36 / s.cam.c.lens * d; g = min(1, .55 + u * 6); s.e.matrix_world = s.cam.o.matrix_world @ Matrix.Translation((0, 0, -d)) @ Matrix.Rotation(-math.pi / 2, 4, 'X') @ Matrix.Diagonal((H * .5, H * .5, H * .5, 1)); o_ = cl(u / .1)
+        for i, (o, x, z) in enumerate(s.o): c = mix(.3, 1, 1 - (1 - o_) ** 2); f = 1 + 1.3 * (1 - o_); o.location = (x * c, 0, z * c - .06 * u * rnd(i)); o.scale = (g * f, 1, g * f)
+def knock(u, back=.9):  # the camera is hit and falls on its side: how far it has rolled (0 to 1), its height (1 to 0). u: seconds since the hit
+    if u <= 0: return 0., 1.
+    a = cl((u - .06) / .34); h = 1 - a * a; r = a * a; b = u - .4; return r + (0 if b < 0 else .1 * math.exp(-b * 7) * -abs(math.sin(b * 16))), h + (0 if b < 0 else .16 * math.exp(-b * 6) * abs(math.sin(b * 16)))
 SLOTH = [('d', 0, 1.0, .5), ('s', -.2, 0, .2, 0, .42), ('d', 0, .42, .44), ('d', 0, 1.5, .4), ('d', .02, 1.98, .15), ('s', -.4, .55, -1.05, 1.0, .13), ('s', .4, .55, 1.05, 1.0, .13), ('s', -.22, -.3, -.5, -.72, .15), ('s', .22, -.3, .5, -.72, .15)]  # his shape, arms and legs wide, round the middle of his belly
 def shape(parts, at, k=1.): return [(p[0], *[(v * k + (at[0] if i % 2 == 0 else at[1])) for i, v in enumerate(p[1:-1])], p[-1] * k) for p in parts]

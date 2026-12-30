@@ -2,6 +2,27 @@
  "about": "The posting line, best first. posted: {channel: date}. Each reel goes once to each channel. hold: true means never post it (the still-picture style he rejected).",
  "line": [
   {
+   "reel": "raccoon-cake",
+   "file": "m/reels/raccoon-cake-2.mp4",
+   "made": "2026-12-30",
+   "business": "mendmyapp",
+   "hook": "A stranger knows every|birthday in my app",
+   "title": "Happy birthday, row 214",
+   "text": "He came through the ceiling of the bathroom, inside a cake, to say happy birthday. He had the whole list. The sheep was row 216. The Earth was row 1, and we know now what she wished for.\n\nIf you built your app with AI, a missing rule means that a stranger can ask your database directly and gets every row. The free check shows you, table by table, who can read, add, change and delete.\n\nWhat would he find in your row?",
+   "link": "https://mendmyapp.douzely.com",
+   "tags": "#vibecoding #supabase #buildinpublic #3danimation",
+   "ai_pictures": false,
+   "posted": {},
+   "marks": {
+    "hook": 9,
+    "clear": 9,
+    "funny": 9,
+    "wow": 9,
+    "sound": 8,
+    "moves": 9
+   }
+  },
+  {
    "reel": "raccoon-ask",
    "file": "m/reels/raccoon-ask-1.mp4",
    "made": "2026-12-28",
