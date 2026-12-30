@@ -1,0 +1,38 @@
+# Simule de vraies explosions en volume (feu et fumée) et les dessine image par image.
+name: Explosions Vita
+on: { push: { branches: [vita-rendus], paths: ["boum/GO"] } }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { t: "${{ steps.p.outputs.t }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "t=$(python3 -c "import json;print(json.dumps([l.strip() for l in open('boum/GO') if l.strip()]))")" >> "$GITHUB_OUTPUT"
+  sim:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 19, matrix: { t: "${{ fromJson(needs.plan.outputs.t) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - env: { L: "${{ matrix.t }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q bpy==5.3.1 numpy OpenEXR==3.5.5 pillow --extra-index-url https://download.blender.org/pypi/
+          read nom graine res frames taille spp V <<< "$L"; export V; cd boum; mkdir -p d out; echo "$nom $V"; (time python3 sim.py $graine $res $PWD/d sim) 2>&1 | grep "sim \|real\|Error\|bake" ; ls d/cache/noise | wc -l
+          (time python3 rendu.py d $frames $taille $spp $PWD/out/$nom) 2>&1 | grep "real\|Error" ; python3 voir.py out/$nom out/$nom.png 1 6; [ "$taille" -gt 300 ] || rm -rf out/$nom; echo "nom=$nom" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with: { name: "b-${{ env.nom }}", path: boum/out, retention-days: 2, if-no-files-found: error }
+  livre:
+    needs: sim
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "b-*", path: b, merge-multiple: true }
+      - env: { T: "${{ github.token }}" }
+        run: git init -q r && cd r && git checkout -q -b vita-boum && mv ../b . && git config user.name vita && git config user.email vita@users.noreply.github.com && git add -A && git commit -qm "Explosions Vita" && git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" vita-boum
