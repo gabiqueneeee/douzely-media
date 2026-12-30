@@ -1,0 +1,13 @@
+name: cueille
+on: { push: { branches: [vita-rendus], paths: [ph/CUEILLE] } }
+permissions: { contents: write, actions: read }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "vz-*", path: vz, merge-multiple: true, run-id: "52737490540", github-token: "${{ github.token }}" }
+      - env: { T: "${{ github.token }}" }
+        run: |
+          rm -f vz/*-v.jpg vz/*-vj.jpg; ls vz | wc -l; git init -q r && cd r && git checkout -q -b vita-part && mv ../vz . && git config user.name vita && git config user.email vita@users.noreply.github.com && git add -A && git commit -qm "Images Vita (partiel)" && git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" vita-part
