@@ -26,12 +26,12 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
           pip install -q bpy==5.3.1 numpy pillow scikit-image OpenEXR==3.5.5 pyoidn==2.5.1.0 opencv-python-headless --extra-index-url https://download.blender.org/pypi/
           cd ph && npm i --silent --no-save @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 sharp && node conv.mjs glb raw && cd ..
-          sudo chmod 755 /root && sudo ln -s "$PWD/ph" /root/ph && sudo mkdir -p /root/kh && sudo chown -R $USER /root/kh; git clone -q --depth 1 --filter=blob:none --sparse https://github.com/KhronosGroup/glTF-Sample-Assets /root/kh/g && (cd /root/kh/g && git sparse-checkout set $(for m in CarConcept MaterialsVariantsShoe SunglassesKhronos GlassVaseFlowers GlassHurricaneCandleHolder IridescentDishWithOlives; do echo Models/$m/glTF-Binary; done))
+          sudo chmod 755 /root && sudo ln -s "$PWD/ph" /root/ph && sudo mkdir -p /root/kh && sudo chown -R $USER /root/kh; git clone -q --depth 1 --filter=blob:none --sparse https://github.com/KhronosGroup/glTF-Sample-Assets /root/kh/g && (cd /root/kh/g && git sparse-checkout set $(for m in CarConcept MaterialsVariantsShoe SunglassesKhronos GlassVaseFlowers GlassHurricaneCandleHolder IridescentDishWithOlives GlamVelvetSofa; do echo Models/$m/glTF-Binary; done))
           python3 /root/ph/get.py; read n b e w s <<< "$L"; [ "$e" = - ] && EL= || EL=elague=$e; mkdir -p ex vz
           (time python3 /root/ph/a2/appart.py complet=1 node=$n bloc=$b $EL w=$w spp=$s out=$PWD/ex) 2>&1 | grep "RENDU\|Error\|scène\|real\|Trace\|Kill\|RATÉ"; ls -la ex; free -m | sed -n 2p
           python3 /root/ph/a2/enc.py $n $PWD/ex $PWD/vz; echo "nom=$n" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
-        with: { name: "vz-${{ env.nom }}", path: vz, retention-days: 2, if-no-files-found: error, compression-level: 0 }
+        with: { name: "vz-${{ env.nom }}", path: vz, retention-days: 3, if-no-files-found: error, compression-level: 0 }
   livre:
     needs: image
     if: ${{ !cancelled() }}
