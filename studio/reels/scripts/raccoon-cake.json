@@ -1,0 +1,26 @@
+{
+ "business": "mendmyapp", "format": "beats", "film": true, "blend": "cake", "loop": true, "endSeconds": 0,
+ "hook": "A stranger knows every|birthday in my app",
+ "problem": "My app told a stranger every user's birthday.",
+ "seen": "A cake crashes through the ceiling into a frog's bath and a polite raccoon climbs out of it, because he can read every birthday in the app; cakes flatten houses, a sheep and the camera, until the Earth blows out her candles so hard that the Sun goes out, and in the dark she says what she wished for: privacy.",
+ "marks": {"hook": 9, "clear": 9, "funny": 9, "wow": 9, "sound": 8, "moves": 9},
+ "hush": [["row", 0.0, 0.22], ["dark", 0.0, 0.42], ["wish", 0.0, 0.24]],
+ "cuts": [6.87, 9.3, 12.95, 13.0, 17.85],
+ "hookFrom": "pop", "hookTo": "how",
+ "end": "Built an app with AI?|Check who can read its data. Free.",
+ "beats": [
+  {"id": "slam", "cut": true, "sec": 1.0, "big": "MY APP", "bigSub": "told a stranger|every birthday"},
+  {"id": "pop", "cut": true, "voice": "v_raccoon4", "gain": 2.6, "from": 0.21, "to": 1.43, "before": 0.18, "after": 0.0, "say": "Happy birthday.", "sayAt": 1246},
+  {"id": "how", "cut": true, "voice": "v_frog2", "gain": 2.4, "from": 0.15, "to": 1.8, "before": 0.02, "after": 0.03, "say": "How do you know my birthday?", "sayAt": 1246},
+  {"id": "row", "cut": true, "voice": "v_raccoon4", "gain": 3.6, "from": 3.05, "to": 4.25, "before": 0.26, "after": 0.1, "say": "Row 214.", "sayAt": 1246},
+  {"id": "r215", "cut": true, "voice": "v_raccoon4", "gain": 5.0, "from": 5.49, "to": 6.23, "before": 0.0, "after": 0.1, "say": "Row 215.", "sayAt": 1246},
+  {"id": "r216", "cut": true, "voice": "v_raccoon4", "gain": 5.0, "from": 7.15, "to": 7.99, "before": 0.0, "after": 0.16, "say": "Row 216.", "sayAt": 1246},
+  {"id": "r217", "cut": true, "voice": "v_raccoon4", "gain": 6.6, "from": 8.75, "to": 9.65, "before": 0.12, "after": 0.05, "say": "Row 217.", "sayAt": 1246, "impact": 3},
+  {"id": "rain", "cut": true, "sec": 1.65},
+  {"id": "earth", "cut": true, "voice": "v_raccoon4", "gain": 2.6, "from": 10.5, "to": 11.35, "before": 0.36, "after": 0.06, "say": "Make a wish.", "sayAt": 1246},
+  {"id": "blow", "cut": true, "sec": 1.05},
+  {"id": "dark", "cut": true, "voice": "v_raccoon4", "gain": 2.6, "from": 12.47, "to": 13.51, "before": 0.58, "after": 0.0, "say": "What did you wish for?", "sayAt": 1246},
+  {"id": "wish", "cut": true, "voice": "v_earth1", "gain": 3.0, "from": 0.23, "to": 1.49, "before": 0.24, "after": 0.06, "say": "Privacy.", "sayAt": 1246},
+  {"id": "end", "cut": true, "sec": 2.4, "card": true}
+ ]
+}

@@ -10,14 +10,21 @@ def srgb(h): h = h.lstrip('#'); return np.array([int(h[i:i+2], 16) / 255 for i i
 def empty(name, parent=None, at=(0, 0, 0)): o = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(o); o.location = at; o.parent = parent; o.rotation_mode = 'XYZ'; return o
 def hang(o, parent): o.parent = parent; return o  # where it was built is where it sits in the parent
 def place(o, M): o.matrix_world = M; return o
+_BALL = {}
+def _ball(u, v):  # one ball as numbers. Asking Blender for each ball anew took 37 s for a collar of 16 pieces, this way it takes 0.3 s
+    if (u, v) not in _BALL: q = bmesh.new(); bmesh.ops.create_uvsphere(q, u_segments=u, v_segments=v, radius=1); q.verts.index_update(); _BALL[u, v] = (np.array([tuple(w.co) for w in q.verts], np.float64), [[w.index for w in f.verts] for f in q.faces]); q.free()
+    return _BALL[u, v]
 def blob(name, parts, m, voxel=.04, soft=10):  # balls ('b', middle, (rx,ry,rz)[, turn]) and sausages ('s', from, to, r1, r2) melted into one skin
-    bm = bmesh.new()
+    vs, fs, k = [], [], 0
+    def add(q, M):
+        nonlocal k
+        A = np.array(M); vs.append(q[0] @ A[:3, :3].T + A[:3, 3]); fs.extend([[i + k for i in f] for f in q[1]]); k += len(q[0])
     for p in parts:
-        if p[0] == 'b': M = Matrix.Translation(p[1]) @ (Euler(p[3]).to_matrix().to_4x4() if len(p) > 3 else Matrix()) @ Matrix.Diagonal((*p[2], 1)); bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=1, matrix=M)
+        if p[0] == 'b': add(_ball(40, 24), Matrix.Translation(p[1]) @ (Euler(p[3]).to_matrix().to_4x4() if len(p) > 3 else Matrix()) @ Matrix.Diagonal((*p[2], 1)))
         else:
             a, b = V(p[1]), V(p[2]); n = 9
-            for i in range(n): u = i / (n - 1); bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=14, radius=p[3] + (p[4] - p[3]) * u, matrix=Matrix.Translation(a.lerp(b, u)))
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); bpy.context.view_layer.objects.active = o
+            for i in range(n): u = i / (n - 1); r_ = p[3] + (p[4] - p[3]) * u; add(_ball(24, 14), Matrix.Translation(a.lerp(b, u)) @ Matrix.Diagonal((r_, r_, r_, 1)))
+    me = bpy.data.meshes.new(name); me.from_pydata(np.concatenate(vs).tolist(), [], fs); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); bpy.context.view_layer.objects.active = o
     r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = voxel; q = o.modifiers.new('s', 'SMOOTH'); q.factor = .5; q.iterations = soft
     for k in ('r', 's'): bpy.ops.object.modifier_apply(modifier=k)
     return _fin(o, m)
