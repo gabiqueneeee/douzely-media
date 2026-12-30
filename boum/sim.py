@@ -15,10 +15,17 @@ def src(loc,r,v,f0,f1,fuel):
     for fc in(o.animation_data.action.fcurves if hasattr(o.animation_data.action,'fcurves') else []):
         for k in fc.keyframe_points:k.interpolation='CONSTANT'
     o.hide_render=True;return o
-F1=int(V['f1'])
-src((0,0,.30),.34,(0,0,4.2),2,F1,1.8)
-for i in range(9):a=i*.698+random.uniform(-.3,.3);r_=random.uniform(.16,.42);src((math.cos(a)*r_,math.sin(a)*r_,random.uniform(.14,.30)),random.uniform(.09,.19),(math.cos(a)*random.uniform(1.6,4.4),math.sin(a)*random.uniform(1.6,4.4),random.uniform(1.2,5.4)),2+i%3,F1-1+random.randint(0,3),1.7)
-for i in range(4):a=random.uniform(0,6.28);r_=random.uniform(.3,.7);src((math.cos(a)*r_,math.sin(a)*r_,.2),random.uniform(.10,.16),(math.cos(a)*1.2,math.sin(a)*1.0,random.uniform(2.,3.6)),F1+3+i*4,F1+7+i*4,1.5)
+if V.get('mode')=='feu':
+    # un quartier qui brûle : plusieurs foyers continus, qui respirent, et du vent
+    for i in range(int(V.get('nb',6))):
+        x,y=V['x0']+random.uniform(-.75,.75),random.uniform(-.5,.5);r=random.uniform(.13,.27);o=src((x,y,.12+r*.4),r,(0,0,random.uniform(.7,1.5)),1,NF-1,random.uniform(.8,1.5));w=o.modifiers['f'].flow_settings
+        for f in range(1,NF,14):w.fuel_amount=max(.25,random.uniform(.5,1.7))*V['fuel']/1.7;w.keyframe_insert('fuel_amount',frame=f)
+    bpy.ops.object.effector_add(type='WIND',location=(-6,0,4),rotation=(0,math.pi/2,0));wf=bpy.context.object.field;wf.strength=V.get('vent',1.);wf.flow=.4;wf.noise=.6;bpy.ops.object.effector_add(type='TURBULENCE',location=(0,0,4));tf=bpy.context.object.field;tf.strength=V.get('turb',1.);tf.size=1.4;tf.flow=0
+else:
+    F1=int(V['f1'])
+    src((0,0,.30),.34,(0,0,4.2),2,F1,1.8)
+    for i in range(9):a=i*.698+random.uniform(-.3,.3);r_=random.uniform(.16,.42);src((math.cos(a)*r_,math.sin(a)*r_,random.uniform(.14,.30)),random.uniform(.09,.19),(math.cos(a)*random.uniform(1.6,4.4),math.sin(a)*random.uniform(1.6,4.4),random.uniform(1.2,5.4)),2+i%3,F1-1+random.randint(0,3),1.7)
+    for i in range(4):a=random.uniform(0,6.28);r_=random.uniform(.3,.7);src((math.cos(a)*r_,math.sin(a)*r_,.2),random.uniform(.10,.16),(math.cos(a)*1.2,math.sin(a)*1.0,random.uniform(2.,3.6)),F1+3+i*4,F1+7+i*4,1.5)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT,'s.blend'))
 if MODE=='sim':
     t=time.time();bpy.context.view_layer.objects.active=D;D.select_set(True)

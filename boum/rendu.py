@@ -23,7 +23,7 @@ f=ma('MULTIPLY',fl,1.,True);T=ma('ADD',ma('MULTIPLY',ma('POWER',f,V['tp']),V['T1
 a1=N.nodes.new('ShaderNodeAddShader');a2=N.nodes.new('ShaderNodeAddShader');L.new(sc.outputs[0],a1.inputs[0]);L.new(ab.outputs[0],a1.inputs[1]);L.new(a1.outputs[0],a2.inputs[0]);L.new(em.outputs[0],a2.inputs[1]);L.new(a2.outputs[0],out.inputs['Volume'])
 c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);S.collection.objects.link(co);S.camera=co;co.location=(0,-26,V['larg']-.18);co.rotation_euler=(math.pi/2,0,0);c.sensor_fit='HORIZONTAL';c.angle=2*math.atan(V['larg']/26)
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.20,.28,.48,1);w.node_tree.nodes['Background'].inputs[1].default_value=V['monde']
-l=bpy.data.lights.new('sol','AREA');l.size=5;l.energy=V['sol'];l.color=(1,.62,.32);o=bpy.data.objects.new('sol',l);S.collection.objects.link(o);o.location=(0,0,-1.6);o.rotation_euler=(math.pi,0,0);o.visible_camera=False
+l=bpy.data.lights.new('sol','AREA');l.size=V.get('lt',5);l.energy=V['sol'];l.color=(1,.62,.32);o=bpy.data.objects.new('sol',l);S.collection.objects.link(o);o.location=(V.get('x0',0),0,-1.6);o.rotation_euler=(math.pi,0,0);o.visible_camera=False
 CTR=(-V['dom'][0]/2,-V['dom'][1]/2,0)
 S.render.engine='CYCLES';Y=S.cycles;Y.samples=SPP;Y.use_adaptive_sampling=False;Y.use_denoising=False;Y.volume_bounces=3;Y.max_bounces=4;Y.volume_step_rate=1.4;Y.volume_max_steps=256;S.render.film_transparent=True;S.render.resolution_x=SZ;S.render.resolution_y=SZ;S.render.resolution_percentage=100;S.view_settings.view_transform='Standard'
 im=S.render.image_settings;im.file_format='OPEN_EXR';im.color_mode='RGBA';im.color_depth='16'
