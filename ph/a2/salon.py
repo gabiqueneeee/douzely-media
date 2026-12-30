@@ -60,7 +60,7 @@ def log(x,y,z,r,l,rot,tilt=0,em=1.):
 fx=(F0+F1)/2
 LS=.86 if PO else 1
 log(fx-.14*LS,1.15,Z0+.09,.070,.86*LS,.10);log(fx+.18*LS,1.31,Z0+.09,.074,.84*LS,-.16);log(fx+.02,1.22,Z0+.225,.064,.78,.32,.10);log(fx-.05,1.27,Z0+.33,.052,.60,-.5,-.14)
-for i in range(26):log(fx+random.uniform(-.40,.40) if PO else random.uniform(-.46,.46),random.uniform(1.08,1.36),Z0+.022,random.uniform(.012,.026),random.uniform(.03,.07),random.uniform(0,3),0,1.5)
+for i in range(26):log(fx+(random.uniform(-.40,.40) if PO else random.uniform(-.46,.46)),random.uniform(1.08,1.36),Z0+.022,random.uniform(.012,.026),random.uniform(.03,.07),random.uniform(0,3),0,1.5)
 # niche : bibliothèque
 NB=fin('wall.walnut',1.2,tint=(.34,.27,.23),rot=pi/2,rmul=.7)
 box('niche',C1,XR,YW-.03,YW+.1,0,ZC,NB)
