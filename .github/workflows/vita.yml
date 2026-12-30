@@ -1,0 +1,61 @@
+# Calcule les images de la penthouse de Vita : chaque machine dessine une tranche, puis les tranches sont débruitées et compressées.
+name: Images Vita
+on: { push: { branches: [vita-rendus], paths: ["ph/GO"] } }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { t: "${{ steps.p.outputs.t }}", n: "${{ steps.p.outputs.n }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json
+          L=[x.split(':') for x in open('ph/GO').read().split()]
+          print('t='+json.dumps([f'{n}:{w}:{s}:{p}:{k}' for n,w,s,p in L for k in range(int(p))]));print('n='+json.dumps([x[0] for x in L]))
+          P
+  tranche:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, max-parallel: 19, matrix: { t: "${{ fromJson(needs.plan.outputs.t) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q bpy==5.3.1 numpy --extra-index-url https://download.blender.org/pypi/
+          cd ph && npm i --silent --no-save @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 sharp && node conv.mjs glb raw && cd ..
+          sudo chmod 755 /root && sudo ln -s "$PWD/ph" /root/ph
+          IFS=: read n w s p k <<< "${{ matrix.t }}"; mkdir -p ex; cd ph/apt; python3 go.py node=$n w=$w spp=$s parts=$p part=$k out=$GITHUB_WORKSPACE/ex/$n.exr | grep "RENDU\|tranche\|SANS\|Error"; ls -la $GITHUB_WORKSPACE/ex; echo "nom=$n-$k" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with: { name: "t-${{ env.nom }}", path: ex, retention-days: 1, if-no-files-found: error, compression-level: 0 }
+  image:
+    needs: [plan, tranche]
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { n: "${{ fromJson(needs.plan.outputs.n) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "t-${{ matrix.n }}-*", path: ex, merge-multiple: true }
+      - run: |
+          pip install -q numpy OpenEXR==3.5.5 pillow pyoidn==2.5.1.0 scipy; sudo chmod 755 /root && sudo ln -s "$PWD/ph" /root/ph
+          ls -la ex; python3 ph/apt/enc.py ${{ matrix.n }} $PWD/ex/${{ matrix.n }}.exr $PWD/vz
+      - uses: actions/upload-artifact@v4
+        with: { name: "vz-${{ matrix.n }}", path: vz, retention-days: 2, if-no-files-found: error, compression-level: 0 }
+  livre:
+    needs: image
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "vz-*", path: vz, merge-multiple: true }
+      - env: { T: "${{ github.token }}" }
+        run: |
+          ls -la vz; git init -q r && cd r && git checkout -q -b vita-images && mv ../vz . && git config user.name vita && git config user.email vita@users.noreply.github.com && git add -A && git commit -qm "Images Vita" && git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}" vita-images
