@@ -24,7 +24,7 @@ def enveloppe(x,y,z,r):
 LET=mat('lettre-or',(.72,.47,.20),.3,1,emit=(1,.86,.62),es=1.5)
 def nain(x,y,z,r,s=.6):hav('garden_gnome',x,y,z,r,s)
 def rez51():
-    cuisinier(-4.12,-8.66,0,-pi/2-.10);gouvernante(3.02,-6.22,0,pi+.62)
+    pass# le chef et Rose sont vivants : dessinés en direct
     texte3d('nom-asc','LEPLINGARD',.115,(2.2,-6.965,2.60),pi,LET,.010,esp=1.12);spot('m-asc',(2.4,-5.3,3.55),(2.6,-6.9,1.3),130,64,.08);plaque('chez',laiton_grave(640,420,[(96,'51',96,1),(214,'Gabriel Leplingard',42,1),(284,'chez lui',30,0),(352,'Frapper. Le chat décide.',24,0)]),1.36,-6.965,1.55,.26,.171,pi,.008)
     enveloppe(-9.72,-3.62,.7745,1.2);enveloppe(-9.78,-3.50,.7775,1.55);hav('magnifying_glass_01',-9.95,-3.22,.774,1.1,1.).__setattr__('rotation_euler',(pi/2*0,pi/2*0,1.1)) if 0 else hav('seadogs_compass',-9.55,-3.72+.0,.774,.5,1.) if 0 else None
     # la gamelle de Marcel, le robot aspirateur, le nain qui observe
