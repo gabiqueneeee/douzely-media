@@ -18,7 +18,7 @@ def src(loc,r,v,f0,f1,fuel):
 if V.get('mode')=='feu':
     # un quartier qui brûle : plusieurs foyers continus, qui respirent, et du vent
     for i in range(int(V.get('nb',6))):
-        x,y=V['x0']+random.uniform(-.75,.75),random.uniform(-.5,.5);r=random.uniform(.13,.27);o=src((x,y,.12+r*.4),r,(0,0,random.uniform(.7,1.5)),1,NF-1,random.uniform(.8,1.5));w=o.modifiers['f'].flow_settings
+        x,y=V['x0']+random.uniform(-1,1)*V.get('ex',.5),random.uniform(-.4,.4);r=random.uniform(.13,.27);o=src((x,y,.12+r*.4),r,(0,0,random.uniform(.7,1.5)),1,NF-1,random.uniform(.8,1.5));w=o.modifiers['f'].flow_settings
         for f in range(1,NF,14):w.fuel_amount=max(.25,random.uniform(.5,1.7))*V['fuel']/1.7;w.keyframe_insert('fuel_amount',frame=f)
     bpy.ops.object.effector_add(type='WIND',location=(-6,0,4),rotation=(0,math.pi/2,0));wf=bpy.context.object.field;wf.strength=V.get('vent',1.);wf.flow=.4;wf.noise=.6;bpy.ops.object.effector_add(type='TURBULENCE',location=(0,0,4));tf=bpy.context.object.field;tf.strength=V.get('turb',1.);tf.size=1.4;tf.flow=0
 else:
