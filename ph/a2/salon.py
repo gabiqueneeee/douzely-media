@@ -12,7 +12,7 @@ PO=CAM=='p';YW=1.6;ZC=5.4 if PO else 3.6;XL=-5.2;XR=4.35
 on=lambda p:1. if PASS in('all',p) else 0.
 FI,LA,CI=on('fire'),on('lamp'),on('city')
 box('sol',XL,XR,-7,YW+.2,-.1,0,SOL);TR=(3.02,XR,-6.35,-2.15)# trémie de l'escalier
-box('plafond',XL,TR[0],-7,YW+.2,ZC,ZC+.22,CEI);box('plafond',TR[0],XR,-7,TR[2],ZC,ZC+.22,CEI);box('plafond',TR[0],XR,TR[3],YW+.2,ZC,ZC+.22,CEI);box('nez',TR[0]-.012,TR[0]+.004,TR[2],TR[3],ZC-.004,ZC+.22,BRS);box('nez',TR[0],XR,TR[3]-.004,TR[3]+.012,ZC-.004,ZC+.22,BRS)
+box('plafond',XL,TR[0],-7,YW+.2,ZC,ZC+.115,CEI);box('plafond',TR[0],XR,-7,TR[2],ZC,ZC+.115,CEI);box('plafond',TR[0],XR,TR[3],YW+.2,ZC,ZC+.115,CEI);box('nez',TR[0]-.012,TR[0]+.004,TR[2],TR[3],ZC-.004,ZC+.22,BRS);box('nez',TR[0],XR,TR[3]-.004,TR[3]+.012,ZC-.004,ZC+.22,BRS)
 PY0,PY1,PZ=-5.30,-2.75,2.72# le passage vers la bibliothèque
 box('gauche',XL-.22,XL,-7,PY0,0,ZC,PLA);box('gauche',XL-.22,XL,PY1,YW+.2,0,ZC,PLA);box('gauche',XL-.22,XL,PY0,PY1,PZ,ZC,PLA);box('droite',XR,XR+.1,-7,YW+.2,0,ZC+3,WAL);box('fond',XL,XR,-7.1,-7,0,ZC,PLA)
 # baies vitrées : acier noir
