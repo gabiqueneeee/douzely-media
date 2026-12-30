@@ -22,11 +22,11 @@ jobs:
       - env: { L: "${{ matrix.t }}" }
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
-          pip install -q bpy==5.3.1 numpy OpenEXR==3.5.5 pillow --extra-index-url https://download.blender.org/pypi/
+          pip install -q bpy==5.3.1 numpy OpenEXR==3.5.5 pillow pyoidn==2.5.1.0 --extra-index-url https://download.blender.org/pypi/
           read nom graine res frames taille spp V <<< "$L"; export V; cd boum; mkdir -p d out; echo "$nom $V"; (time python3 sim.py $graine $res $PWD/d sim) 2>&1 | grep "sim \|real\|Error\|bake" ; ls d/cache/noise | wc -l
-          (time python3 rendu.py d $frames $taille $spp $PWD/out/$nom) 2>&1 | grep "real\|Error" ; python3 voir.py out/$nom out/$nom.png 1 6; [ "$taille" -gt 300 ] || rm -rf out/$nom; echo "nom=$nom" >> $GITHUB_ENV
+          (time python3 rendu.py d $frames $taille $spp $PWD/out/$nom) 2>&1 | grep "real\|Error" ; [ "$taille" -gt 300 ] || python3 voir.py out/$nom out/$nom.png 1 6; [ "$taille" -gt 300 ] || rm -rf out/$nom; echo "nom=$nom" >> $GITHUB_ENV
       - uses: actions/upload-artifact@v4
-        with: { name: "b-${{ env.nom }}", path: boum/out, retention-days: 2, if-no-files-found: error }
+        with: { name: "b-${{ env.nom }}", path: boum/out, retention-days: 2, if-no-files-found: error, compression-level: 0 }
   livre:
     needs: sim
     if: ${{ !cancelled() }}
