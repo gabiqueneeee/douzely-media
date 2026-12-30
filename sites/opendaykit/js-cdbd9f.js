@@ -195,7 +195,7 @@
     q2: '會保留小朋友的哪些資料？', a2: '名字和出生月份。家長方面：姓名，以及一個電話或電郵。另外還有參觀和問題。沒有身份證號碼、照片或文件。家長可自行刪除資料，學校亦可一按刪除舊家庭。',
     q3: '由誰核對各種語言？', a3: '由您的學校核對，工具會顯示還有哪些未核對。初稿由我們在人工智能協助下撰寫。我們的母語是法語，英語流利，普通話只有基本程度，也不會說廣東話，所以中文內容必須由學校的人讀過，才可讓家長看到。',
     q4: '它會自動傳送訊息嗎？', a4: '不會。工具只會寫好訊息，並在 WhatsApp 或電郵開啟，由學校的職員親自按傳送。', q5: '它會取代我們的收生程序嗎？', a5: '不會。它處理查詢、參觀和取錄通知，不收報名表、文件或款項。', q6: '如果您不再做下去呢？', a6: '我們為您製作的一切，包括程式碼和帳戶，都屬於您。其他開發人員可以接手。', q7: '家長需要下載應用程式或開帳戶嗎？', a7: '不需要。這是一個網頁，家長用手機打開學校網站或訊息內的連結便可。',
-    whoH: '製作人', whoP: 'OpenDayKit 是新的，您會是首批學校之一，所以首批學校的收費較低。我們是香港一間很小的公司，由一名中學最後一年的學生營運。我們為您製作的一切都屬於您，包括帳戶。', mail: '寫信給我們', copy: '複製電郵地址', fTool: '工具', fTour: '示範', fNot: '與 WhatsApp 並無關聯。本網站不使用 cookies，也不會從其他網站載入任何內容。', copied: '已複製：', noCopy: '電郵地址：', subject: 'OpenDayKit：我們學校的查詢', nothing: '示範學校尚未回答這個問題。在工具內，這條問題會列入學校的清單。', nothingB: '未有答案'
+    whoH: '製作人', whoP: 'OpenDayKit 是新的，您會是首批學校之一，所以首批學校的收費較低。我們是香港一間很小的公司，由一名十八歲的學生營運。我們為您製作的一切都屬於您，包括帳戶。', mail: '寫信給我們', copy: '複製電郵地址', fTool: '工具', fTour: '示範', fNot: '與 WhatsApp 並無關聯。本網站不使用 cookies，也不會從其他網站載入任何內容。', copied: '已複製：', noCopy: '電郵地址：', subject: 'OpenDayKit：我們學校的查詢', nothing: '示範學校尚未回答這個問題。在工具內，這條問題會列入學校的清單。', nothingB: '未有答案'
   };
   var MORE = { title: document.title, copied: 'Copied: ', noCopy: 'The address is ', subject: 'OpenDayKit for our school', nothing: 'The sample school has no answer to this. In the tool, the question goes on the school’s list.', nothingB: 'No answer yet' };
   function w(k) { return lang === 'tc' ? TC[k] : EN[k] || MORE[k]; }
