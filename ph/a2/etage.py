@@ -190,7 +190,7 @@ for i in range(60):a=random.uniform(0,2*pi);r_=random.uniform(0,.34)**1.;o=lathe
 box('t-tapis',FXT-2.2,FXT+1.45,FYT-1.35,FYT+1.25,.0,.012,fin('floor.carpet-wool',.9,tint=(.42,.36,.30),sat=.3,nor=2),.004)
 # transats devant l'eau
 for x in(9.2,10.6):
-    E=obj('transat',None);E.location=(x,-1.35,0);E.rotation_euler=(0,0,.04)
+    E=obj('transat',None);E.location=(x,-1.35,0);E.rotation_euler=(0,0,pi+.04)
     for o in(box('tr-b',-.33,.33,-.98,.98,.20,.25,TEK,.006),mou('tr-c',-.31,.31,-.96,.30,.24,.34,LIN,.04,.006,int(x))):o.parent=E
     o=mou('tr-d',-.31,.31,-.02,.70,-.05,.05,LIN,.04,.006,int(x)+3);o.parent=E;o.location=(0,.28,.30);o.rotation_euler=(-.62+pi*0,0,0);o.rotation_euler=(.62,0,0)
     for a in(-.27,.27):
@@ -223,7 +223,7 @@ for o in plaid([(.53,.33),(.525,.47),(.50,.50),(.30,.507),(.05,.507),(-.12,.52),
 for k,e in((.10,.05),(.21,.014)):
     a,b,c,d=FXT-2.2+k,FXT+1.45-k,FYT-1.35+k,FYT+1.25-k
     for q in((a,b,c,c+e),(a,b,d-e,d),(a,a+e,c,d),(b-e,b,c,d)):box('t-filet',*q,.0118,.0134,RB)
-for x in(9.05,10.45):o=mou('serviette',x-.14,x+.42,-2.22,-2.06,.34,.46,LIN,.055,.004,int(x*3))
+for x in(9.05,10.45):o=mou('serviette',x-.14,x+.42,-.66,-.50,.34,.46,LIN,.055,.004,int(x*3))
 # jardinières basses le long du garde-corps, herbes hautes
 def herbes(x0,x1,y0,y1,h,n,seed):
     R=random.Random(seed);box('jard',x0,x1,y0,y1,0,.42,BLK,.006);v=[];f=[]

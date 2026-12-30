@@ -1,3 +1,4 @@
+import logging;logging.disable(logging.CRITICAL)
 import bpy,math,random,sys,os,json
 from mathutils import Vector,Matrix,Euler
 A=dict(a.split('=') for a in sys.argv[1:]);CAM=A.get('cam','l');PASS=A.get('pass','all');RW=int(A.get('w',640));SPP=int(A.get('spp',48));OUT=A.get('out','/root/ph/prev.png')

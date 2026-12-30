@@ -161,7 +161,7 @@ def biblio(plein=True):
     z=book(-10.10,-2.02,.77,.24,.17,.034,.12,(.09,.035,.025));z=book(-10.10,-2.03,z,.22,.155,.028,-.06,(.035,.05,.04));z=book(-10.09,-2.02,z,.21,.15,.03,.22,(.20,.13,.07));z=book(-10.10,-2.02,z,.19,.13,.022,.02,(.045,.065,.085))
     cup(-9.72,-2.28,.7735,1.05)
     # fauteuil de bureau, fauteuil de lecture, lampe, globe terrestre, tapis
-    put('chair.lounge-midcentury' if 0 else 'chair.arm-modern',-8.78,-2.80,0,pi/2+pi+.12,1.0,tint=(.40,.22,.13))
+    put('chair.lounge-midcentury' if 0 else 'chair.arm-modern',-8.72,-2.80,0,pi/2+.12,1.0,tint=(.40,.22,.13))
     box('b-tapis',-10.9,-7.1,-4.75,-.85,0,.014,fin('floor.carpet-wool',.9,tint=(.30,.085,.055),sat=.9,nor=2),.005)
     RD=fin('floor.carpet-wool',.9,tint=(.58,.42,.26),sat=.7,nor=1.6)
     for k,e in((.12,.05),(.24,.014),(.34,.014)):
