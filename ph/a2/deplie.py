@@ -12,8 +12,10 @@ def fait(sa):
     for j,p in enumerate(PT):
         x=OB[p['o']];t=x['t'][p['w']];u,inv=np.unique(t.reshape(-1),return_inverse=True);a=x['a'][u]
         if salle((a[:,:3].min(0)+a[:,:3].max(0))/2)!=sa:continue
-        t=inv.reshape(-1,3).astype(np.uint32);A.add_mesh(((a[:,:3]-a[:,:3].min(0))/(p['p']*K)).astype(np.float32),t,a[:,3:6].astype(np.float32));idx.append((j,u))
-    c=xatlas.ChartOptions();c.max_iterations=1;c.normal_deviation_weight=1.2;c.max_cost=3.;c.normal_seam_weight=2.
+        t=inv.reshape(-1,3).astype(np.uint32)
+        if p.get('fl'):t=t[:,::-1].copy();a=a.copy();a[:,3:6]*=-1
+        A.add_mesh(((a[:,:3]-a[:,:3].min(0))/(p['p']*K)).astype(np.float32),t,a[:,3:6].astype(np.float32));idx.append((j,u))
+    c=xatlas.ChartOptions();c.max_iterations=2;c.normal_deviation_weight=1.;c.max_cost=6.;c.normal_seam_weight=.5;c.roundness_weight=.02;c.straightness_weight=4.
     q=xatlas.PackOptions();q.resolution=4096;q.padding=2;q.blockAlign=True;q.texels_per_unit=1.;q.bilinear=True;q.bruteForce=False;q.max_chart_size=4088
     A.generate(c,q);print(sa,len(idx),'pages',A.atlas_count,A.width,A.height,'pièces',A.chart_count,[round(A.get_utilization(i),2) for i in range(A.atlas_count)],'%.0fs'%(time.time()-t0),flush=True)
     R=[]

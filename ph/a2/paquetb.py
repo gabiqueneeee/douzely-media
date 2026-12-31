@@ -7,7 +7,7 @@ for f in sorted(glob.glob(CU+'/atl-*.pkl')):
     sa=os.path.basename(f)[4:-4]
     n,R=pickle.load(open(f,'rb'))
     for j,vi,ind,uv,pg in R:
-        x=OB[PT[j]['o']];a=x['a'][vi];tp=pg[ind[:,0]]
+        x=OB[PT[j]['o']];a=x['a'][vi].copy();a[:,3:6]*=-1 if PT[j].get('fl') else 1;tp=pg[ind[:,0]]
         for q in np.unique(tp):
             if q>=n:continue
             t=ind[tp==q];PG.setdefault(f'{sa}{q}',[]).append((a[:,:6],uv,t,x['tg']))
@@ -54,7 +54,7 @@ petit=[];tot=0
 for p in M['pages']:
     k=p['k'];f=lambda g:np.load(f'{IM}/{k}-{g}l.npz')['a'].astype(np.float32)
     if not os.path.exists(f'{IM}/{k}-Ll.npz'):print('manque',k);continue
-    L,N=f('L'),f('N');F=f('F') if os.path.exists(f'{IM}/{k}-Fl.npz') else L*0+1e-4;lu=F@np.array([.2126,.7152,.0722],np.float32);s=[float(max(.05,np.percentile(v,99.95))) for v in(L,lu,N)];cf=(F.reshape(-1,3).mean(0)/max(1e-9,lu.mean())).round(3).tolist();e=lambda v,m:np.clip(np.cbrt(np.clip(v/m,0,1))*255+.5,0,255).astype(np.uint8)
+    L,N=f('L'),f('N');F=f('F') if os.path.exists(f'{IM}/{k}-Fl.npz') else L*0+1e-4;lu=F@np.array([.2126,.7152,.0722],np.float32);s=[float(min(7.,max(.05,np.percentile(v,99.95)))) for v in(L,lu,N)];cf=(F.reshape(-1,3).mean(0)/max(1e-9,lu.mean())).round(3).tolist();e=lambda v,m:np.clip(np.cbrt(np.clip(v/m,0,1))*255+.5,0,255).astype(np.uint8)
     a=np.dstack([e(L,s[0])[...,::-1],e(lu,s[1])]);b=e(N,s[2])[...,::-1];p['s']=[round(v,4) for v in s];p['cf']=cf;W=[('a',open(f'{IM}/{k}-alb.webp','rb').read()),('n',open(f'{IM}/{k}-nm.webp','rb').read()),('l',web(a,90)),('m',web(b,86))]
     if os.path.exists(f'{IM}/{k}-Jl.npz'):J=f('J');sj=float(max(.05,np.percentile(J,99.95)));p['sj']=round(sj,4);jj=web(e(J,sj)[...,::-1],86);ecrit(f'{OUT}/B{Z}-{k}j.bin',[('l',jj)])
     ecrit(f'{OUT}/B{Z}-{k}.bin',W);tot+=sum(len(b) for _,b in W);r=lambda im,n:cv2.resize(im,(n,n),interpolation=cv2.INTER_AREA);al_=cv2.imread(f'{IM}/{k}-alb.webp');nm=cv2.imread(f'{IM}/{k}-nm.webp',-1);petit+=[(k+'a',web(r(al_,1024),80)),(k+'n',web(r(nm,512),80)),(k+'l',web(r(a,512),86)),(k+'m',web(r(b,512),80))];print(k,[len(b)//1024 for _,b in W],p['s'],cf)

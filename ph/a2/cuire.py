@@ -38,6 +38,12 @@ for o in list(bpy.data.objects):
     uvl=next((u for u in m.uv_layers if u.active_render),None) or (m.uv_layers[0] if len(m.uv_layers) else None)
     if uvl:
         q=np.zeros(len(m.loops)*2,np.float32);uvl.data.foreach_get('uv',q) if hasattr(uvl,'data') else uvl.uv.foreach_get('vector',q);U=q.reshape(-1,2)
+    def _uv(x):
+        if not x or not x.use_nodes:return False
+        for q in x.node_tree.nodes:
+            if q.type in('TEX_IMAGE','UVMAP','NORMAL_MAP','TANGENT') or q.type=='TEX_COORD' and q.outputs['UV'].links:return True
+        return False
+    if not any(_uv(s_.material) for s_ in o.material_slots):U=U*0
     K_=np.zeros(nt,np.int32);m.loop_triangles.foreach_get('material_index',K_);lo=P.min(0);hi=P.max(0)
     LP=P[LV];G=(LP-lo)/np.maximum(hi-lo,1e-6);W=LP@M[:3,:3].T+M[:3,3];Mi=np.linalg.inv(M[:3,:3]).T;Nw=N@Mi.T;Nw/=np.linalg.norm(Nw,axis=1)[:,None]+1e-9
     T=T.reshape(-1,3)
@@ -120,7 +126,7 @@ import glob
 for sa in sorted(os.path.basename(f)[4:-4] for f in glob.glob(O_+'/atl-*.pkl')):
     n,R=pickle.load(open(O_+'/atl-%s.pkl'%sa,'rb'));bp=[[] for _ in range(n)]
     for j,vi,ind,uv,pg in R:
-        p=PT[j];x=OB[p['o']];a=x['a'][vi];kt=x['k'][p['w']];tp=pg[ind[:,0]]
+        p=PT[j];x=OB[p['o']];a=x['a'][vi].copy();a[:,3:6]*=-1 if p.get('fl') else 1;kt=x['k'][p['w']];tp=pg[ind[:,0]]
         for q in np.unique(tp):
             if q>=n:continue
             w=tp==q;t=ind[w];u,inv=np.unique(t.reshape(-1),return_inverse=True);bp[q].append((a[u],inv.reshape(-1,3),kt[w],uv[u]))

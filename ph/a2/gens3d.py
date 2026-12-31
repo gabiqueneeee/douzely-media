@@ -15,7 +15,9 @@ def tex(m):
             n=l.from_node
             if n.name in vus:continue
             vus.add(n.name)
-            if n.type=='TEX_IMAGE' and n.image and im is None:im=bpy.path.abspath(n.image.filepath) or n.image.name
+            if n.type=='TEX_IMAGE' and n.image and im is None:
+                im=bpy.path.abspath(n.image.filepath) or n.image.name
+                if not os.path.exists(im):os.makedirs('/tmp/imb',exist_ok=True);im='/tmp/imb/%s.png'%n.image.name.replace('/','_').replace('.','_');n.image.filepath_raw=im;n.image.file_format='PNG';n.image.save()
             if n.type=='MIX' and n.data_type=='RGBA':
                 for k in(6,7):
                     if not n.inputs[k].links:ti=tuple(ti[j]*n.inputs[k].default_value[j] for j in range(3)) if n.blend_type=='MULTIPLY' else ti

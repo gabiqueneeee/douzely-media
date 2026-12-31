@@ -1,23 +1,14 @@
-rez S0 96 J
-rez S1 96 J
-rez S2 96 J
-rez S3 96 J
-rez S4 96 J
-rez S5 96 J
-rez L0 96 J
-rez L1 96 J
-rez L2 96 J
-rez L3 96 J
-rez K0 96 J
-rez K1 96 J
-haut H0 96 J
-haut H1 96 J
-haut H2 96 J
-haut H3 96 J
-haut H4 96 J
-haut H5 96 J
-haut T0 96 J
-haut T1 96 J
-haut T2 96 J
-haut T3 96 J
-haut T4 96 J
+rez K0 72
+rez K1 72
+rez K2 72
+rez L0 72
+rez L1 72
+rez L2 72
+rez L3 72
+rez S0 72
+rez S1 72
+rez S2 72
+rez S3 72
+rez S4 72
+rez S5 72
+rez S6 72
