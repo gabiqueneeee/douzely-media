@@ -19,6 +19,7 @@ def tag(o):
     if n=='cab-portd':return 25
     if n=='sac-frappe' or n=='sac-frappe-l':return 26
     if o.get('secret'):return 27
+    if n=='l-aile':return 28
     return 0
 bpy.context.view_layer.update();FX_=[]
 for o in bpy.data.objects:

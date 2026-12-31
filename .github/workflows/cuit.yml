@@ -1,0 +1,35 @@
+# Cuit la lumière et les matières de l'appartement sur les vraies formes : une machine par page.
+name: Cuisson Vita
+on: { push: { branches: [vita-rendus], paths: ["ph/CUIT"] } }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { t: "${{ steps.p.outputs.t }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "t=$(python3 -c "import json;print(json.dumps([l.strip() for l in open('ph/CUIT') if l.strip()]))")" >> "$GITHUB_OUTPUT"
+  page:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { t: "${{ fromJson(needs.plan.outputs.t) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { L: "${{ matrix.t }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 xz-utils >/dev/null
+          pip install -q bpy==5.3.1 numpy scipy pillow scikit-image OpenEXR==3.5.5 pyoidn==2.5.1.0 opencv-python-headless meshoptimizer xatlas embreex --extra-index-url https://download.blender.org/pypi/
+          cd ph && npm i --silent --no-save @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0 sharp && node conv.mjs glb raw && cd ..
+          sudo chmod 755 /root && sudo ln -s "$PWD/ph" /root/ph && sudo mkdir -p /root/kh && sudo chown -R $USER /root/kh; git clone -q --depth 1 --filter=blob:none --sparse https://github.com/KhronosGroup/glTF-Sample-Assets /root/kh/g && (cd /root/kh/g && git sparse-checkout set $(for m in CarConcept MaterialsVariantsShoe SunglassesKhronos GlassVaseFlowers GlassHurricaneCandleHolder IridescentDishWithOlives GlamVelvetSofa; do echo Models/$m/glTF-Binary; done))
+          python3 /root/ph/get.py; read b pg s <<< "$L"; xz -dk ph/cu/$b/*.xz; C=$PWD/ph/cu/$b; EX=$(cat ph/cu/$b/args 2>/dev/null)
+          (time python3 /root/ph/a2/appart.py bloc=$b $EX cuit=$C etape=cuit pages=$pg spp=$s rl=2048 passe=L,F,N,emi,nor,alb,mat) 2>&1 | grep "CUIT\|Error\|scène\|real\|Trace\|Kill\|line"
+          (time python3 /root/ph/a2/appart.py bloc=$b $EX cuit=$C etape=cuit pages=$pg spp=$s rl=2048 passe=J) 2>&1 | grep "CUIT\|Error\|real\|Trace\|Kill"
+          mkdir -p out/$b; for p in ${pg//,/ }; do python3 /root/ph/a2/finit.py $C $p; done; mv $C/*.webp $C/*l.npz out/$b/; ls -la out/$b; echo "nom=${b//,/-}-${pg//,/-}" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with: { name: "c-${{ env.nom }}", path: out, retention-days: 3, if-no-files-found: error, compression-level: 0 }

@@ -112,8 +112,8 @@ HOM=[('caucasian-male-young',1.),('universal-male-young-averagemuscle-averagewei
 FEM=[('caucasian-female-young',1.),('universal-female-young-averagemuscle-averageweight',.8),('female-young-averagemuscle-averageweight-idealproportions',.7),('mouth-corner-puller',.4)]
 JAMB={'upperleg01.L':(.06,.0,-1),'upperleg01.R':(-.06,.0,-1),'lowerleg01.L':(.02,.03,-1),'lowerleg01.R':(-.02,.03,-1)}
 def _yeux(op={}):return[('yeux',_mtx('yeux-g',FV+'yeux.png',True,.06),dict(sub=0)),('cils',_mtx('cils-g',FV+'cils.png',True,.6),dict(sub=0)),('sour',_mtx('sour-g',FV+'sour.png',True,.7,**op),dict(sub=0))]
-def cuisinier(x,y,z,rot):
-    A={**JAMB,'upperarm01.L':(.34,-.22,-.92),'lowerarm01.L':(-.30,-.92,-.10),'wrist.L':(-.30,-.95,.02),'upperarm01.R':(-.36,-.24,-.90),'lowerarm01.R':(.10,-.98,-.16),'wrist.R':(.05,-1,-.06)};R={'spine03':(4,0,0),'neck01':(8,0,0),'head':(10,0,-8)}
+def cuisinier(x,y,z,rot,A2=None,R2=None):
+    A={**JAMB,'upperarm01.L':(.34,-.22,-.92),'lowerarm01.L':(-.30,-.92,-.10),'wrist.L':(-.30,-.95,.02),'upperarm01.R':(-.36,-.24,-.90),'lowerarm01.R':(.10,-.98,-.16),'wrist.R':(.05,-1,-.06)};R={'spine03':(4,0,0),'neck01':(8,0,0),'head':(10,0,-8)};A.update(A2 or {});R.update(R2 or {})
     bl=_mtx('tee-g',FV+'tee.png',False,.75,bump=900,sheen=.2,zcol=(-.02,(.030,.030,.034),(1.15,1.12,1.06)),uni=True);E,O,I=personne('cuisinier',x,y,z,rot,HOM+[('universal-male-young-averagemuscle-maxweight',.35)],_mtx('peau-c',FV+'peau-hm.png',False,.46,sss=True),[('tee',bl,dict(cache=1)),('shoes',_mtx('shoes-g',FV+'shoes.png',False,.35),dict(cache=1,bas=1)),('ch1',_mtx('ch-c',FV+'ch1.png',True,.5,tint=(.8,.6,.45)),{}),('mous',_mtx('mous-g',FV+'mous.png',True,.6),dict(sub=0))]+_yeux(),A,R)
     NT=mat('tab-noir',(.030,.032,.036),.8,sheen=.3);drape(E,O,I,NT,.56,1.38,lambda z:.215 if z<1.06 else .215-.095*min(1,(z-1.06)/.10)**.7);[setattr(tubep('gens-lien',[(s_*.10,-.13,1.375),(s_*.085,-.06,1.47),(s_*.06,.03,1.51)],.006,NT),'parent',E) for s_ in(-1,1)]
     # toque
@@ -121,14 +121,15 @@ def cuisinier(x,y,z,rot):
     o=surf('gens-toque',lambda i,j:((lambda a,r,zz:(r*math.cos(a),r*1.12*math.sin(a),zz))(2*pi*i,(.088+.001*math.cos(40*pi*i)) if j<.32 else (.088+.030*math.sin((j-.32)/.68*pi*.80))*(1-(max(0,j-.86)/.14)**2*.98)*(1+.018*math.cos(28*pi*i)),(j/.32*.075) if j<.32 else .075+(j-.32)/.68*.115)),160,44,T,cu=True);o.parent=E;o.location=q;o.rotation_euler=(.16,0,-.06)
     n=I['pt']('neck01',.45);f=surf('gens-foul',lambda i,j:((.066+.016*math.cos(2*pi*j))*math.cos(2*pi*i)*(1+.02*math.sin(9*i*2*pi)),(.070+.016*math.cos(2*pi*j))*math.sin(2*pi*i),.014*math.sin(2*pi*j)-.02*math.cos(2*pi*(i+.25))),64,14,mat('foulard',(.42,.035,.03),.7,sheen=.4),cu=True,cv=True);f.parent=E;f.location=(n[0],n[1]-.004,n[2]-.012);f.rotation_euler=(.30,0,0)
     return E,I
-def gouvernante(x,y,z,rot):
-    A={**JAMB,'upperleg01.L':(-.035,-.01,-1),'upperleg01.R':(.035,.02,-1),'lowerleg01.L':(-.03,.03,-1),'lowerleg01.R':(.03,.05,-1),'upperarm01.L':(.20,-.02,-.98),'lowerarm01.L':(-.34,-.94,.02),'wrist.L':(-.30,-.95,.10),'upperarm01.R':(-.22,.06,-.97),'lowerarm01.R':(.06,-.20,-.98),'wrist.R':(.05,-.12,-.99)};R={'neck01':(2,0,0),'head':(3,0,6)}
+def gouvernante(x,y,z,rot,A2=None,R2=None,plateau=True):
+    A={**JAMB,'upperleg01.L':(-.035,-.01,-1),'upperleg01.R':(.035,.02,-1),'lowerleg01.L':(-.03,.03,-1),'lowerleg01.R':(.03,.05,-1),'upperarm01.L':(.20,-.02,-.98),'lowerarm01.L':(-.34,-.94,.02),'wrist.L':(-.30,-.95,.10),'upperarm01.R':(-.22,.06,-.97),'lowerarm01.R':(.06,-.20,-.98),'wrist.R':(.05,-.12,-.99)};R={'neck01':(2,0,0),'head':(3,0,6)};A.update(A2 or {});R.update(R2 or {})
     E,O,I=personne('gouvernante',x,y,z,rot,FEM,_mtx('peau-g',FV+'peau-f.png',False,.44,sss=True,bas=-.10),[('suit-f',_mtx('suitf-g',FV+'suit-f.png',False,.7,bump=900,sheen=.25,zcol=(-3,(1,1,1),(.055,.055,.065))),dict(cache=1)),('shoes',_mtx('shoes-f',FV+'shoes.png',False,.3),dict(cache=1,bas=1)),('chignon',_mtx('chi-g',FV+'chignon.png',True,.45,hsv=(.5,.7,.35),tint=(.55,.34,.22)),{})]+_yeux(),A,R)
     WT=mat('tab-blanc',(.80,.78,.74),.8,sheen=.4);drape(E,O,I,WT,.545,1.20,lambda z:.165+.02*math.sin(max(0,(.95-z)/.4)*3) if z<1.0 else .165-.072*min(1,(z-1.0)/.05));tablier(E,O,I,'suit-f',lambda r:(r[:,2]>.128)&(r[:,2]<.172),WT,.016,'gens-cein')
+    if not plateau:return E,I
     p=I['pt']('wrist.L',1.);PL=mat('argent',(.80,.79,.76),.13,1);t=lathe('gens-plateau',[(0,.004),(.150,.004),(.158,.016),(.166,.016),(.156,0),(0,0)],PL,(0,0,0),72);t.parent=E;t.location=(p[0]-.03,p[1]-.10,p[2]+.030)
     for dx,dy in((-.05,-.03),(.05,.02)):
         c=lathe('gens-coupe',[(0,.001),(.030,0),(.004,.006),(.0035,.085),(.018,.115),(.026,.165),(.0225,.215),(.0217,.215),(.025,.165),(.0165,.118),(0,.104)],CRI,(0,0,0),28);c.parent=E;c.location=(p[0]-.03+dx,p[1]-.10+dy,p[2]+.036);v=lathe('gens-vin',[(0,.106),(.016,.1185),(.0243,.165),(0,.165)],mat('champ-g',(.60,.38,.10),.02,trans=.85),(0,0,0),24);v.parent=E;v.location=c.location
     return E,I
-def concierge(x,y,z,rot,ch='ch4'):
-    A={**JAMB,'upperarm01.L':(.20,-.06,-.97),'lowerarm01.L':(-.48,-.68,-.55),'wrist.L':(-.75,-.55,-.35),'upperarm01.R':(-.20,-.06,-.97),'lowerarm01.R':(.48,-.68,-.55),'wrist.R':(.75,-.50,-.42)};R={'head':(2,0,0)}
+def concierge(x,y,z,rot,ch='ch4',A2=None,R2=None):
+    A={**JAMB,'upperarm01.L':(.20,-.06,-.97),'lowerarm01.L':(-.48,-.68,-.55),'wrist.L':(-.75,-.55,-.35),'upperarm01.R':(-.20,-.06,-.97),'lowerarm01.R':(.48,-.68,-.55),'wrist.R':(.75,-.50,-.42)};R={'head':(2,0,0)};A.update(A2 or {});R.update(R2 or {})
     E,O,I=personne('concierge',x,y,z,rot,HOM+[('universal-male-young-maxmuscle-averageweight',.25)],_mtx('peau-v',FV+'peau-hj.png',False,.44,sss=True),[('suit-h',_mtx('suit-g',FV+'suit-h.png',False,.62,bump=1100,sheen=.25),dict(cache=1)),('shoes',_mtx('shoes-h',FV+'shoes.png',False,.25),dict(cache=1,bas=1)),(ch,_mtx('ch-v',FV+ch+'.png',True,.45),{})]+_yeux(),A,R);return E,I

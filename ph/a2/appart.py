@@ -59,6 +59,7 @@ for o in list(bpy.data.objects):
             sl_.material=mvu[k]
 bpy.context.view_layer.update();print('scène',len(bpy.data.objects),'lampes',nl,'%.0fs'%(time.time()-T0_),flush=True)
 if 'export' in A0:exec(open(D+'export.py').read());sys.exit()
+if 'cuit' in A0:exec(open(D+'cuire.py').read());sys.exit()
 def camera(loc,persp=None):
     c=bpy.data.cameras.new('pano');co=bpy.data.objects.new('pano',c);COL.objects.link(co);S.camera=co;co.location=loc;c.clip_start=.04;c.clip_end=400
     if persp:c.type='PERSP';c.sensor_fit='HORIZONTAL';c.angle=math.radians(persp[0]);co.rotation_euler=(pi/2+math.radians(persp[3]),0,-math.radians(persp[2]));return c,round(int(A0.get('w',800))*persp[1])
