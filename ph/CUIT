@@ -5,19 +5,6 @@ toit A4 72
 hotel A5 72
 cabine A1 72
 hall A11 72
-rez K0,K1,K2,L0,L1 4 M
-rez L2,L3,S0,S1,S2 4 M
-rez S3,S4,S5,S6 4 M
-haut H0,H1,H2,H3,H4 4 M
-haut H5,T0,T1,T2,T3 4 M
-haut T4,T5 4 M
-garage A0,A1,A2,A3,A4 4 M
-toit A0,A1,A2,A3 4 M
-hotel A0,A1,A2,A3,A4 4 M
-cabine A0 4 M
-hall A0,A1,A2,A3,A4 4 M
-hall A5,A6,A7,A8,A9 4 M
-hall A10 4 M
 club A0 64
 club A1 64
 club A2 64
