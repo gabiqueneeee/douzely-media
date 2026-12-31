@@ -85,6 +85,7 @@ def personne(nom,x,y,z,rot,cibles,peau,habits,AIM,ROT,extra=None):
         for b in bvs:
             r=b.ray_cast(Vector(P[i]-Nv[i]*.012),Vector(Nv[i]),.075)
             if r[0] is not None:cac[i]=True;break
+    if globals().get('FIGE') is not None:cac=FIGE.setdefault(nom,cac)
     gd=[k for k,f in enumerate(FB) if not all(cac[i] for i in f)];FB2=[FB[k] for k in gd];FU2=[FU[G['body'][k]] for k in gd];us=sorted({i for f in FB2 for i in f});ix={i:k for k,i in enumerate(us)}
     maille('gens-peau',P[us]-dz,[[ix[i] for i in f] for f in FB2],UV,FU2,peau,V[us],1)
     for k,p,Q,r0,uq,U,m,op in HB:
