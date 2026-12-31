@@ -1,16 +1,22 @@
 # paquetb.py zone dossier_geo dossier_images sortie : la géométrie cuite et ses textures, en paquets pour Vita
 import sys,os,pickle,json,zlib,struct,numpy as np,cv2,meshoptimizer as MO
 Z,CU,IM,OUT=sys.argv[1:5];Q=int(sys.argv[5]) if len(sys.argv)>5 else 88
-d=pickle.load(open(CU+'/geo1.pkl','rb'));OB,PT,VE=d['OB'],d['PT'],d['VE'];PG={}
+d=pickle.load(open(CU+'/geo1.pkl','rb'));OB,PT,VE=d['OB'],d['PT'],[v for v in d['VE'] if not v.get('n','').startswith('voiture')];PG={}
 import glob
+BU={}
 for f in sorted(glob.glob(CU+'/atl-*.pkl')):
     sa=os.path.basename(f)[4:-4]
     n,R=pickle.load(open(f,'rb'))
     for j,vi,ind,uv,pg in R:
-        x=OB[PT[j]['o']];a=x['a'][vi].copy();a[:,3:6]*=-1 if PT[j].get('fl') else 1;tp=pg[ind[:,0]]
+        x=OB[PT[j]['o']]
+        if x['n'].split('.')[0]=='voiture':continue
+        a=x['a'][vi].copy();a[:,3:6]*=-1 if PT[j].get('fl') else 1;tp=pg[ind[:,0]]
         for q in np.unique(tp):
             if q>=n:continue
-            t=ind[tp==q];PG.setdefault(f'{sa}{q}',[]).append((a[:,:6],uv,t,x['tg']))
+            if x['n'].startswith('buche'):cv2.fillPoly(BU.setdefault(f'{sa}{q}',np.zeros((4096,4096),np.uint8)),list((uv[ind[tp==q]]*4096).astype(np.int32)),1)
+            t=ind[tp==q];PG.setdefault(f'{sa}{q}',[]).append((a[:,:6],uv,t,10 if x['n'].split('.')[0]=='g-plateau' else x['tg']))
+for k in list(PG):
+    if not os.path.exists(f'{IM}/{k}-Ll.npz'):print('manque',k);PG.pop(k)
 al=np.concatenate([x['a'][:,:3] for x in OB]+[x['a'][:,:3] for x in VE]);lo=al.min(0)-.05;sc=float((al.max(0)-lo).max()+.1)/65535
 def octa(n):
     n=np.nan_to_num(n);n[np.abs(n).sum(1)<1e-6]=(0,0,1)
@@ -63,10 +69,12 @@ for p in M['pages']:
     if not os.path.exists(f'{IM}/{k}-Ll.npz'):print('manque',k);continue
     L,N=f('L'),f('N');F=f('F') if os.path.exists(f'{IM}/{k}-Fl.npz') else L*0+1e-4;
     # les braises : orange, pas blanches
-    _a=cv2.resize(cv2.imread(f'{IM}/{k}-alb.webp'),(F.shape[1],F.shape[0]),interpolation=cv2.INTER_AREA)[...,::-1].astype(int);_m=(_a[...,0]>120)&(_a[...,2]<_a[...,0]*.42)&(_a[...,1]>_a[...,0]*.55)&(_a[...,1]<_a[...,0]*.68)&(F[...,0]+L[...,0]>.06)&(_a[...,0]-_a[...,2]>85) if Z=='R' and k[0]=='S' else np.zeros(F.shape[:2],bool);_m0=_m&(_a[...,0]>235);_d=cv2.dilate(_m0.astype(np.uint8),np.ones((13,13),np.uint8))>0;F[_d]=np.minimum(F[_d]*.16,1.1);L[_d]=np.minimum(L[_d],.07);_d=cv2.dilate(_m0.astype(np.uint8),np.ones((5,5),np.uint8))>0;F[_d]=np.minimum(F[_d],.17)
+    _a=cv2.resize(cv2.imread(f'{IM}/{k}-alb.webp'),(F.shape[1],F.shape[0]),interpolation=cv2.INTER_AREA)[...,::-1].astype(int);_m=(_a[...,0]>120)&(_a[...,2]<_a[...,0]*.42)&(_a[...,1]>_a[...,0]*.55)&(_a[...,1]<_a[...,0]*.68)&(F[...,0]+L[...,0]>.06)&(_a[...,0]-_a[...,2]>85) if k in BU else np.zeros(F.shape[:2],bool)
+    if k in BU:_u=cv2.dilate(cv2.resize(BU[k],(F.shape[1],F.shape[0]),interpolation=cv2.INTER_AREA),np.ones((3,3),np.uint8))>0;_m&=_u
+    _m0=_m&(_a[...,0]>235);_d=cv2.dilate(_m0.astype(np.uint8),np.ones((13,13),np.uint8))>0;F[_d]=np.minimum(F[_d]*.16,1.1);L[_d]=np.minimum(L[_d],.07);_d=cv2.dilate(_m0.astype(np.uint8),np.ones((5,5),np.uint8))>0;F[_d]=np.minimum(F[_d],.17)
     alb_=open(f'{IM}/{k}-alb.webp','rb').read()
     if _m0.sum()>300:
-        _b=cv2.imread(f'{IM}/{k}-alb.webp');_g=_b.astype(int);_r=(_g[...,2]>235)&(_g[...,1]>140)&(_g[...,1]<175)&(_g[...,0]>65)&(_g[...,0]<100);_b[_r]=(24,112,255);alb_=web(_b,93);print('braises',k,int(_r.sum()))
+        _b=cv2.imread(f'{IM}/{k}-alb.webp');_g=_b.astype(int);_r=(_g[...,2]>235)&(_g[...,1]>140)&(_g[...,1]<175)&(_g[...,0]>65)&(_g[...,0]<100)&(cv2.dilate(BU[k],np.ones((5,5),np.uint8))>0);_b[_r]=(24,112,255);alb_=web(_b,93);print('braises',k,int(_r.sum()))
     lu=F@np.array([.2126,.7152,.0722],np.float32);s=[float(min(7.,max(.05,np.percentile(v,99.95)))) for v in(L,lu,N)];cf=(F.reshape(-1,3).mean(0)/max(1e-9,lu.mean())).round(3).tolist();e=lambda v,m:np.clip(np.cbrt(np.clip(v/m,0,1))*255+.5,0,255).astype(np.uint8)
     a=np.dstack([e(L,s[0])[...,::-1],e(lu,s[1])]);b=e(N,s[2])[...,::-1];p['s']=[round(v,4) for v in s];p['cf']=cf;NMF=f'{IM}/m/{k}-nm.webp';_n=cv2.imread(NMF if os.path.exists(NMF) else f'{IM}/{k}-nm.webp',-1);_n=_n.copy();_n[...,3]=np.clip((_n[...,3].astype(float)-2.)*1.012,0,255);W=[('a',alb_),('n',web(_n[...,:3],90)),('nx',web(_n[...,3],80)),('l',web(a[...,:3],91)),('lx',web(a[...,3],86)),('m',web(b,86))]
     if os.path.exists(f'{IM}/{k}-Jl.npz'):J=f('J');sj=float(max(.05,np.percentile(J,99.95)));p['sj']=round(sj,4);jj=web(e(J,sj)[...,::-1],86);ecrit(f'{OUT}/B{Z}-{k}j.bin',[('l',jj)])

@@ -475,13 +475,14 @@ def cabine():
     # face avant : portes, bandeau, boutons
     o0,o1=-.46,.46;[box('cb-av',a,b,d,d+.05,0,H,LQ) for a,b in((-w,o0),(o1,w))];box('cb-av',o0,o1,d,d+.05,2.12,H,LQ);LAB=mat('laiton-b2',(.52,.36,.17),.30,1)
     for n,a,b in(('cab-portg',o0-.03,-.0015),('cab-portd',.0015,o1+.03)):box(n,a,b,d+.052,d+.075,0,2.14,LAB,.001);[box(n,a+(b-a)*k-.002,a+(b-a)*k+.002,d+.050,d+.053,.10,2.04,NOI) for k in(.25,.75)]
-    box('cb-noir',-w,w,d+.30,d+.32,-.05,H,NOI);box('cb-bout',.53,.80,d-.012,d,.78,1.90,BRS,.004);NB=[(('T','52'),1.66),(('51','50'),1.56),(('40','30'),1.46),(('20','13'),1.36),(('10','G'),1.26),(('RDC',''),1.16)]
-    for (a,b),z in NB:
-        for t,x in((a,.605),(b,.725)):
+    box('cb-noir',-w,w,d+.30,d+.32,-.05,H,NOI);box('cb-bout',.53,.80,d-.012,d,.78,1.90,BRS,.004);NB=[(('PH',''),1.755)]+[(tuple(str(r_*5+c_+1) if r_*5+c_<58 else '' for c_ in range(5)),1.055+r_*.052) for r_ in range(12)]
+    for nb_,z in NB:
+        ph_=nb_[0]=='PH';e_=1.55 if ph_ else .56;x0_=.665 if ph_ else .571+(.047 if nb_[0]=='56' else 0)
+        for t,x in zip(nb_,[x0_+.047*c_ for c_ in range(5)]):
             if not t:continue
-            im=PI.new('RGB',(160,160),(246,236,214));PD.Draw(im).text((80,78),t,(40,26,12),fnt2(66 if len(t)<3 else 44),anchor='mm');m=imat('bt'+t,image('bt'+t,im),.4,es=.32);q_=lathe('cb-btn',[(.031,.004),(.033,.010),(.028,.012)],CHR,(x,d-.012,z),28);q_.rotation_euler=(pi/2,0,0);quad('cb-bti',[(x-.0265,d-.0225,z-.0265),(x+.0265,d-.0225,z-.0265),(x+.0265,d-.0225,z+.0265),(x-.0265,d-.0225,z+.0265)],m) if 0 else quad('cb-bti',[(x-.0215,d-.0165,z-.0215),(x+.0215,d-.0165,z-.0215),(x+.0215,d-.0165,z+.0215),(x-.0215,d-.0165,z+.0215)],m)
+            im=PI.new('RGB',(160,160),(246,236,214));PD.Draw(im).text((80,78),t,(40,26,12),fnt2(92 if len(t)<2 else 84),anchor='mm');m=imat('bt'+t,image('bt'+t,im),.4,es=.32);q_=lathe('cb-btn',[(.031*e_,.004),(.033*e_,.010),(.028*e_,.012)],CHR,(x,d-.012,z),28);q_.rotation_euler=(pi/2,0,0);quad('cb-bti',[(x-.0265,d-.0225,z-.0265),(x+.0265,d-.0225,z-.0265),(x+.0265,d-.0225,z+.0265),(x-.0265,d-.0225,z+.0265)],m) if 0 else quad('cb-bti',[(x-.0215*e_*1.25,d-.0165,z-.0215*e_*1.25),(x+.0215*e_*1.25,d-.0165,z-.0215*e_*1.25),(x+.0215*e_*1.25,d-.0165,z+.0215*e_*1.25),(x-.0215*e_*1.25,d-.0165,z+.0215*e_*1.25)],m)
     lathe('cb-al',[(0,.012),(.018,.012),(.022,0)],mat('alarme',(.45,.03,.02),.3),(.665,d-.012,.92),24).rotation_euler=(pi/2,0,0);P=[(-.16,d-.004,2.19),(.16,d-.004,2.19),(.16,d-.004,2.31),(-.16,d-.004,2.31)];box('cb-ec',-.18,.18,d-.003,d,2.175,2.325,NOI,.002);ECR.append(dict(n='etage',P=P,nz=1))
-    plaque('cab',laiton_grave(620,300,[(70,'CHARGE MAXIMALE',34,1),(135,'8 personnes',30,0),(180,'ou 1 chat vexé',30,0),(245,'Appartement Leplingard : 51',26,1)]),-.665,d-.0,1.52,.24,.116,0,.004)
+    plaque('cab',laiton_grave(620,300,[(70,'CHARGE MAXIMALE',34,1),(135,'8 personnes',30,0),(180,'ou 1 chat vexé',30,0),(245,'Penthouse Leplingard : PH',26,1)]),-.665,d-.0,1.52,.24,.116,0,.004)
 if 'gens' not in globals():exec(open(D+'gens.py').read())
 for n_,f_,z_ in(('club',club,ZCL),('hotel',hotel,ZHO),('hall',hall,ZHA),('cabine',cabine,ZCA)):
     if n_ in BLOCS:a_=tout();f_();monte(z_,a_)
