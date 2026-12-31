@@ -17,6 +17,7 @@ def valeur(m):
     return (tuple(p.inputs['Base Color'].default_value)[:3],p.inputs['Roughness'].default_value,p.inputs['Metallic'].default_value)
 def pas(n,dim,aire):
     if 'plafond' in n or n.startswith(('tapis-fond','lame-m','b-dos','vin-fond','k-gaine')):return 6.
+    if n.startswith(('dalle-t','t-fond','haie')):return 5.5
     if n.startswith(('plant','pachira','feuille')):return 2.2
     if n.startswith(('livres','vin-','rondin','bout','lame','vinyl','droite','marche','limon')):return 2. if n[:3]!='dro' else 4.
     if dim<.12:return .7
@@ -49,7 +50,10 @@ for o in list(bpy.data.objects):
         mi[i]=MI[x.name]
     K_=np.minimum(K_,len(mi)-1);brut+=nt;gr=1 if o.lightgroup=='F' else 0;tg=tag(o)
     if tg==2:W=W+Nw*.0
-    A=np.concatenate([W,Nw,U,LP,G],1).astype(np.float32)# 14 colonnes
+    CO=np.ones((len(m.loops),3),np.float32);ca=m.attributes.get('c')
+    if ca is not None and ca.data_type in('FLOAT_COLOR','BYTE_COLOR'):
+        q=np.zeros(len(ca.data)*4,np.float32);ca.data.foreach_get('color',q);q=q.reshape(-1,4)[:,:3];CO=q if ca.domain=='CORNER' else q[LV]
+    A=np.concatenate([W,Nw,U,LP,G,CO],1).astype(np.float32)# 17 colonnes
     for est,sel in((False,~vf[K_]),(True,vf[K_])):
         if not sel.any():continue
         t=T[sel];k=mi[K_[sel]];q=np.round(np.concatenate([A[:,:3]*2e4,A[:,3:6]*60,A[:,6:8]*4e4],1)).astype(np.int64);u=np.unique(t);_,i,inv=np.unique(q[u],axis=0,return_index=True,return_inverse=True);rm=np.zeros(len(A),np.int64);rm[u]=inv.reshape(-1);a=A[u[i]];t=rm[t];ok=(t[:,0]!=t[:,1])&(t[:,1]!=t[:,2])&(t[:,0]!=t[:,2]);t=t[ok];k=k[ok]
@@ -98,6 +102,7 @@ def maille(nom,P,Nm,U,O,G,T,K,LM=None):
     u=d.uv_layers.new(name='U0');u.uv.foreach_set('vector',U[fl].astype(np.float32).ravel());u.active_render=True
     if LM is not None:v=d.uv_layers.new(name='LM');v.uv.foreach_set('vector',LM[fl].astype(np.float32).ravel());d.uv_layers.active=v;d.uv_layers['U0'].active_render=True
     for q,A_ in(('oco',O),('gco',G)):a=d.attributes.new(q,'FLOAT_VECTOR','POINT');a.data.foreach_set('vector',A_.astype(np.float32).ravel())
+    c=d.attributes.new('c','FLOAT_COLOR','POINT');c.data.foreach_set('color',np.concatenate([CO_,np.ones((n,1),np.float32)],1).astype(np.float32).ravel())
     for m in MATS:d.materials.append(m)
     d.polygons.foreach_set('material_index',K.astype(np.int32));d.update(calc_edges=True);d.polygons.foreach_set('use_smooth',np.ones(t,bool));d.normals_split_custom_set_from_vertices([tuple(v) for v in Nm.astype(float)]);return obj(nom,d)
 G1=pickle.load(open(O_+'/geo1.pkl','rb'));OB=G1['OB'];PT=G1['PT'];assert [m.name for m in MATS]==G1['mats'],'matières différentes';PG={};SAL=A0.get('salles','S,L,K').split(',')
@@ -110,7 +115,7 @@ def assemble(L):
     # L : liste (a, tri, k, lm)
     of=0;A_=[];T_=[];K_=[];M_=[]
     for a,t,k,lm in L:A_.append(a);T_.append(t+of);K_.append(k);M_.append(lm);of+=len(a)
-    a=np.concatenate(A_);return a[:,:3],a[:,3:6],a[:,6:8],a[:,8:11],a[:,11:14],np.concatenate(T_),np.concatenate(K_),(np.concatenate(M_) if M_[0] is not None else None)
+    a=np.concatenate(A_);global CO_;CO_=a[:,14:17];return a[:,:3],a[:,3:6],a[:,6:8],a[:,8:11],a[:,11:14],np.concatenate(T_),np.concatenate(K_),(np.concatenate(M_) if M_[0] is not None else None)
 import glob
 for sa in sorted(os.path.basename(f)[4:-4] for f in glob.glob(O_+'/atl-*.pkl')):
     n,R=pickle.load(open(O_+'/atl-%s.pkl'%sa,'rb'));bp=[[] for _ in range(n)]
