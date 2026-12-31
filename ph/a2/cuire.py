@@ -159,7 +159,8 @@ def cuis(pg,typ,res,spp,**kw):
     for x in bpy.data.objects:x.select_set(False)
     o.select_set(True);bpy.context.view_layer.objects.active=o;Y.samples=spp;bpy.ops.object.bake(type=typ,use_clear=True,margin=0,**kw);a=np.zeros(res*res*4,np.float32);im.pixels.foreach_get(a);bpy.data.images.remove(im);a=a.reshape(res,res,4);print('CUIT',pg,typ,res,spp,'%.0fs'%(time.time()-t),'couvert %.2f'%(a[...,3]>0).mean(),'moy',a[...,:3][a[...,3]>0].mean(0).round(3) if (a[...,3]>0).any() else '',flush=True);return a.astype(np.float16)
 PAS=A0.get('passe','L,F,N,emi,nor,alb,mat').split(',');PP=A0['pages'].split(',') if 'pages' in A0 else list(PG);sp=int(A0.get('spp',128));RL=int(A0.get('rl',1024))
-if 'J' in PAS:aube()
+if 'J' in PAS:
+    _a=open(D+'appart.py').read();exec(_a[_a.index('def aube():'):_a.index('NN={}')]);aube()
 for g in PAS:
     if g in('L','F','N','J'):
         if g!='J':groupe(g)

@@ -34,4 +34,4 @@ if os.path.exists(f'{O}/{p}-alb.npz'):
 if nor is not None and os.path.exists(f'{O}/{p}-mat.npz'):
     a=ld('mat');mt=borde(np.clip(a[...,:3],0,1),a[...,3]>0,8);nn=borde(nor,mn,8);nn/=np.linalg.norm(nn,axis=2)[...,None]+1e-6;s=np.abs(nn).sum(2)[...,None];q=nn/s;xy=q[...,:2].copy();ng=q[...,2]<0;xy[ng]=((1-np.abs(q[...,[1,0]]))*np.where(q[...,:2]>=0,1,-1))[ng];o=np.dstack([mt[...,1],mt[...,0],xy[...,1]*.5+.5,xy[...,0]*.5+.5])# BGRA : metal, rugosité... rangé R=nx G=ny B=rug A=metal
     im=np.dstack([mt[...,0],xy[...,1]*.5+.5,xy[...,0]*.5+.5,mt[...,1]]);cv2.imwrite(f'{O}/{p}-nm.webp',np.clip(im*255+.5,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,90])
-for g,(x,m) in LU.items():b,q=reduit(x,m);b=borde(b,q,10);np.savez_compressed(f'{O}/{p}-{g}l.npz',a=b.astype(np.float16));print(g,b.shape,float(np.percentile(b,99.5)))
+for g,(x,m) in LU.items():b,q=reduit(x,m) if x.shape[0]>1100 else (x,m);b=borde(b,q,10);np.savez_compressed(f'{O}/{p}-{g}l.npz',a=b.astype(np.float16));print(g,b.shape,float(np.percentile(b,99.5)))

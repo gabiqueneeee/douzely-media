@@ -1,31 +1,23 @@
-garage A0 112
-garage A1 112
-garage A2 112
-garage A3 112
-garage A4 112
-club A0 112
-club A1 112
-club A2 112
-club A3 112
-club A4 112
-club A5 112
-club A6 112
-club A7 112
-club A8 112
-hall A0 112
-hall A1 112
-hall A2 112
-hall A3 112
-hall A4 112
-hall A5 112
-hall A6 112
-hall A7 112
-hall A8 112
-hotel A0 112
-hotel A1 112
-hotel A2 112
-hotel A3 112
-hotel A4 112
-toit A0 112
-toit A1 112
-cabine A0 112
+rez S0 96 J
+rez S1 96 J
+rez S2 96 J
+rez S3 96 J
+rez S4 96 J
+rez S5 96 J
+rez L0 96 J
+rez L1 96 J
+rez L2 96 J
+rez L3 96 J
+rez K0 96 J
+rez K1 96 J
+haut H0 96 J
+haut H1 96 J
+haut H2 96 J
+haut H3 96 J
+haut H4 96 J
+haut H5 96 J
+haut T0 96 J
+haut T1 96 J
+haut T2 96 J
+haut T3 96 J
+haut T4 96 J
