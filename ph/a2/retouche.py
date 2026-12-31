@@ -36,7 +36,7 @@ for sa,L in SA.items():
     R2=[]
     for j,vi,ind,uv,pg in R:
         p=PT[j]
-        if p['o'] in D and p.get('fl'):m=np.array([q not in D[p['o']] for q in p['w']]);assert len(m)==len(ind);ind=ind[m]
+        if p['o'] in D and p.get('fl'):m=np.array([q not in D[p['o']] for q in p['w']]);assert len(m)==len(ind);ind=ind[m];p['w']=p['w'][m]
         if len(ind):R2.append((j,vi,ind,uv,pg))
     K=1.
     while 1:
