@@ -1,7 +1,1 @@
-rez S0,S1,S2,S3 4 M
-rez S4,S5,S6,L0 4 M
-rez L1,L2,L3,K0 4 M
-rez K1,K2 4 M
-haut H0,H1,H2,H3 4 M
-haut H4,H5,T0,T1 4 M
-haut T2,T3,T4,T5 4 M
+haut H7 72
