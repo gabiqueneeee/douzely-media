@@ -2,7 +2,11 @@
 import pickle,numpy as np,xatlas,time,sys
 from concurrent.futures import ProcessPoolExecutor
 O=sys.argv[1];K=float(sys.argv[2]);d=pickle.load(open(O+'/geo1.pkl','rb'));OB=d['OB'];PT=d['PT']
-def salle(c):return 'L' if c[0]<-5.35 else 'K' if c[1]<-7.02 else 'S'
+E=sys.argv[4] if len(sys.argv)>4 else 'rez'
+def salle(c):
+    if E=='rez':return 'L' if c[0]<-5.35 else 'K' if c[1]<-7.02 else 'S'
+    if E=='haut':return 'T' if c[0]>5.25 else 'H'
+    return 'A'
 def fait(sa):
     t0=time.time();A=xatlas.Atlas();idx=[]
     for j,p in enumerate(PT):

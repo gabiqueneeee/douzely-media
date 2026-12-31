@@ -111,7 +111,8 @@ def assemble(L):
     of=0;A_=[];T_=[];K_=[];M_=[]
     for a,t,k,lm in L:A_.append(a);T_.append(t+of);K_.append(k);M_.append(lm);of+=len(a)
     a=np.concatenate(A_);return a[:,:3],a[:,3:6],a[:,6:8],a[:,8:11],a[:,11:14],np.concatenate(T_),np.concatenate(K_),(np.concatenate(M_) if M_[0] is not None else None)
-for sa in('S','L','K'):
+import glob
+for sa in sorted(os.path.basename(f)[4:-4] for f in glob.glob(O_+'/atl-*.pkl')):
     n,R=pickle.load(open(O_+'/atl-%s.pkl'%sa,'rb'));bp=[[] for _ in range(n)]
     for j,vi,ind,uv,pg in R:
         p=PT[j];x=OB[p['o']];a=x['a'][vi];kt=x['k'][p['w']];tp=pg[ind[:,0]]

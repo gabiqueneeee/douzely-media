@@ -1,9 +1,10 @@
+ETG=A0.get('etage',BLOCS[0])
 import base64,zlib,embreex.mesh_construction as EM,embreex.rtcore_scene as ER
 _g=json.load(open('/root/ph/geo-complet.json') if os.path.exists('/root/ph/geo-complet.json') else open(D+'nav.json'));_nav=_g.get('nav',_g);R_=np.random.default_rng(3);YX=[]
-for f in A0.get('nav',{'rez':'rez,haut','haut':'haut,rez'}.get(BLOCS[0],BLOCS[0])).split(','):
+for f in A0.get('nav',{'rez':'rez,haut','haut':'haut,rez'}.get(ETG,ETG)).split(','):
     q=_nav[f];b=zlib.decompress(base64.b64decode(q['m']));w_,h_=q['w'],q['h'];a=np.frombuffer(b,np.uint8)
     a=(np.unpackbits(a)[:w_*h_] if len(a)<w_*h_ else a[:w_*h_]).reshape(h_,w_);ps=q.get('p',.05);j,i=np.nonzero(a);k=R_.permutation(len(i))[:1500];X=q['x0']+i[k]*ps;Y_=q['y0']+j[k]*ps
-    if f=='haut' and BLOCS[0]=='rez':q_=(X>1.55)&(X<5.3)&(Y_>-7.3)&(Y_<-1.6);X=np.repeat(X[q_],6)[:1500];Y_=np.repeat(Y_[q_],6)[:1500]
+    if f!=ETG:q_=(X>1.55)&(X<5.3)&(Y_>-7.3)&(Y_<-1.6);X=np.repeat(X[q_],6)[:1500];Y_=np.repeat(Y_[q_],6)[:1500]
     for z in(1.62,1.05,1.75):YX.append(np.stack([X,Y_,np.full(len(X),q['z']+z)],1))
     print('nav',f,len(i),X.min(),X.max(),Y_.min(),Y_.max())
 YX=np.concatenate(YX)
@@ -37,7 +38,10 @@ for i,x in enumerate(OB):
     for c in(0,1,2):
         w=g&(cl==c)
         if not w.any():continue
-        ax=float(ar[k0:k0+n][w].sum());p=max(pas(x['n'],x['dim'],ax),1.25*dmin[i])*ECH/1000*(1,1.8,3.6)[c];PT.append(dict(o=i,n=x['n'],w=np.nonzero(w)[0],p=p,m2=ax));tx+=ax/p**2
+        ax=float(ar[k0:k0+n][w].sum());p=max(pas(x['n'],x['dim'],ax),1.25*dmin[i])*ECH/1000*(1,1.8,3.6)[c];cz=x['a'][:,2].mean();cx_=x['a'][:,0].mean()
+        if ETG=='rez':p=max(p,.012 if cx_>5.2 else .0055 if cz>3.75 else 0)
+        if ETG=='haut' and cz<3.6:p=max(p,.005)
+        PT.append(dict(o=i,n=x['n'],w=np.nonzero(w)[0],p=p,m2=ax));tx+=ax/p**2
     x['cache']=~g;k0+=n
 import collections;c=collections.Counter()
 for x in PT:c[x['n']]+=x['m2']/x['p']**2/1e6
