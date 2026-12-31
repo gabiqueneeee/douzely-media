@@ -1,3 +1,10 @@
-rezl L0 128
-rezl L1 128
-rezl L2,L3 128
+haut H0 128
+haut H1 128
+haut H2 128
+haut H3 128
+haut H4,H5 128
+haut T0 128
+haut T1 128
+haut T2 128
+haut T3 128
+haut T4 128

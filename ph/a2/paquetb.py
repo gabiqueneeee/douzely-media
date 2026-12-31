@@ -13,6 +13,7 @@ for f in sorted(glob.glob(CU+'/atl-*.pkl')):
             t=ind[tp==q];PG.setdefault(f'{sa}{q}',[]).append((a[:,:6],uv,t,x['tg']))
 al=np.concatenate([x['a'][:,:3] for x in OB]+[x['a'][:,:3] for x in VE]);lo=al.min(0)-.05;sc=float((al.max(0)-lo).max()+.1)/65535
 def octa(n):
+    n=np.nan_to_num(n);n[np.abs(n).sum(1)<1e-6]=(0,0,1)
     n=n/(np.linalg.norm(n,axis=1)[:,None]+1e-9);s=np.abs(n).sum(1)[:,None];q=n/s;xy=q[:,:2].copy();g=q[:,2]<0;xy[g]=((1-np.abs(q[:,[1,0]]))*np.where(q[:,:2]>=0,1,-1))[g];return np.clip(np.round(xy*127),-127,127).astype(np.int8)
 def range_(L,uvs=True):
     A=[];U=[];T=[];G=[];of=0
