@@ -54,8 +54,14 @@ petit=[];tot=0
 for p in M['pages']:
     k=p['k'];f=lambda g:np.load(f'{IM}/{k}-{g}l.npz')['a'].astype(np.float32)
     if not os.path.exists(f'{IM}/{k}-Ll.npz'):print('manque',k);continue
-    L,N=f('L'),f('N');F=f('F') if os.path.exists(f'{IM}/{k}-Fl.npz') else L*0+1e-4;lu=F@np.array([.2126,.7152,.0722],np.float32);s=[float(min(7.,max(.05,np.percentile(v,99.95)))) for v in(L,lu,N)];cf=(F.reshape(-1,3).mean(0)/max(1e-9,lu.mean())).round(3).tolist();e=lambda v,m:np.clip(np.cbrt(np.clip(v/m,0,1))*255+.5,0,255).astype(np.uint8)
-    a=np.dstack([e(L,s[0])[...,::-1],e(lu,s[1])]);b=e(N,s[2])[...,::-1];p['s']=[round(v,4) for v in s];p['cf']=cf;W=[('a',open(f'{IM}/{k}-alb.webp','rb').read()),('n',open(f'{IM}/{k}-nm.webp','rb').read()),('l',web(a,90)),('m',web(b,86))]
+    L,N=f('L'),f('N');F=f('F') if os.path.exists(f'{IM}/{k}-Fl.npz') else L*0+1e-4;
+    # les braises : orange, pas blanches
+    _a=cv2.resize(cv2.imread(f'{IM}/{k}-alb.webp'),(F.shape[1],F.shape[0]),interpolation=cv2.INTER_AREA)[...,::-1].astype(int);_m=(_a[...,0]>120)&(_a[...,2]<_a[...,0]*.42)&(_a[...,1]>_a[...,0]*.55)&(_a[...,1]<_a[...,0]*.68)&(F[...,0]+L[...,0]>.06)&(_a[...,0]-_a[...,2]>85) if Z=='R' and k[0]=='S' else np.zeros(F.shape[:2],bool);_m0=_m&(_a[...,0]>235);F[_m0]=np.minimum(F[_m0]*.03,.10);L[_m0]=np.minimum(L[_m0],.05)
+    alb_=open(f'{IM}/{k}-alb.webp','rb').read()
+    if _m0.sum()>300:
+        _b=cv2.imread(f'{IM}/{k}-alb.webp');_g=_b.astype(int);_r=(_g[...,2]>235)&(_g[...,1]>140)&(_g[...,1]<175)&(_g[...,0]>65)&(_g[...,0]<100);_b[_r]=(28,101,255);alb_=web(_b,93);print('braises',k,int(_r.sum()))
+    lu=F@np.array([.2126,.7152,.0722],np.float32);s=[float(min(7.,max(.05,np.percentile(v,99.95)))) for v in(L,lu,N)];cf=(F.reshape(-1,3).mean(0)/max(1e-9,lu.mean())).round(3).tolist();e=lambda v,m:np.clip(np.cbrt(np.clip(v/m,0,1))*255+.5,0,255).astype(np.uint8)
+    a=np.dstack([e(L,s[0])[...,::-1],e(lu,s[1])]);b=e(N,s[2])[...,::-1];p['s']=[round(v,4) for v in s];p['cf']=cf;_n=cv2.imread(f'{IM}/{k}-nm.webp',-1);W=[('a',alb_),('n',web(_n[...,:3],90)),('nx',web(_n[...,3],80)),('l',web(a[...,:3],91)),('lx',web(a[...,3],86)),('m',web(b,86))]
     if os.path.exists(f'{IM}/{k}-Jl.npz'):J=f('J');sj=float(max(.05,np.percentile(J,99.95)));p['sj']=round(sj,4);jj=web(e(J,sj)[...,::-1],86);ecrit(f'{OUT}/B{Z}-{k}j.bin',[('l',jj)])
-    ecrit(f'{OUT}/B{Z}-{k}.bin',W);tot+=sum(len(b) for _,b in W);r=lambda im,n:cv2.resize(im,(n,n),interpolation=cv2.INTER_AREA);al_=cv2.imread(f'{IM}/{k}-alb.webp');nm=cv2.imread(f'{IM}/{k}-nm.webp',-1);petit+=[(k+'a',web(r(al_,1024),80)),(k+'n',web(r(nm,512),80)),(k+'l',web(r(a,512),86)),(k+'m',web(r(b,512),80))];print(k,[len(b)//1024 for _,b in W],p['s'],cf)
+    ecrit(f'{OUT}/B{Z}-{k}.bin',W);tot+=sum(len(b) for _,b in W);r=lambda im,n:cv2.resize(im,(n,n),interpolation=cv2.INTER_AREA);al_=cv2.imdecode(np.frombuffer(alb_,np.uint8),1);nm=cv2.imread(f'{IM}/{k}-nm.webp',-1);petit+=[(k+'a',web(r(al_,1024),80)),(k+'n',web(r(nm,512),80)),(k+'l',web(r(a,512),86)),(k+'m',web(r(b,512),80))];print(k,[len(b)//1024 for _,b in W],p['s'],cf)
 ecrit(f'{OUT}/B{Z}-p.bin',petit);json.dump(M,open(f'{OUT}/B{Z}.json','w'),separators=(',',':'));print('petites',os.path.getsize(f'{OUT}/B{Z}-p.bin')//1024,'Ko, grandes',tot//1024,'Ko')
